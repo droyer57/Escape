@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://Sources/Level.cs" id="1_5v8v2"]
 
-[node name="Level" type="Node3D"]
+[node name="Level" type="StaticBody3D"]
 script = ExtResource("1_5v8v2")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]

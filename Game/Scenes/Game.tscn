@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://cb1mcuorpbiyg"]
+[gd_scene load_steps=18 format=3 uid="uid://cb1mcuorpbiyg"]
 
 [ext_resource type="Script" path="res://Sources/Game.cs" id="1_6anv2"]
 [ext_resource type="Script" path="res://Sources/BlockManager.cs" id="1_htth5"]
@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://clrklpuvixjv2" path="res://Assets/Textures/Terrain/WallGrass.png" id="7_54tai"]
 [ext_resource type="PackedScene" uid="uid://cu5hm0l68dytd" path="res://Scenes/Level.tscn" id="8_uyfth"]
 [ext_resource type="Texture2D" uid="uid://c6k7xh6650qeq" path="res://Assets/Textures/Levels/Map1.png" id="9_do20y"]
+[ext_resource type="PackedScene" uid="uid://dra54lfhj4dlj" path="res://Scenes/Player.tscn" id="11_xmdou"]
 
 [sub_resource type="Resource" id="Resource_80u4q"]
 script = ExtResource("2_dyiqr")
@@ -47,7 +48,11 @@ FloorWood = SubResource("Resource_psr55")
 Wall = SubResource("Resource_fljls")
 WallGrass = SubResource("Resource_qhd6h")
 
+[node name="Player" parent="." instance=ExtResource("11_xmdou")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.1854, 4.77346, 17.3195)
+
 [node name="Level1" parent="." instance=ExtResource("8_uyfth")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 _levelTexture = ExtResource("9_do20y")
 _hasCeiling = false
 _floorGrassColor = Color(0, 0.624757, 1.54018e-06, 1)

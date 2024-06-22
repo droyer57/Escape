@@ -3,7 +3,7 @@ using Godot;
 namespace Escape;
 
 [Tool]
-public partial class Level : Node3D
+public partial class Level : StaticBody3D
 {
     private readonly SurfaceTool _surfaceTool = new();
 
@@ -47,6 +47,8 @@ public partial class Level : Node3D
         _size.X = _levelImage.GetWidth();
         _size.Y = _hasCeiling ? 3 : 2;
         _size.Z = _levelImage.GetHeight();
+
+        Scale = Vector3.One * 3;
     }
 
     public void Generate()
