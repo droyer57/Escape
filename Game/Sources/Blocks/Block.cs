@@ -1,0 +1,35 @@
+using Godot;
+
+namespace Escape.Blocks;
+
+public abstract class Block
+{
+    public int TextureCoord { get; protected set; }
+    public LayerType LayerType { get; protected set; } = LayerType.Main;
+    public Color? Color { get; protected set; }
+
+    public static Block GetFloor(uint color, bool hasCeiling)
+    {
+        Block? block = color switch
+        {
+            0x653A00FF => new BlockFloorWood(),
+            0x0000FFFF => new BlockWater(),
+            _ => null
+        };
+
+        if (block is not null) return block;
+
+        if (hasCeiling) return new BlockFloor();
+        return new BlockFloorGrass();
+    }
+
+    public static Block GetWall(uint color)
+    {
+        return color switch
+        {
+            0x93FF9BFF => new BlockWallGrass(),
+            0xFFFFFFFF => new BlockWall(),
+            _ => new BlockAir()
+        };
+    }
+}
