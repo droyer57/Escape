@@ -1,0 +1,54 @@
+[gd_scene load_steps=17 format=3 uid="uid://cb1mcuorpbiyg"]
+
+[ext_resource type="Script" path="res://Sources/Game.cs" id="1_6anv2"]
+[ext_resource type="Script" path="res://Sources/BlockManager.cs" id="1_htth5"]
+[ext_resource type="Script" path="res://Sources/Block.cs" id="2_dyiqr"]
+[ext_resource type="Texture2D" uid="uid://ci4ovfpij5ube" path="res://Assets/Textures/Terrain/Floor.png" id="3_edegh"]
+[ext_resource type="Texture2D" uid="uid://boh7gfnjmmr85" path="res://Assets/Textures/Terrain/FloorGrass.png" id="4_3yrtv"]
+[ext_resource type="Texture2D" uid="uid://btw80o2lk1vyw" path="res://Assets/Textures/Terrain/FloorWood.png" id="5_7m4v0"]
+[ext_resource type="Texture2D" uid="uid://clxemvf6rp1va" path="res://Assets/Textures/Terrain/Wall.png" id="6_ddo7e"]
+[ext_resource type="Texture2D" uid="uid://clrklpuvixjv2" path="res://Assets/Textures/Terrain/WallGrass.png" id="7_54tai"]
+[ext_resource type="PackedScene" uid="uid://cu5hm0l68dytd" path="res://Scenes/Level.tscn" id="8_uyfth"]
+[ext_resource type="Texture2D" uid="uid://c6k7xh6650qeq" path="res://Assets/Textures/Levels/Map1.png" id="9_do20y"]
+
+[sub_resource type="Resource" id="Resource_80u4q"]
+script = ExtResource("2_dyiqr")
+
+[sub_resource type="Resource" id="Resource_buktw"]
+script = ExtResource("2_dyiqr")
+Texture = ExtResource("3_edegh")
+
+[sub_resource type="Resource" id="Resource_ae1a8"]
+script = ExtResource("2_dyiqr")
+Texture = ExtResource("4_3yrtv")
+
+[sub_resource type="Resource" id="Resource_psr55"]
+script = ExtResource("2_dyiqr")
+Texture = ExtResource("5_7m4v0")
+
+[sub_resource type="Resource" id="Resource_fljls"]
+script = ExtResource("2_dyiqr")
+Texture = ExtResource("6_ddo7e")
+
+[sub_resource type="Resource" id="Resource_qhd6h"]
+script = ExtResource("2_dyiqr")
+Texture = ExtResource("7_54tai")
+
+[node name="Game" type="Node3D" node_paths=PackedStringArray("_level1")]
+script = ExtResource("1_6anv2")
+_level1 = NodePath("Level1")
+
+[node name="BlockManager" type="Node" parent="."]
+script = ExtResource("1_htth5")
+Air = SubResource("Resource_80u4q")
+Floor = SubResource("Resource_buktw")
+FloorGrass = SubResource("Resource_ae1a8")
+FloorWood = SubResource("Resource_psr55")
+Wall = SubResource("Resource_fljls")
+WallGrass = SubResource("Resource_qhd6h")
+
+[node name="Level1" parent="." instance=ExtResource("8_uyfth")]
+_levelTexture = ExtResource("9_do20y")
+_hasCeiling = false
+_floorGrassColor = Color(0, 0.624757, 1.54018e-06, 1)
+_wallGrassColor = Color(4.21144e-07, 0.41793, 3.85046e-07, 1)
