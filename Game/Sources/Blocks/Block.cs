@@ -8,6 +8,11 @@ public abstract class Block
     public LayerType LayerType { get; protected set; } = LayerType.Main;
     public Color? Color { get; protected set; }
 
+    public static Block GetCeiling(uint color)
+    {
+        return new BlockFloor();
+    }
+
     public static Block GetFloor(uint color, bool hasCeiling)
     {
         Block? block = color switch

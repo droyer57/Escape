@@ -13,7 +13,7 @@ _level1 = NodePath("Level1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.1854, 4.77346, 31.5666)
 
 [node name="Level1" parent="." instance=ExtResource("8_uyfth")]
-_levelTexture = ExtResource("9_do20y")
 _hasCeiling = false
+_levelTexture = ExtResource("9_do20y")
 FloorGrassColor = Color(0, 0.537255, 0, 1)
 WallGrassColor = Color(0, 0.384314, 0, 1)

@@ -1,18 +1,17 @@
-using System;
 using Godot;
 
 public partial class Player : CharacterBody3D
 {
     private readonly float _gravity = ProjectSettings.GetSetting("physics/3d/default_gravity").AsSingle();
 
-    private float _mouseSensitivity = 0.3f;
-    private float _movementSpeed = 10f;
-    private float _jumpVelocity = 5f;
-
     private Camera3D _camera = null!;
-    private Node3D _head = null!;
 
     private float _cameraXRotation;
+    private Node3D _head = null!;
+    private float _jumpVelocity = 5f;
+
+    private float _mouseSensitivity = 0.3f;
+    private float _movementSpeed = 10f;
 
     public override void _Ready()
     {
@@ -24,25 +23,16 @@ public partial class Player : CharacterBody3D
 
     public override void _Process(double delta)
     {
-        if (Input.IsKeyPressed(Key.Escape))
-        {
-            GetTree().Quit();
-        }
+        if (Input.IsKeyPressed(Key.Escape)) GetTree().Quit();
     }
 
     public override void _PhysicsProcess(double delta)
     {
         var velocity = Velocity;
 
-        if (!IsOnFloor())
-        {
-            velocity.Y -= _gravity * (float)delta;
-        }
+        if (!IsOnFloor()) velocity.Y -= _gravity * (float)delta;
 
-        if (Input.IsActionJustPressed("Jump") && IsOnFloor())
-        {
-            velocity.Y = _jumpVelocity;
-        }
+        if (Input.IsActionJustPressed("Jump") && IsOnFloor()) velocity.Y = _jumpVelocity;
 
         var inputDir = Input.GetVector("MoveLeft", "MoveRight", "MoveBackward", "MoveForward");
 

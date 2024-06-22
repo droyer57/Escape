@@ -1,5 +1,3 @@
-using Godot;
-
 namespace Escape.Blocks;
 
 public sealed class BlockFloor : Block

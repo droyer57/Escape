@@ -6,11 +6,15 @@ namespace Escape;
 [Tool]
 public partial class Layer : StaticBody3D
 {
-    [Export] private Texture2D _texture = null!;
-    [Export] private LayerType _type;
+    private readonly int[] _back = [7, 5, 4, 6];
+    private readonly int[] _bottom = [0, 4, 5, 1];
+    private readonly int[] _front = [2, 0, 1, 3];
+    private readonly int[] _left = [6, 4, 0, 2];
+    private readonly int[] _right = [3, 1, 5, 7];
 
     private readonly SurfaceTool _surfaceTool = new();
-    private StandardMaterial3D _material = null!;
+
+    private readonly int[] _top = [2, 3, 7, 6];
 
     private readonly Vector3I[] _vertices =
     [
@@ -24,17 +28,14 @@ public partial class Layer : StaticBody3D
         new Vector3I(1, 1, 1)
     ];
 
-    private readonly int[] _top = [2, 3, 7, 6];
-    private readonly int[] _bottom = [0, 4, 5, 1];
-    private readonly int[] _left = [6, 4, 0, 2];
-    private readonly int[] _right = [3, 1, 5, 7];
-    private readonly int[] _back = [7, 5, 4, 6];
-    private readonly int[] _front = [2, 0, 1, 3];
-
-    private MeshInstance3D _meshInstance = null!;
     private CollisionShape3D _collisionShape = null!;
 
     private Level _level = null!;
+    private StandardMaterial3D _material = null!;
+
+    private MeshInstance3D _meshInstance = null!;
+    [Export] private Texture2D _texture = null!;
+    [Export] private LayerType _type;
 
     public override void _Ready()
     {
@@ -53,19 +54,13 @@ public partial class Layer : StaticBody3D
     {
         _level = level;
         _surfaceTool.Clear();
-        
+
         _surfaceTool.Begin(Mesh.PrimitiveType.Triangles);
 
         for (var x = 0; x < _level.Size.X; x++)
-        {
-            for (var y = 0; y < _level.Size.Y; y++)
-            {
-                for (var z = 0; z < _level.Size.Z; z++)
-                {
-                    CreateBlock(new Vector3I(x, y, z));
-                }
-            }
-        }
+        for (var y = 0; y < _level.Size.Y; y++)
+        for (var z = 0; z < _level.Size.Z; z++)
+            CreateBlock(new Vector3I(x, y, z));
 
         _surfaceTool.SetMaterial(_material);
         var mesh = _surfaceTool.Commit();
@@ -117,44 +112,17 @@ public partial class Layer : StaticBody3D
         else
         {
             if (block is BlockFloorGrass)
-            {
                 color = _level.FloorGrassColor;
-            }
             else if (block is BlockWallGrass)
-            {
                 color = _level.WallGrassColor;
-            }
         }
 
-        if (CheckTransparent(position + Vector3I.Up))
-        {
-            CreateFace(_top, position, block, color);
-        }
-
-        if (CheckTransparent(position + Vector3I.Down))
-        {
-            CreateFace(_bottom, position, block, color);
-        }
-
-        if (CheckTransparent(position + Vector3I.Left))
-        {
-            CreateFace(_left, position, block, color);
-        }
-
-        if (CheckTransparent(position + Vector3I.Right))
-        {
-            CreateFace(_right, position, block, color);
-        }
-
-        if (CheckTransparent(position + Vector3I.Forward))
-        {
-            CreateFace(_front, position, block, color);
-        }
-
-        if (CheckTransparent(position + Vector3I.Back))
-        {
-            CreateFace(_back, position, block, color);
-        }
+        if (CheckTransparent(position + Vector3I.Up)) CreateFace(_top, position, block, color);
+        if (CheckTransparent(position + Vector3I.Down)) CreateFace(_bottom, position, block, color);
+        if (CheckTransparent(position + Vector3I.Left)) CreateFace(_left, position, block, color);
+        if (CheckTransparent(position + Vector3I.Right)) CreateFace(_right, position, block, color);
+        if (CheckTransparent(position + Vector3I.Forward)) CreateFace(_front, position, block, color);
+        if (CheckTransparent(position + Vector3I.Back)) CreateFace(_back, position, block, color);
     }
 
     private bool CheckTransparent(Vector3I position)
