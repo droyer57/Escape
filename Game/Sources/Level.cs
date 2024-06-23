@@ -63,8 +63,36 @@ public partial class Level : Node3D
             }
         }
 
+        GenerateItems();
+
         _mainLayer.UpdateMesh(this);
         _liquidLayer.UpdateMesh(this);
+    }
+
+    public void GenerateItems()
+    {
+        for (var x = 0; x < Size.X; x++)
+        for (var y = 0; y < Size.Y; y++)
+        for (var z = 0; z < Size.Z; z++)
+        {
+            var pixel = _levelImage.GetPixel(x, z).ToRgba32();
+
+            if (y == 0)
+            {
+            }
+            else if (y == 1)
+            {
+                if (pixel == 0xFFD800FF)
+                {
+                    var torch = Game.NewTorch();
+                    torch.Init(Blocks, x, y, z);
+                    AddChild(torch);
+                }
+            }
+            else if (_hasCeiling && y == Size.Y - 1)
+            {
+            }
+        }
     }
 
     private void AnimateLiquid()
