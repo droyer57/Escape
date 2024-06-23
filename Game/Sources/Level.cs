@@ -18,6 +18,7 @@ public partial class Level : Node3D
 
     [Export] public Color FloorGrassColor { get; private set; } = new(1, 1, 1);
     [Export] public Color WallGrassColor { get; private set; } = new(1, 1, 1);
+    [Export] public Color FloorWoodColor { get; private set; } = new(1, 1, 1);
     public Block[,,] Blocks { get; private set; } = null!;
     public Vector3I Size { get; private set; }
 

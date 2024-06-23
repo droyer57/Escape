@@ -130,6 +130,8 @@ public partial class Layer : StaticBody3D
                 color = _level.FloorGrassColor;
             else if (block is BlockWallGrass)
                 color = _level.WallGrassColor;
+            else if (block is BlockFloorWood)
+                color = _level.FloorWoodColor;
         }
 
         if (CheckTransparent(position + Vector3I.Up)) CreateFace(_top, position, block, color);
