@@ -7,13 +7,13 @@ namespace Escape;
 [Tool]
 public partial class Level : Node3D
 {
-    private readonly List<BlockWater> _waterBlocks = [];
+    private readonly List<IBlockLiquid> _liquidBlocks = [];
     [Export] private bool _hasCeiling = true;
 
     private Image _levelImage = null!;
     [Export] private Texture2D _levelTexture = null!;
+    private Timer _liquidAnimationTimer = null!;
     private Layer _liquidLayer = null!;
-
     private Layer _mainLayer = null!;
 
     [Export] public Color FloorGrassColor { get; private set; } = new(1, 1, 1);
@@ -25,28 +25,15 @@ public partial class Level : Node3D
     {
         _mainLayer = GetNode<Layer>("MainLayer");
         _liquidLayer = GetNode<Layer>("LiquidLayer");
+        _liquidAnimationTimer = GetNode<Timer>("LiquidAnimationTimer");
 
         _levelImage = _levelTexture.GetImage();
         Size = new Vector3I(_levelImage.GetWidth(), _hasCeiling ? 3 : 2, _levelImage.GetHeight());
 
         Scale = Vector3.One * 3;
-    }
 
-    // private double _time;
-    // public override void _Process(double deltaTime)
-    // {
-    //     _time += deltaTime;
-    //     if (_time >= 0.5f)
-    //     {
-    //         foreach (var waterBlock in _waterBlocks)
-    //         {
-    //             waterBlock.Animate();
-    //         }
-    //         
-    //         _liquidLayer.UpdateMesh(this);
-    //         _time = 0;
-    //     }
-    // }
+        _liquidAnimationTimer.Timeout += AnimateLiquid;
+    }
 
     public void Generate()
     {
@@ -62,8 +49,8 @@ public partial class Level : Node3D
             {
                 var block = Block.GetFloor(pixel, _hasCeiling);
                 Blocks[x, y, z] = block;
-                if (block is BlockWater blockWater)
-                    _waterBlocks.Add(blockWater);
+                if (block is IBlockLiquid blockLiquid)
+                    _liquidBlocks.Add(blockLiquid);
             }
             else if (y == 1)
             {
@@ -71,11 +58,19 @@ public partial class Level : Node3D
             }
             else if (_hasCeiling && y == Size.Y - 1)
             {
-                Blocks[x, 2, z] = Block.GetCeiling(pixel);
+                Blocks[x, 2, z] = Block.GetCeiling();
             }
         }
 
         _mainLayer.UpdateMesh(this);
+        _liquidLayer.UpdateMesh(this);
+    }
+
+    private void AnimateLiquid()
+    {
+        foreach (var block in _liquidBlocks)
+            block.Animate();
+
         _liquidLayer.UpdateMesh(this);
     }
 }

@@ -8,7 +8,7 @@ public abstract class Block
     public LayerType LayerType { get; protected set; } = LayerType.Main;
     public Color? Color { get; protected set; }
 
-    public static Block GetCeiling(uint color)
+    public static Block GetCeiling()
     {
         return new BlockFloor();
     }
@@ -19,6 +19,7 @@ public abstract class Block
         {
             0x653A00FF => new BlockFloorWood(),
             0x0000FFFF => new BlockWater(),
+            0x7F0000FF => new BlockLava(),
             _ => null
         };
 

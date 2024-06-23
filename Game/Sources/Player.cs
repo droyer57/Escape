@@ -23,7 +23,8 @@ public partial class Player : CharacterBody3D
 
     public override void _Process(double delta)
     {
-        if (Input.IsKeyPressed(Key.Escape)) GetTree().Quit();
+        if (Input.IsKeyPressed(Key.Escape))
+            GetTree().Quit();
     }
 
     public override void _PhysicsProcess(double delta)
@@ -32,7 +33,8 @@ public partial class Player : CharacterBody3D
 
         if (!IsOnFloor()) velocity.Y -= _gravity * (float)delta;
 
-        if (Input.IsActionJustPressed("Jump") && IsOnFloor()) velocity.Y = _jumpVelocity;
+        if (Input.IsActionJustPressed("Jump") && IsOnFloor())
+            velocity.Y = _jumpVelocity;
 
         var inputDir = Input.GetVector("MoveLeft", "MoveRight", "MoveBackward", "MoveForward");
 

@@ -1,3 +1,4 @@
+using System.Threading;
 using Escape.Blocks;
 using Godot;
 
@@ -35,6 +36,7 @@ public partial class Layer : StaticBody3D
 
     private MeshInstance3D _meshInstance = null!;
     [Export] private Texture2D _texture = null!;
+    private Thread _thread = null!;
     [Export] private LayerType _type;
 
     public override void _Ready()
@@ -53,6 +55,13 @@ public partial class Layer : StaticBody3D
     public void UpdateMesh(Level level)
     {
         _level = level;
+
+        _thread = new Thread(UpdateMeshThread);
+        _thread.Start();
+    }
+
+    private void UpdateMeshThread()
+    {
         _surfaceTool.Clear();
 
         _surfaceTool.Begin(Mesh.PrimitiveType.Triangles);
@@ -65,8 +74,14 @@ public partial class Layer : StaticBody3D
         _surfaceTool.SetMaterial(_material);
         var mesh = _surfaceTool.Commit();
 
+        var shape = mesh.CreateTrimeshShape();
+        CallDeferred(nameof(UpdateMeshData), mesh, shape);
+    }
+
+    private void UpdateMeshData(ArrayMesh mesh, ConcavePolygonShape3D shape)
+    {
         _meshInstance.Mesh = mesh;
-        _collisionShape.Shape = mesh.CreateTrimeshShape();
+        _collisionShape.Shape = shape;
     }
 
     private void CreateFace(int[] face, Vector3I position, Block block, Color? color = null)

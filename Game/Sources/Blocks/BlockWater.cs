@@ -2,7 +2,7 @@ using Godot;
 
 namespace Escape.Blocks;
 
-public sealed class BlockWater : Block
+public sealed class BlockWater : Block, IBlockLiquid
 {
     public BlockWater()
     {
