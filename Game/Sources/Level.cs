@@ -10,6 +10,7 @@ public partial class Level : Node3D
     private const uint TorchPixel = 0xFFD800FF;
     public const uint LadderSmallPixel = 0xFF6A0000;
     public const uint LadderLargePixel = 0xFF6B0000;
+    public const uint LadderMask = 0xFFFF0000;
     private readonly List<IBlockLiquid> _liquidBlocks = [];
     [Export] private bool _hasCeiling = true;
 

@@ -76,16 +76,9 @@ public partial class Game : Node3D
         if (!_instance._changeLevelTimer.IsStopped()) return;
         _instance._changeLevelTimer.Start();
 
-        var ladders = _instance._ladders.Where(x => x.Id == id);
-        foreach (var ladder in ladders)
-        {
-            var level = (Level)ladder.GetParent();
-            if (level == _instance._currentLevel) continue;
-
-            _instance.CallDeferred(nameof(ChangeLevel), level, ladder.GlobalPosition + new Vector3(0.5f, 0, 0.5f) * 3,
-                id);
-            break;
-        }
+        var ladder = _instance._ladders.Where(x => x.Id == id).First(x => x.GetParent() != _instance._currentLevel);
+        var level = (Level)ladder.GetParent();
+        _instance.CallDeferred(nameof(ChangeLevel), level, ladder.GlobalPosition + new Vector3(0.5f, 0, 0.5f) * 3, id);
     }
 
     private Level GetLevel(int num)
