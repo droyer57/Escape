@@ -134,21 +134,27 @@ public partial class Layer : StaticBody3D
                 color = _level.FloorWoodColor;
         }
 
-        if (position.Y == 0 && CheckTransparent(position + Vector3I.Up))
-            CreateFace(_top, position, block, color);
-        if (position.Y == 2 && CheckTransparent(position + Vector3I.Down))
-            CreateFace(_bottom, position, block, color);
-
-        var isFloorOrCeiling = position.Y is 0 or 2;
-
-        if (!isFloorOrCeiling && CheckTransparent(position + Vector3I.Left))
-            CreateFace(_left, position, block, color);
-        if (!isFloorOrCeiling && CheckTransparent(position + Vector3I.Right))
-            CreateFace(_right, position, block, color);
-        if (!isFloorOrCeiling && CheckTransparent(position + Vector3I.Forward))
-            CreateFace(_front, position, block, color);
-        if (!isFloorOrCeiling && CheckTransparent(position + Vector3I.Back))
-            CreateFace(_back, position, block, color);
+        switch (position.Y)
+        {
+            case 0 when CheckTransparent(position + Vector3I.Up):
+                CreateFace(_top, position, block, color);
+                break;
+            case 2 when CheckTransparent(position + Vector3I.Down):
+                CreateFace(_bottom, position, block, color);
+                break;
+            case 1:
+            {
+                if (position.X != 0 && CheckTransparent(position + Vector3I.Left))
+                    CreateFace(_left, position, block, color);
+                if (position.X != _level.Size.X - 1 && CheckTransparent(position + Vector3I.Right))
+                    CreateFace(_right, position, block, color);
+                if (position.Z != 0 && CheckTransparent(position + Vector3I.Forward))
+                    CreateFace(_front, position, block, color);
+                if (position.Z != _level.Size.Z - 1 && CheckTransparent(position + Vector3I.Back))
+                    CreateFace(_back, position, block, color);
+                break;
+            }
+        }
     }
 
     private bool CheckTransparent(Vector3I position)
