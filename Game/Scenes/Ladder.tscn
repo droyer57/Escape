@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://dfywsm84mcggb"]
+
+[ext_resource type="Script" path="res://Sources/Ladder.cs" id="1_67j0e"]
+[ext_resource type="Texture2D" uid="uid://djrlolc4pc2og" path="res://Assets/Textures/Terrain/Ladder.png" id="1_se0cl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1q05o"]
+resource_local_to_scene = true
+transparency = 1
+albedo_color = Color(1, 0.460782, 0.146524, 1)
+albedo_texture = ExtResource("1_se0cl")
+uv1_scale = Vector3(0.5, 1, 1)
+texture_filter = 0
+texture_repeat = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_3j8yh"]
+flip_faces = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2dau8"]
+size = Vector3(0.4, 0.5, 0.001)
+
+[node name="Ladder" type="Area3D"]
+collision_layer = 4
+script = ExtResource("1_67j0e")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0.5)
+material_override = SubResource("StandardMaterial3D_1q05o")
+mesh = SubResource("QuadMesh_3j8yh")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.15, 0.5)
+shape = SubResource("BoxShape3D_2dau8")

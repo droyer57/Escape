@@ -4,7 +4,6 @@ using Godot;
 
 namespace Escape;
 
-[Tool]
 public partial class Layer : StaticBody3D
 {
     private readonly int[] _back = [7, 5, 4, 6];
@@ -58,6 +57,11 @@ public partial class Layer : StaticBody3D
 
         _thread = new Thread(UpdateMeshThread);
         _thread.Start();
+    }
+
+    public void SetActive(bool state)
+    {
+        _collisionShape.Disabled = !state;
     }
 
     private void UpdateMeshThread()
@@ -126,7 +130,7 @@ public partial class Layer : StaticBody3D
         }
         else
         {
-            if (block is BlockFloorGrass)
+            if (block is BlockFloorGrass or BlockHole)
                 color = _level.FloorGrassColor;
             else if (block is BlockWallGrass)
                 color = _level.WallGrassColor;

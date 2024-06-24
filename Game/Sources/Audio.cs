@@ -7,8 +7,9 @@ public partial class Audio : AudioStreamPlayer
     private static Audio _instance = null!;
 
     private Dictionary<AudioType, AudioStreamWav> _audioStreamMap = null!;
-    [Export] private AudioStreamWav _death = null!;
 
+    [Export] private AudioStreamWav _death = null!;
+    [Export] private AudioStreamWav _ladder = null!;
     [Export] private AudioStreamWav _splash = null!;
 
     public override void _Ready()
@@ -18,7 +19,8 @@ public partial class Audio : AudioStreamPlayer
         _audioStreamMap = new Dictionary<AudioType, AudioStreamWav>
         {
             { AudioType.Splash, _splash },
-            { AudioType.Death, _death }
+            { AudioType.Death, _death },
+            { AudioType.Ladder, _ladder }
         };
     }
 

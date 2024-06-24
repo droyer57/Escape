@@ -8,8 +8,11 @@ public abstract class Block
     public LayerType LayerType { get; protected set; } = LayerType.Main;
     public Color? Color { get; protected set; }
 
-    public static Block GetCeiling()
+    public static Block GetCeiling(uint color)
     {
+        if ((color & 0xFFFF0000) is Level.LadderLargePixel)
+            return new BlockHole();
+
         return new BlockFloor();
     }
 
@@ -24,6 +27,9 @@ public abstract class Block
         };
 
         if (block is not null) return block;
+
+        if ((color & 0xFFFF0000) is Level.LadderSmallPixel)
+            return new BlockHole();
 
         if (hasCeiling) return new BlockFloor();
         return new BlockFloorGrass();

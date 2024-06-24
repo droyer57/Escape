@@ -1,12 +1,15 @@
+using System;
 using System.Collections.Generic;
 using Escape.Blocks;
 using Godot;
 
 namespace Escape;
 
-[Tool]
 public partial class Level : Node3D
 {
+    private const uint TorchPixel = 0xFFD800FF;
+    public const uint LadderSmallPixel = 0xFF6A0000;
+    public const uint LadderLargePixel = 0xFF6B0000;
     private readonly List<IBlockLiquid> _liquidBlocks = [];
     [Export] private bool _hasCeiling = true;
 
@@ -22,6 +25,8 @@ public partial class Level : Node3D
     public Block[,,] Blocks { get; private set; } = null!;
     public Vector3I Size { get; private set; }
 
+    public Vector3 StartPosition { get; private set; }
+
     public override void _Ready()
     {
         _mainLayer = GetNode<Layer>("MainLayer");
@@ -32,8 +37,6 @@ public partial class Level : Node3D
         Size = new Vector3I(_levelImage.GetWidth(), _hasCeiling ? 3 : 2, _levelImage.GetHeight());
 
         Scale = Vector3.One * 3;
-
-        _liquidAnimationTimer.Timeout += AnimateLiquid;
     }
 
     public void Generate()
@@ -59,9 +62,15 @@ public partial class Level : Node3D
             }
             else if (_hasCeiling && y == Size.Y - 1)
             {
-                Blocks[x, 2, z] = Block.GetCeiling();
+                Blocks[x, 2, z] = Block.GetCeiling(pixel);
             }
+
+            if (y == 1 && pixel == 0x99C1F1FF) // Temp
+                StartPosition = new Vector3(x + 0.5f, y, z + 0.5f) * Scale;
         }
+
+        if (_liquidBlocks.Count > 0)
+            _liquidAnimationTimer.Timeout += AnimateLiquid;
 
         GenerateItems();
 
@@ -69,28 +78,51 @@ public partial class Level : Node3D
         _liquidLayer.UpdateMesh(this);
     }
 
-    public void GenerateItems()
+    public void SetActive(bool state)
+    {
+        if (state)
+            Show();
+        else
+            Hide();
+
+        _mainLayer.SetActive(state);
+        _liquidLayer.SetActive(state);
+
+        if (state)
+            _liquidAnimationTimer.Start();
+        else
+            _liquidAnimationTimer.Stop();
+
+        // todo: check torch
+        // todo: check ladder
+    }
+
+    private void GenerateItems()
     {
         for (var x = 0; x < Size.X; x++)
-        for (var y = 0; y < Size.Y; y++)
         for (var z = 0; z < Size.Z; z++)
         {
             var pixel = _levelImage.GetPixel(x, z).ToRgba32();
+            const int y = 1;
 
-            if (y == 0)
+            if (pixel == TorchPixel)
             {
+                var torch = Game.NewTorch();
+                torch.Init(Blocks, x, y, z);
+                AddChild(torch);
             }
-            else if (y == 1)
+            else if ((pixel & 0xFFFF0000) is LadderSmallPixel or LadderLargePixel)
             {
-                if (pixel == 0xFFD800FF)
+                var ladderType = (pixel & 0xFFFF0000) switch
                 {
-                    var torch = Game.NewTorch();
-                    torch.Init(Blocks, x, y, z);
-                    AddChild(torch);
-                }
-            }
-            else if (_hasCeiling && y == Size.Y - 1)
-            {
+                    LadderSmallPixel => LadderType.Small,
+                    LadderLargePixel => LadderType.Large,
+                    _ => throw new ArgumentOutOfRangeException()
+                };
+
+                var id = (pixel & 0x0000FF00) >> 8;
+                var ladder = Game.NewLadder(x, y, z, ladderType, (int)id);
+                AddChild(ladder);
             }
         }
     }
