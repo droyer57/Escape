@@ -23,8 +23,12 @@ public partial class Player : CharacterBody3D
     private bool _hasEnteredWater;
     private Node3D _head = null!;
     private float _headbobTime;
+    private float _headDeathFactor = 1.65f;
+    private float _headDeathTransitionSpeed = 5.0f;
     private float _headInWaterFactor = 1.5f;
     private float _headInWaterTransitionSpeed = 15.0f;
+    private Control _hud = null!;
+    private bool _isDead;
 
     private bool _isInWater;
     private float _jumpHeight = 1;
@@ -41,11 +45,13 @@ public partial class Player : CharacterBody3D
     private float _walkSpeed = 10.0f;
 
     private float MovementSpeed => _isInWater ? _walkSpeed * 0.5f : _walkSpeed;
+    private float HeadTransitionSpeed => _isDead ? _headDeathTransitionSpeed : _headInWaterTransitionSpeed;
 
     public override void _Ready()
     {
         _camera = GetNode<Camera3D>("Head/Camera");
         _head = GetNode<Node3D>("Head");
+        _hud = GetNode<Control>("HUD");
 
         Input.MouseMode = Input.MouseModeEnum.Captured;
 
@@ -64,7 +70,7 @@ public partial class Player : CharacterBody3D
         if (Input.IsKeyPressed(Key.Escape))
             GetTree().Quit();
 
-        _head.Position = _head.Position.Lerp(_targetHeadPosition, (float)deltaTime * _headInWaterTransitionSpeed);
+        _head.Position = _head.Position.Lerp(_targetHeadPosition, (float)deltaTime * HeadTransitionSpeed);
     }
 
     public override void _PhysicsProcess(double deltaTime)
@@ -72,11 +78,14 @@ public partial class Player : CharacterBody3D
         _velocity = Velocity;
 
         var inputDir = Input.GetVector("Left", "Right", "Backward", "Forward");
+        if (_isDead)
+            inputDir = Vector2.Zero;
+
         _targetDir = GlobalTransform.Basis * new Vector3(inputDir.X, 0, -inputDir.Y);
 
         if (IsOnFloor())
         {
-            if (Input.IsActionPressed("Jump") && !_isInWater)
+            if (Input.IsActionPressed("Jump") && !_isInWater && !_isDead)
                 _velocity.Y = _jumpVelocity;
 
             HandleGroundPhysics((float)deltaTime);
@@ -93,6 +102,8 @@ public partial class Player : CharacterBody3D
 
     public override void _Input(InputEvent @event)
     {
+        if (_isDead) return;
+
         if (Input.MouseMode == Input.MouseModeEnum.Captured)
             if (@event is InputEventMouseMotion mouseMotion)
             {
@@ -154,7 +165,7 @@ public partial class Player : CharacterBody3D
 
     private void HandleBlockCollision()
     {
-        if (Position == _lastPosition) return;
+        if (Position == _lastPosition || _isDead) return;
         _lastPosition = Position;
 
         var position = Position / 3f;
@@ -178,5 +189,17 @@ public partial class Player : CharacterBody3D
 
             _targetHeadPosition += Vector3.Up * _headInWaterFactor;
         }
+        else if (block is BlockLava)
+        {
+            Dead();
+        }
+    }
+
+    private void Dead()
+    {
+        _isDead = true;
+        _targetHeadPosition += Vector3.Down * _headDeathFactor;
+        Audio.Play(AudioType.Death);
+        _hud.GetNode<TextureRect>("Crosshair").Hide();
     }
 }

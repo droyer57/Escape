@@ -2,5 +2,6 @@ namespace Escape;
 
 public enum AudioType
 {
-    Splash
+    Splash,
+    Death
 }

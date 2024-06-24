@@ -29,7 +29,7 @@ sky_mode = 2
 environment = SubResource("Environment_mfmws")
 
 [node name="Player" parent="." instance=ExtResource("11_xmdou")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.4419, 3, 31.567)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.0168, 3, 31.4431)
 
 [node name="Level1" parent="." instance=ExtResource("8_uyfth")]
 _hasCeiling = false
