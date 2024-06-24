@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://cb1mcuorpbiyg"]
+[gd_scene load_steps=9 format=3 uid="uid://cb1mcuorpbiyg"]
 
 [ext_resource type="Script" path="res://Sources/Game.cs" id="1_6anv2"]
 [ext_resource type="PackedScene" uid="uid://bn4sxavp7nd6u" path="res://Scenes/Torch.tscn" id="2_w7dt6"]
@@ -6,7 +6,16 @@
 [ext_resource type="Texture2D" uid="uid://c6k7xh6650qeq" path="res://Assets/Textures/Levels/Map1.png" id="9_do20y"]
 [ext_resource type="PackedScene" uid="uid://dra54lfhj4dlj" path="res://Scenes/Player.tscn" id="11_xmdou"]
 
-[sub_resource type="Environment" id="Environment_v2bee"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5yb25"]
+sky_curve = 1.0
+
+[sub_resource type="Sky" id="Sky_5dsi0"]
+sky_material = SubResource("ProceduralSkyMaterial_5yb25")
+
+[sub_resource type="Environment" id="Environment_mfmws"]
+background_mode = 2
+background_energy_multiplier = 2.0
+sky = SubResource("Sky_5dsi0")
 
 [node name="Game" type="Node3D" node_paths=PackedStringArray("_level1")]
 script = ExtResource("1_6anv2")
@@ -14,17 +23,17 @@ _level1 = NodePath("Level1")
 _torchScene = ExtResource("2_w7dt6")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-light_energy = 0.5
+sky_mode = 2
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_v2bee")
+environment = SubResource("Environment_mfmws")
 
 [node name="Player" parent="." instance=ExtResource("11_xmdou")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.1854, 4.77346, 31.5666)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.4419, 3, 31.567)
 
 [node name="Level1" parent="." instance=ExtResource("8_uyfth")]
 _hasCeiling = false
 _levelTexture = ExtResource("9_do20y")
 FloorGrassColor = Color(0, 0.537255, 0, 1)
 WallGrassColor = Color(0, 0.384314, 0, 1)
-FloorWoodColor = Color(0.396078, 0.227451, 0, 1)
+FloorWoodColor = Color(0.377279, 0.216194, 1.44392e-07, 1)

@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3 uid="uid://dm3if5sdv6uvk"]
+
+[ext_resource type="Texture2D" uid="uid://gldf17g6c86c" path="res://Assets/Textures/Cursor.png" id="1_etamx"]
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Crosshair" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_etamx")
+stretch_mode = 3

@@ -10,6 +10,7 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 script = ExtResource("1_5v8v2")
 
 [node name="LiquidAnimationTimer" type="Timer" parent="."]
+wait_time = 0.5
 autostart = true
 
 [node name="MainLayer" parent="." instance=ExtResource("2_bcxv2")]
