@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://c3rfquc5yah82"]
+
+[ext_resource type="AudioStream" uid="uid://cs524l8rtu4v0" path="res://Assets/Sounds/Splash.wav" id="1_k0na0"]
+[ext_resource type="Script" path="res://Sources/Audio.cs" id="1_ph5fx"]
+
+[node name="Audio" type="AudioStreamPlayer"]
+script = ExtResource("1_ph5fx")
+_splash = ExtResource("1_k0na0")

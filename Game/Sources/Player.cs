@@ -1,4 +1,6 @@
 using System;
+using Escape;
+using Escape.Blocks;
 using Godot;
 
 public partial class Player : CharacterBody3D
@@ -18,18 +20,27 @@ public partial class Player : CharacterBody3D
     private float _groundAccel = 14.0f;
     private float _groundDecel = 10.0f;
     private float _groundFriction = 6.0f;
+    private bool _hasEnteredWater;
     private Node3D _head = null!;
     private float _headbobTime;
+    private float _headInWaterFactor = 1.5f;
+    private float _headInWaterTransitionSpeed = 15.0f;
+
+    private bool _isInWater;
     private float _jumpHeight = 1;
 
     private float _jumpVelocity;
+    private Vector3 _lastPosition;
     private float _lookSensitivity = 0.3f;
     private float _maxMouseRotX = 90;
 
     private float _minMouseRotX = -90;
     private Vector3 _targetDir;
+    private Vector3 _targetHeadPosition;
     private Vector3 _velocity;
     private float _walkSpeed = 10.0f;
+
+    private float MovementSpeed => _isInWater ? _walkSpeed * 0.5f : _walkSpeed;
 
     public override void _Ready()
     {
@@ -43,12 +54,17 @@ public partial class Player : CharacterBody3D
         _maxMouseRotX = Mathf.DegToRad(_maxMouseRotX);
 
         _jumpVelocity = MathF.Sqrt(2 * _gravityScale * _gravity * _jumpHeight);
+
+        _targetHeadPosition = _head.Position;
+        _lastPosition = Position;
     }
 
-    public override void _Process(double delta)
+    public override void _Process(double deltaTime)
     {
         if (Input.IsKeyPressed(Key.Escape))
             GetTree().Quit();
+
+        _head.Position = _head.Position.Lerp(_targetHeadPosition, (float)deltaTime * _headInWaterTransitionSpeed);
     }
 
     public override void _PhysicsProcess(double deltaTime)
@@ -60,10 +76,11 @@ public partial class Player : CharacterBody3D
 
         if (IsOnFloor())
         {
-            if (Input.IsActionPressed("Jump"))
+            if (Input.IsActionPressed("Jump") && !_isInWater)
                 _velocity.Y = _jumpVelocity;
 
             HandleGroundPhysics((float)deltaTime);
+            HandleBlockCollision();
         }
         else
         {
@@ -89,10 +106,10 @@ public partial class Player : CharacterBody3D
     private void HandleGroundPhysics(float deltaTime)
     {
         var currentSpeedInTargetDir = _velocity.Dot(_targetDir);
-        var addSpeedTillCap = _walkSpeed - currentSpeedInTargetDir;
+        var addSpeedTillCap = MovementSpeed - currentSpeedInTargetDir;
         if (addSpeedTillCap > 0)
         {
-            var accelSpeed = _groundAccel * deltaTime * _walkSpeed;
+            var accelSpeed = _groundAccel * deltaTime * MovementSpeed;
             accelSpeed = MathF.Min(accelSpeed, addSpeedTillCap);
             _velocity += accelSpeed * _targetDir;
         }
@@ -133,5 +150,33 @@ public partial class Player : CharacterBody3D
             0
         );
         _camera.Transform = transform;
+    }
+
+    private void HandleBlockCollision()
+    {
+        if (Position == _lastPosition) return;
+        _lastPosition = Position;
+
+        var position = Position / 3f;
+        var x = (int)MathF.Floor(position.X);
+        var z = (int)MathF.Floor(position.Z);
+
+        var block = Game.GetBlock(x, 0, z);
+        if (block is BlockWater && !_hasEnteredWater)
+        {
+            _isInWater = true;
+            _hasEnteredWater = true;
+
+            Audio.Play(AudioType.Splash);
+
+            _targetHeadPosition += Vector3.Down * _headInWaterFactor;
+        }
+        else if (block is not BlockWater && _hasEnteredWater)
+        {
+            _isInWater = false;
+            _hasEnteredWater = false;
+
+            _targetHeadPosition += Vector3.Up * _headInWaterFactor;
+        }
     }
 }

@@ -1,0 +1,29 @@
+using System.Collections.Generic;
+using Escape;
+using Godot;
+
+public partial class Audio : AudioStreamPlayer
+{
+    private static Audio _instance = null!;
+
+    private Dictionary<AudioType, AudioStreamWav> _audioStreamMap = null!;
+
+    [Export] private AudioStreamWav _splash = null!;
+
+    public override void _Ready()
+    {
+        _instance = this;
+
+        _audioStreamMap = new Dictionary<AudioType, AudioStreamWav>
+        {
+            { AudioType.Splash, _splash }
+        };
+    }
+
+    public static void Play(AudioType type)
+    {
+        var audioStreamPlayer = (AudioStreamPlayer)_instance;
+        audioStreamPlayer.Stream = _instance._audioStreamMap[type];
+        audioStreamPlayer.Play();
+    }
+}
