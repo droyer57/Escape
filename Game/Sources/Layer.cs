@@ -130,12 +130,16 @@ public partial class Layer : StaticBody3D
         }
         else
         {
-            if (block is BlockFloorGrass or BlockHole)
+            if (block is BlockFloorGrass)
                 color = _level.FloorGrassColor;
             else if (block is BlockWallGrass)
                 color = _level.WallGrassColor;
             else if (block is BlockFloorWood)
                 color = _level.FloorWoodColor;
+            else if (block is BlockWall or BlockWallPulse)
+                color = _level.WallColor;
+            else if (block is BlockFloor or BlockHole)
+                color = _level.FloorColor;
         }
 
         switch (position.Y)

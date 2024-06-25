@@ -51,36 +51,67 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
 [node name="Level1" parent="Levels" instance=ExtResource("8_uyfth")]
 _hasCeiling = false
 _levelTexture = ExtResource("9_do20y")
-FloorGrassColor = Color(0, 0.537255, 0, 1)
-WallGrassColor = Color(0, 0.384314, 0, 1)
-FloorWoodColor = Color(0.377279, 0.216194, 1.44392e-07, 1)
+WallColor = Color(0.701961, 0.807843, 0.886275, 1)
+WallGrassColor = Color(0.164706, 0.686275, 0.2, 1)
+FloorColor = Color(0.313726, 0.509804, 0.32549, 1)
+FloorGrassColor = Color(0.313726, 0.509804, 0.32549, 1)
+FloorWoodColor = Color(0.709804, 0.4, 0, 1)
 
 [node name="Level2" parent="Levels" instance=ExtResource("8_uyfth")]
 visible = false
 _levelTexture = ExtResource("6_v5j8c")
+WallColor = Color(0.701961, 0.807843, 0.886275, 1)
+FloorColor = Color(0.611765, 0.627451, 0.607843, 1)
 
 [node name="Level3" parent="Levels" instance=ExtResource("8_uyfth")]
 visible = false
 _levelTexture = ExtResource("10_qhxvh")
+WallColor = Color(0.701961, 0.807843, 0.886275, 1)
+FloorColor = Color(0.611765, 0.627451, 0.607843, 1)
 
 [node name="Level4" parent="Levels" instance=ExtResource("8_uyfth")]
 visible = false
 _hasCeiling = false
 _levelTexture = ExtResource("11_ormqm")
+WallColor = Color(0.627451, 0.627451, 0.627451, 1)
+WallGrassColor = Color(0.164706, 0.686275, 0.2, 1)
+FloorColor = Color(0.313726, 0.509804, 0.32549, 1)
+FloorGrassColor = Color(0.313726, 0.509804, 0.32549, 1)
+FloorWoodColor = Color(0.709804, 0.4, 0, 1)
 
 [node name="Level5" parent="Levels" instance=ExtResource("8_uyfth")]
 visible = false
 _levelTexture = ExtResource("12_2r87r")
+WallColor = Color(0.776471, 0.286275, 0.329412, 1)
+WallGrassColor = Color(0.164706, 0.686275, 0.2, 1)
+FloorColor = Color(0.556863, 0.290196, 0.317647, 1)
+FloorGrassColor = Color(0.313726, 0.509804, 0.32549, 1)
+FloorWoodColor = Color(0.709804, 0.4, 0, 1)
 
 [node name="Level6" parent="Levels" instance=ExtResource("8_uyfth")]
 visible = false
 _levelTexture = ExtResource("13_oug37")
+WallColor = Color(0.419608, 0.909804, 1, 1)
+WallGrassColor = Color(0.164706, 0.686275, 0.2, 1)
+FloorColor = Color(0.721569, 0.858824, 0.878431, 1)
+FloorGrassColor = Color(0.313726, 0.509804, 0.32549, 1)
+FloorWoodColor = Color(0.709804, 0.4, 0, 1)
 
 [node name="Level7" parent="Levels" instance=ExtResource("8_uyfth")]
 visible = false
 _levelTexture = ExtResource("14_0oqey")
+WallColor = Color(0.811765, 0.678431, 0.858824, 1)
+WallGrassColor = Color(0.164706, 0.686275, 0.2, 1)
+FloorColor = Color(0.541176, 0.392157, 0.588235, 1)
+FloorGrassColor = Color(0.313726, 0.509804, 0.32549, 1)
+FloorWoodColor = Color(0.709804, 0.4, 0, 1)
 
 [node name="Level8" parent="Levels" instance=ExtResource("8_uyfth")]
 visible = false
 _hasCeiling = false
 _levelTexture = ExtResource("15_ahk76")
+WallColor = Color(0.701961, 0.807843, 0.886275, 1)
+WallGrassColor = Color(0.164706, 0.686275, 0.2, 1)
+FloorColor = Color(0.313726, 0.509804, 0.32549, 1)
+FloorGrassColor = Color(0.313726, 0.509804, 0.32549, 1)
+FloorWoodColor = Color(0.709804, 0.4, 0, 1)

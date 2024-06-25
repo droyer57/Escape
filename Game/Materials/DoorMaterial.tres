@@ -4,6 +4,7 @@
 
 [resource]
 resource_local_to_scene = true
+albedo_color = Color(0.588235, 0.588235, 0.588235, 1)
 albedo_texture = ExtResource("1_yxbni")
 texture_filter = 0
 texture_repeat = false
