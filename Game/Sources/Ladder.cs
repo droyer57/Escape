@@ -41,4 +41,9 @@ public partial class Ladder : Area3D
 
         material.Uv1Offset = new Vector3(offset, 0, 0);
     }
+
+    public void SetActive(bool state)
+    {
+        _collider.Disabled = !state;
+    }
 }

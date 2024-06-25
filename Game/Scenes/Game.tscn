@@ -21,10 +21,10 @@ sky = SubResource("Sky_5dsi0")
 
 [node name="Game" type="Node3D" node_paths=PackedStringArray("_level1", "_level2")]
 script = ExtResource("1_6anv2")
+_ladderScene = ExtResource("3_cpukt")
 _level1 = NodePath("Level1")
 _level2 = NodePath("Level2")
 _torchScene = ExtResource("2_w7dt6")
-_ladderScene = ExtResource("3_cpukt")
 
 [node name="ChangeLevelTimer" type="Timer" parent="."]
 one_shot = true

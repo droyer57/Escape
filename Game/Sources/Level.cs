@@ -11,6 +11,8 @@ public partial class Level : Node3D
     public const uint LadderSmallPixel = 0xFF6A0000;
     public const uint LadderLargePixel = 0xFF6B0000;
     public const uint LadderMask = 0xFFFF0000;
+    public const uint LadderIdMask = 0x0000FF00;
+    private readonly List<Ladder> _ladders = [];
     private readonly List<IBlockLiquid> _liquidBlocks = [];
     [Export] private bool _hasCeiling = true;
 
@@ -95,7 +97,9 @@ public partial class Level : Node3D
             _liquidAnimationTimer.Stop();
 
         // todo: check torch
-        // todo: check ladder
+
+        foreach (var ladder in _ladders)
+            ladder.SetActive(state);
     }
 
     private void GenerateItems()
@@ -112,17 +116,18 @@ public partial class Level : Node3D
                 torch.Init(Blocks, x, y, z);
                 AddChild(torch);
             }
-            else if ((pixel & 0xFFFF0000) is LadderSmallPixel or LadderLargePixel)
+            else if ((pixel & LadderMask) is LadderSmallPixel or LadderLargePixel)
             {
-                var ladderType = (pixel & 0xFFFF0000) switch
+                var ladderType = (pixel & LadderMask) switch
                 {
                     LadderSmallPixel => LadderType.Small,
                     LadderLargePixel => LadderType.Large,
                     _ => throw new ArgumentOutOfRangeException()
                 };
 
-                var id = (pixel & 0x0000FF00) >> 8;
+                var id = (pixel & LadderIdMask) >> 8;
                 var ladder = Game.NewLadder(x, y, z, ladderType, (int)id);
+                _ladders.Add(ladder);
                 AddChild(ladder);
             }
         }
