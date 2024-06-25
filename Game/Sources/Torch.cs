@@ -6,16 +6,11 @@ public partial class Torch : Node3D
 {
     private StandardMaterial3D _material = null!;
     private MeshInstance3D _mesh = null!;
-    private Timer _timer = null!;
 
     public override void _Ready()
     {
-        _timer = GetNode<Timer>("Timer");
         _mesh = GetNode<MeshInstance3D>("Mesh");
-
         _material = (StandardMaterial3D)_mesh.MaterialOverride;
-
-        _timer.Timeout += TimerOnTimeout;
     }
 
     public override void _Process(double deltaTime)
@@ -40,7 +35,7 @@ public partial class Torch : Node3D
         Position = position;
     }
 
-    private void TimerOnTimeout()
+    public void Animate()
     {
         var offset = _material.Uv1Offset.X;
         // ReSharper disable once CompareOfFloatsByEqualityOperator

@@ -11,16 +11,18 @@ public partial class Level : Node3D
     public const uint LadderSmallPixel = 0xFF6A0000;
     public const uint LadderLargePixel = 0xFF6B0000;
     public const uint LadderMask = 0xFFFF0000;
-    public const uint LadderIdMask = 0x0000FF00;
+    private const uint LadderIdMask = 0x0000FF00;
     private readonly List<Ladder> _ladders = [];
     private readonly List<IBlockLiquid> _liquidBlocks = [];
     [Export] private bool _hasCeiling = true;
 
     private Image _levelImage = null!;
     [Export] private Texture2D _levelTexture = null!;
-    private Timer _liquidAnimationTimer = null!;
     private Layer _liquidLayer = null!;
+    private Timer _liquidTimer = null!;
     private Layer _mainLayer = null!;
+    private Torch? _torch;
+    private Timer _torchTimer = null!;
 
     [Export] public Color FloorGrassColor { get; private set; } = new(1, 1, 1);
     [Export] public Color WallGrassColor { get; private set; } = new(1, 1, 1);
@@ -34,7 +36,8 @@ public partial class Level : Node3D
     {
         _mainLayer = GetNode<Layer>("MainLayer");
         _liquidLayer = GetNode<Layer>("LiquidLayer");
-        _liquidAnimationTimer = GetNode<Timer>("LiquidAnimationTimer");
+        _liquidTimer = GetNode<Timer>("LiquidTimer");
+        _torchTimer = GetNode<Timer>("TorchTimer");
 
         _levelImage = _levelTexture.GetImage();
         Size = new Vector3I(_levelImage.GetWidth(), _hasCeiling ? 3 : 2, _levelImage.GetHeight());
@@ -73,7 +76,7 @@ public partial class Level : Node3D
         }
 
         if (_liquidBlocks.Count > 0)
-            _liquidAnimationTimer.Timeout += AnimateLiquid;
+            _liquidTimer.Timeout += AnimateLiquid;
 
         GenerateItems();
 
@@ -92,11 +95,14 @@ public partial class Level : Node3D
         _liquidLayer.SetActive(state);
 
         if (state)
-            _liquidAnimationTimer.Start();
+            _liquidTimer.Start();
         else
-            _liquidAnimationTimer.Stop();
+            _liquidTimer.Stop();
 
-        // todo: check torch
+        if (state && _torch is not null)
+            _torchTimer.Start();
+        else
+            _torchTimer.Stop();
 
         foreach (var ladder in _ladders)
             ladder.SetActive(state);
@@ -113,6 +119,7 @@ public partial class Level : Node3D
             if (pixel == TorchPixel)
             {
                 var torch = Game.NewTorch();
+                _torch ??= torch;
                 torch.Init(Blocks, x, y, z);
                 AddChild(torch);
             }
@@ -131,6 +138,9 @@ public partial class Level : Node3D
                 AddChild(ladder);
             }
         }
+
+        if (_torch is not null)
+            _torchTimer.Timeout += AnimateTorch;
     }
 
     private void AnimateLiquid()
@@ -139,5 +149,11 @@ public partial class Level : Node3D
             block.Animate();
 
         _liquidLayer.UpdateMesh(this);
+    }
+
+
+    private void AnimateTorch()
+    {
+        _torch?.Animate();
     }
 }
