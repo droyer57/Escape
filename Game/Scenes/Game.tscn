@@ -21,13 +21,11 @@ background_mode = 2
 background_energy_multiplier = 2.0
 sky = SubResource("Sky_5dsi0")
 
-[node name="Game" type="Node3D" node_paths=PackedStringArray("_level1", "_level2")]
+[node name="Game" type="Node3D"]
 script = ExtResource("1_6anv2")
 _barsScene = ExtResource("4_0c1d2")
 _doorScene = ExtResource("3_xbapq")
 _ladderScene = ExtResource("3_cpukt")
-_level1 = NodePath("Level1")
-_level2 = NodePath("Level2")
 _torchScene = ExtResource("2_w7dt6")
 
 [node name="ChangeLevelTimer" type="Timer" parent="."]

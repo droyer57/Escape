@@ -17,8 +17,8 @@ public partial class Game : Node3D
     private Level _currentLevel = null!;
     [Export] private PackedScene _doorScene = null!;
     [Export] private PackedScene _ladderScene = null!;
-    [Export] private Level? _level1;
-    [Export] private Level? _level2;
+    private Level _level1 = null!;
+    private Level _level2 = null!;
     [Export] private PackedScene _torchScene = null!;
 
     public static Player Player { get; private set; } = null!;
@@ -30,8 +30,11 @@ public partial class Game : Node3D
         Player = GetNode<Player>("Player");
         _changeLevelTimer = GetNode<Timer>("ChangeLevelTimer");
 
-        _level1?.Generate();
-        _level2?.Generate();
+        _level1 = GetNode<Level>("Level1");
+        _level2 = GetNode<Level>("Level2");
+
+        _level1.Generate();
+        _level2.Generate();
 
         for (var i = 1; i <= 2; i++)
         {
