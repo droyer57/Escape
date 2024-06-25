@@ -12,7 +12,10 @@ public partial class Level : Node3D
     public const uint LadderSmallPixel = 0xFF6A0000;
     public const uint LadderLargePixel = 0xFF6B0000;
     public const uint BlockMask = 0xFFFF0000;
-    private const uint BlockIdMask = 0x0000FF00;
+    public const uint BlockIdMask = 0x0000FF00;
+    private const uint DoorRegularPixel = 0x404040FF;
+    private const uint DoorPulsePixel = 0x41410000;
+    private readonly List<Door> _doors = [];
     private readonly List<Ladder> _ladders = [];
     private readonly List<IBlockLiquid> _liquidBlocks = [];
     [Export] private bool _hasCeiling = true;
@@ -111,6 +114,8 @@ public partial class Level : Node3D
 
         foreach (var ladder in _ladders)
             ladder.SetActive(state);
+        foreach (var door in _doors)
+            door.SetActive(state);
     }
 
     private void GenerateItems()
@@ -122,30 +127,52 @@ public partial class Level : Node3D
             const int y = 1;
 
             if (pixel == TorchPixel)
-            {
-                var torch = Game.NewTorch();
-                _torch ??= torch;
-                torch.Init(Blocks, x, y, z);
-                AddChild(torch);
-            }
+                GenerateTorch(x, y, z);
             else if ((pixel & BlockMask) is LadderSmallPixel or LadderLargePixel)
-            {
-                var ladderType = (pixel & BlockMask) switch
-                {
-                    LadderSmallPixel => LadderType.Small,
-                    LadderLargePixel => LadderType.Large,
-                    _ => throw new ArgumentOutOfRangeException()
-                };
-
-                var id = (pixel & BlockIdMask) >> 8;
-                var ladder = Game.NewLadder(x, y, z, ladderType, (int)id);
-                _ladders.Add(ladder);
-                AddChild(ladder);
-            }
+                GenerateLadder(x, y, z, pixel);
+            else if (pixel is DoorRegularPixel || (pixel & BlockMask) is DoorPulsePixel)
+                GenerateDoor(x, y, z, pixel);
         }
 
         if (_torch is not null)
             _torchTimer.Timeout += AnimateTorch;
+    }
+
+    private void GenerateTorch(int x, int y, int z)
+    {
+        var torch = Game.NewTorch();
+        _torch ??= torch;
+        torch.Init(Blocks, x, y, z);
+        AddChild(torch);
+    }
+
+    private void GenerateLadder(int x, int y, int z, uint pixel)
+    {
+        var ladderType = (pixel & BlockMask) switch
+        {
+            LadderSmallPixel => LadderType.Small,
+            LadderLargePixel => LadderType.Large,
+            _ => throw new ArgumentOutOfRangeException()
+        };
+
+        var id = (pixel & BlockIdMask) >> 8;
+        var ladder = Game.NewLadder(x, y, z, ladderType, (int)id);
+        _ladders.Add(ladder);
+        AddChild(ladder);
+    }
+
+    private void GenerateDoor(int x, int y, int z, uint pixel)
+    {
+        var doorType = DoorType.Regular;
+        if (pixel is DoorRegularPixel)
+            doorType = DoorType.Regular;
+        else if ((pixel & BlockMask) is DoorPulsePixel)
+            doorType = DoorType.Pulse;
+
+        var id = (pixel & BlockIdMask) >> 8;
+        var door = Game.NewDoor(x, y, z, doorType, Blocks, doorType == DoorType.Pulse ? (int)id : null);
+        _doors.Add(door);
+        AddChild(door);
     }
 
     private void AnimateLiquid()

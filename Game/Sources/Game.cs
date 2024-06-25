@@ -8,11 +8,13 @@ using Godot;
 public partial class Game : Node3D
 {
     private static Game _instance = null!;
+    private readonly List<Door> _doors = [];
 
     private readonly List<Ladder> _ladders = [];
     private Timer _changeLevelTimer = null!;
 
     private Level _currentLevel = null!;
+    [Export] private PackedScene _doorScene = null!;
     [Export] private PackedScene _ladderScene = null!;
     [Export] private Level? _level1;
     [Export] private Level? _level2;
@@ -62,6 +64,15 @@ public partial class Game : Node3D
         return ladder;
     }
 
+    public static Door NewDoor(int x, int y, int z, DoorType type, Block[,,] blocks, int? id)
+    {
+        var door = _instance._doorScene.Instantiate<Door>();
+        door.Init(x, y, z, type, blocks, id);
+        if (type == DoorType.Pulse)
+            _instance._doors.Add(door);
+        return door;
+    }
+
     public static Block GetBlock(int x, int y, int z)
     {
         if (x < 0 || x >= _instance._currentLevel.Size.X) return new BlockAir();
@@ -85,6 +96,15 @@ public partial class Game : Node3D
     {
         if (type is LayerType.WallPulse)
             _instance._currentLevel.WallPulseLayer.UpdateMesh(_instance._currentLevel);
+    }
+
+    public static void SwitchPulseDoor(int id)
+    {
+        foreach (var door in _instance._doors.Where(door => door.Id == id))
+        {
+            door.Switch();
+            break;
+        }
     }
 
     private Level GetLevel(int num)

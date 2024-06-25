@@ -48,7 +48,7 @@ public abstract class Block
             return block;
 
         if ((color & Level.BlockMask) is 0x42420000)
-            return new BlockWallPulse();
+            return new BlockWallPulse((int)(color & Level.BlockIdMask) >> 8);
 
         return new BlockAir();
     }

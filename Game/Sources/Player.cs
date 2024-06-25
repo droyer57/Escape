@@ -211,6 +211,13 @@ public partial class Player : CharacterBody3D
     {
         if (Input.IsActionJustPressed("Use") && _raycast.IsColliding())
         {
+            if (_raycast.GetCollider() is Door { Type: DoorType.Regular } door)
+            {
+                door.Switch();
+                door.PlaySound();
+                return;
+            }
+
             var blockPosition = (_raycast.GetCollisionPoint() - 0.5f * _raycast.GetCollisionNormal()) /
                                 Level.ScaleFactor;
 

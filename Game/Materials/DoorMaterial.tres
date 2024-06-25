@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://dfh7kihr76xwp"]
+
+[ext_resource type="Texture2D" uid="uid://34napi65opmy" path="res://Assets/Textures/Terrain/Door.png" id="1_yxbni"]
+
+[resource]
+resource_local_to_scene = true
+albedo_texture = ExtResource("1_yxbni")
+texture_filter = 0
+texture_repeat = false
