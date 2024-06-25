@@ -7,11 +7,12 @@ namespace Escape;
 
 public partial class Level : Node3D
 {
+    public const float ScaleFactor = 3;
     private const uint TorchPixel = 0xFFD800FF;
     public const uint LadderSmallPixel = 0xFF6A0000;
     public const uint LadderLargePixel = 0xFF6B0000;
-    public const uint LadderMask = 0xFFFF0000;
-    private const uint LadderIdMask = 0x0000FF00;
+    public const uint BlockMask = 0xFFFF0000;
+    private const uint BlockIdMask = 0x0000FF00;
     private readonly List<Ladder> _ladders = [];
     private readonly List<IBlockLiquid> _liquidBlocks = [];
     [Export] private bool _hasCeiling = true;
@@ -23,6 +24,7 @@ public partial class Level : Node3D
     private Layer _mainLayer = null!;
     private Torch? _torch;
     private Timer _torchTimer = null!;
+    public Layer WallPulseLayer { get; private set; } = null!;
 
     [Export] public Color FloorGrassColor { get; private set; } = new(1, 1, 1);
     [Export] public Color WallGrassColor { get; private set; } = new(1, 1, 1);
@@ -36,13 +38,14 @@ public partial class Level : Node3D
     {
         _mainLayer = GetNode<Layer>("MainLayer");
         _liquidLayer = GetNode<Layer>("LiquidLayer");
+        WallPulseLayer = GetNode<Layer>("WallPulseLayer");
         _liquidTimer = GetNode<Timer>("LiquidTimer");
         _torchTimer = GetNode<Timer>("TorchTimer");
 
         _levelImage = _levelTexture.GetImage();
         Size = new Vector3I(_levelImage.GetWidth(), _hasCeiling ? 3 : 2, _levelImage.GetHeight());
 
-        Scale = Vector3.One * 3;
+        Scale = Vector3.One * ScaleFactor;
     }
 
     public void Generate()
@@ -82,6 +85,7 @@ public partial class Level : Node3D
 
         _mainLayer.UpdateMesh(this);
         _liquidLayer.UpdateMesh(this);
+        WallPulseLayer.UpdateMesh(this);
     }
 
     public void SetActive(bool state)
@@ -93,6 +97,7 @@ public partial class Level : Node3D
 
         _mainLayer.SetActive(state);
         _liquidLayer.SetActive(state);
+        WallPulseLayer.SetActive(state);
 
         if (state)
             _liquidTimer.Start();
@@ -123,16 +128,16 @@ public partial class Level : Node3D
                 torch.Init(Blocks, x, y, z);
                 AddChild(torch);
             }
-            else if ((pixel & LadderMask) is LadderSmallPixel or LadderLargePixel)
+            else if ((pixel & BlockMask) is LadderSmallPixel or LadderLargePixel)
             {
-                var ladderType = (pixel & LadderMask) switch
+                var ladderType = (pixel & BlockMask) switch
                 {
                     LadderSmallPixel => LadderType.Small,
                     LadderLargePixel => LadderType.Large,
                     _ => throw new ArgumentOutOfRangeException()
                 };
 
-                var id = (pixel & LadderIdMask) >> 8;
+                var id = (pixel & BlockIdMask) >> 8;
                 var ladder = Game.NewLadder(x, y, z, ladderType, (int)id);
                 _ladders.Add(ladder);
                 AddChild(ladder);
@@ -150,7 +155,6 @@ public partial class Level : Node3D
 
         _liquidLayer.UpdateMesh(this);
     }
-
 
     private void AnimateTorch()
     {

@@ -1,12 +1,16 @@
-[gd_scene load_steps=5 format=3 uid="uid://c3rfquc5yah82"]
+[gd_scene load_steps=7 format=3 uid="uid://c3rfquc5yah82"]
 
 [ext_resource type="AudioStream" uid="uid://cs524l8rtu4v0" path="res://Assets/Sounds/Splash.wav" id="1_k0na0"]
 [ext_resource type="Script" path="res://Sources/Audio.cs" id="1_ph5fx"]
 [ext_resource type="AudioStream" uid="uid://dsdwa6wiw7dhx" path="res://Assets/Sounds/Death.wav" id="3_o1ngr"]
 [ext_resource type="AudioStream" uid="uid://e2adhm2164ct" path="res://Assets/Sounds/Ladder.wav" id="4_48ha5"]
+[ext_resource type="AudioStream" uid="uid://rnivv52f3ctj" path="res://Assets/Sounds/Click.wav" id="5_eefso"]
+[ext_resource type="AudioStream" uid="uid://cnq1oftqvlv0u" path="res://Assets/Sounds/Click2.wav" id="6_61imo"]
 
 [node name="Audio" type="AudioStreamPlayer"]
 script = ExtResource("1_ph5fx")
 _death = ExtResource("3_o1ngr")
-_splash = ExtResource("1_k0na0")
 _ladder = ExtResource("4_48ha5")
+_splash = ExtResource("1_k0na0")
+_click = ExtResource("5_eefso")
+_click2 = ExtResource("6_61imo")

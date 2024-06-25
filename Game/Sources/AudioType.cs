@@ -4,5 +4,7 @@ public enum AudioType
 {
     Splash,
     Death,
-    Ladder
+    Ladder,
+    Click,
+    Click2
 }

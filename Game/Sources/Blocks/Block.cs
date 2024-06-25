@@ -10,7 +10,7 @@ public abstract class Block
 
     public static Block GetCeiling(uint color)
     {
-        if ((color & Level.LadderMask) is Level.LadderLargePixel)
+        if ((color & Level.BlockMask) is Level.LadderLargePixel)
             return new BlockHole();
 
         return new BlockFloor();
@@ -28,7 +28,7 @@ public abstract class Block
 
         if (block is not null) return block;
 
-        if ((color & Level.LadderMask) is Level.LadderSmallPixel)
+        if ((color & Level.BlockMask) is Level.LadderSmallPixel)
             return new BlockHole();
 
         if (hasCeiling) return new BlockFloor();
@@ -37,11 +37,19 @@ public abstract class Block
 
     public static Block GetWall(uint color)
     {
-        return color switch
+        Block? block = color switch
         {
             0x93FF9BFF => new BlockWallGrass(),
             0xFFFFFFFF => new BlockWall(),
-            _ => new BlockAir()
+            _ => null
         };
+
+        if (block is not null)
+            return block;
+
+        if ((color & Level.BlockMask) is 0x42420000)
+            return new BlockWallPulse();
+
+        return new BlockAir();
     }
 }

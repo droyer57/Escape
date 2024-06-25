@@ -81,6 +81,12 @@ public partial class Game : Node3D
         _instance.CallDeferred(nameof(ChangeLevel), level, ladder.GlobalPosition + new Vector3(0.5f, 0, 0.5f) * 3, id);
     }
 
+    public static void UpdateLayer(LayerType type)
+    {
+        if (type is LayerType.WallPulse)
+            _instance._currentLevel.WallPulseLayer.UpdateMesh(_instance._currentLevel);
+    }
+
     private Level GetLevel(int num)
     {
         return num switch

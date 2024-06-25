@@ -3,5 +3,6 @@ namespace Escape;
 public enum LayerType
 {
     Main,
-    Liquid
+    Liquid,
+    WallPulse
 }

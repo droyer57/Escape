@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://cu5hm0l68dytd"]
+[gd_scene load_steps=6 format=3 uid="uid://cu5hm0l68dytd"]
 
 [ext_resource type="Script" path="res://Sources/Level.cs" id="1_5v8v2"]
 [ext_resource type="PackedScene" uid="uid://m2qjjukdhb1f" path="res://Scenes/Layer.tscn" id="2_bcxv2"]
 [ext_resource type="Texture2D" uid="uid://bf13gkmflhj1t" path="res://Assets/Textures/Terrain/MainLayer.png" id="3_uu5ph"]
 [ext_resource type="Texture2D" uid="uid://cm6mqgfmjwsa" path="res://Assets/Textures/Terrain/LiquidLayer.png" id="4_vkoq1"]
+[ext_resource type="Texture2D" uid="uid://dfsb84dn4ia2p" path="res://Assets/Textures/Terrain/WallPulse.png" id="5_wxeg6"]
 
 [node name="Level" type="Node3D"]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
@@ -22,3 +23,8 @@ _texture = ExtResource("3_uu5ph")
 [node name="LiquidLayer" parent="." instance=ExtResource("2_bcxv2")]
 _texture = ExtResource("4_vkoq1")
 _type = 1
+
+[node name="WallPulseLayer" parent="." instance=ExtResource("2_bcxv2")]
+collision_layer = 10
+_texture = ExtResource("5_wxeg6")
+_type = 2

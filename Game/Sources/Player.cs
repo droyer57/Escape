@@ -39,6 +39,7 @@ public partial class Player : CharacterBody3D
     private float _maxMouseRotX = 90;
 
     private float _minMouseRotX = -90;
+    private RayCast3D _raycast = null!;
     private Vector3 _targetDir;
     private Vector3 _targetHeadPosition;
     private Vector3 _velocity;
@@ -52,6 +53,7 @@ public partial class Player : CharacterBody3D
         _camera = GetNode<Camera3D>("Head/Camera");
         _head = GetNode<Node3D>("Head");
         _hud = GetNode<Control>("HUD");
+        _raycast = GetNode<RayCast3D>("Head/Camera/RayCast3D");
 
         Input.MouseMode = Input.MouseModeEnum.Captured;
 
@@ -71,6 +73,8 @@ public partial class Player : CharacterBody3D
             GetTree().Quit();
 
         _head.Position = _head.Position.Lerp(_targetHeadPosition, (float)deltaTime * HeadTransitionSpeed);
+
+        HandleRaycast();
     }
 
     public override void _PhysicsProcess(double deltaTime)
@@ -201,5 +205,25 @@ public partial class Player : CharacterBody3D
         _targetHeadPosition += Vector3.Down * _headDeathFactor;
         Audio.Play(AudioType.Death);
         _hud.GetNode<TextureRect>("Crosshair").Hide();
+    }
+
+    private void HandleRaycast()
+    {
+        if (Input.IsActionJustPressed("Use") && _raycast.IsColliding())
+        {
+            var blockPosition = (_raycast.GetCollisionPoint() - 0.5f * _raycast.GetCollisionNormal()) /
+                                Level.ScaleFactor;
+
+            var x = (int)Math.Floor(blockPosition.X);
+            var y = (int)Math.Floor(blockPosition.Y);
+            var z = (int)Math.Floor(blockPosition.Z);
+
+            var block = Game.GetBlock(x, y, z);
+            if (block is BlockWallPulse wallPulse)
+            {
+                wallPulse.Switch();
+                Game.UpdateLayer(LayerType.WallPulse);
+            }
+        }
     }
 }

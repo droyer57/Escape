@@ -7,6 +7,8 @@ public partial class Audio : AudioStreamPlayer
     private static Audio _instance = null!;
 
     private Dictionary<AudioType, AudioStreamWav> _audioStreamMap = null!;
+    [Export] private AudioStreamWav _click = null!;
+    [Export] private AudioStreamWav _click2 = null!;
 
     [Export] private AudioStreamWav _death = null!;
     [Export] private AudioStreamWav _ladder = null!;
@@ -20,7 +22,9 @@ public partial class Audio : AudioStreamPlayer
         {
             { AudioType.Splash, _splash },
             { AudioType.Death, _death },
-            { AudioType.Ladder, _ladder }
+            { AudioType.Ladder, _ladder },
+            { AudioType.Click, _click },
+            { AudioType.Click2, _click2 }
         };
     }
 
