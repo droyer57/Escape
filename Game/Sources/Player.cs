@@ -218,6 +218,12 @@ public partial class Player : CharacterBody3D
                 return;
             }
 
+            if (_raycast.GetCollider() is Bars bars)
+            {
+                bars.Cut();
+                return;
+            }
+
             var blockPosition = (_raycast.GetCollisionPoint() - 0.5f * _raycast.GetCollisionNormal()) /
                                 Level.ScaleFactor;
 

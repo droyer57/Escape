@@ -1,6 +1,7 @@
 using System;
 using Escape;
 using Escape.Blocks;
+using Escape.Extensions;
 using Godot;
 
 public partial class Door : StaticBody3D
@@ -45,12 +46,9 @@ public partial class Door : StaticBody3D
 
         materialFront.AlbedoTexture = texture;
 
-        if (GetBlock(x, y, z - 1) is not BlockAir && GetBlock(x, y, z + 1) is not BlockAir)
+        if (this.GetBlock(x, y, z - 1, _blocks) is not BlockAir && this.GetBlock(x, y, z + 1, _blocks) is not BlockAir)
         {
-            RotateY(Mathf.DegToRad(-90));
-            var position = Position;
-            position.X += 1;
-            Position = position;
+            this.Rotate();
             _isRotated = true;
         }
 
@@ -83,14 +81,5 @@ public partial class Door : StaticBody3D
     public void PlaySound()
     {
         Audio.Play(_isOpen ? AudioType.Click : AudioType.Click2);
-    }
-
-    private Block GetBlock(int x, int y, int z)
-    {
-        if (x < 0 || x >= _blocks.GetLength(0)) return new BlockAir();
-        if (y < 0 || y >= _blocks.GetLength(1)) return new BlockAir();
-        if (z < 0 || z >= _blocks.GetLength(2)) return new BlockAir();
-
-        return _blocks[x, y, z];
     }
 }

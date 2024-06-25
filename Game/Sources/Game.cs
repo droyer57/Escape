@@ -11,6 +11,7 @@ public partial class Game : Node3D
     private readonly List<Door> _doors = [];
 
     private readonly List<Ladder> _ladders = [];
+    [Export] private PackedScene _barsScene = null!;
     private Timer _changeLevelTimer = null!;
 
     private Level _currentLevel = null!;
@@ -18,7 +19,6 @@ public partial class Game : Node3D
     [Export] private PackedScene _ladderScene = null!;
     [Export] private Level? _level1;
     [Export] private Level? _level2;
-
     [Export] private PackedScene _torchScene = null!;
 
     public static Player Player { get; private set; } = null!;
@@ -73,6 +73,13 @@ public partial class Game : Node3D
         if (type == DoorType.Pulse)
             _instance._doors.Add(door);
         return door;
+    }
+
+    public static Bars NewBars(int x, int y, int z, Block[,,] blocks)
+    {
+        var bars = _instance._barsScene.Instantiate<Bars>();
+        bars.Init(x, y, z, blocks);
+        return bars;
     }
 
     public static Block GetBlock(int x, int y, int z)

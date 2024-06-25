@@ -9,6 +9,7 @@ public partial class Audio : AudioStreamPlayer
     private Dictionary<AudioType, AudioStreamWav> _audioStreamMap = null!;
     [Export] private AudioStreamWav _click = null!;
     [Export] private AudioStreamWav _click2 = null!;
+    [Export] private AudioStreamWav _cut = null!;
 
     [Export] private AudioStreamWav _death = null!;
     [Export] private AudioStreamWav _ladder = null!;
@@ -24,7 +25,8 @@ public partial class Audio : AudioStreamPlayer
             { AudioType.Death, _death },
             { AudioType.Ladder, _ladder },
             { AudioType.Click, _click },
-            { AudioType.Click2, _click2 }
+            { AudioType.Click2, _click2 },
+            { AudioType.Cut, _cut }
         };
     }
 

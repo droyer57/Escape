@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://cw3s5egubnxwo"]
+
+[ext_resource type="Script" path="res://Sources/Bars.cs" id="1_ouyia"]
+[ext_resource type="Material" uid="uid://bnp4wolbujn4q" path="res://Materials/BarsMaterial.tres" id="2_wvq7o"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_4afhr"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_cqjvy"]
+flip_faces = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6pr8e"]
+size = Vector3(1, 1, 0.001)
+
+[node name="Bars" type="StaticBody3D"]
+collision_layer = 10
+collision_mask = 0
+script = ExtResource("1_ouyia")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0.5)
+material_override = ExtResource("2_wvq7o")
+mesh = SubResource("QuadMesh_4afhr")
+
+[node name="Mesh2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0.5)
+material_override = ExtResource("2_wvq7o")
+mesh = SubResource("QuadMesh_cqjvy")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0.5)
+shape = SubResource("BoxShape3D_6pr8e")

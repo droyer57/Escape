@@ -6,5 +6,6 @@ public enum AudioType
     Death,
     Ladder,
     Click,
-    Click2
+    Click2,
+    Cut
 }

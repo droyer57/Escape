@@ -15,6 +15,8 @@ public partial class Level : Node3D
     public const uint BlockIdMask = 0x0000FF00;
     private const uint DoorRegularPixel = 0x404040FF;
     private const uint DoorPulsePixel = 0x41410000;
+    private const uint BarsPixel = 0x808080FF;
+    private readonly List<Bars> _bars = [];
     private readonly List<Door> _doors = [];
     private readonly List<Ladder> _ladders = [];
     private readonly List<IBlockLiquid> _liquidBlocks = [];
@@ -116,6 +118,8 @@ public partial class Level : Node3D
             ladder.SetActive(state);
         foreach (var door in _doors)
             door.SetActive(state);
+        foreach (var bars in _bars)
+            bars.SetActive(state);
     }
 
     private void GenerateItems()
@@ -132,6 +136,8 @@ public partial class Level : Node3D
                 GenerateLadder(x, y, z, pixel);
             else if (pixel is DoorRegularPixel || (pixel & BlockMask) is DoorPulsePixel)
                 GenerateDoor(x, y, z, pixel);
+            else if (pixel == BarsPixel)
+                GenerateBars(x, y, z);
         }
 
         if (_torch is not null)
@@ -172,6 +178,13 @@ public partial class Level : Node3D
         var door = Game.NewDoor(x, y, z, doorType, Blocks, doorType == DoorType.Pulse ? (int)id : null);
         _doors.Add(door);
         AddChild(door);
+    }
+
+    private void GenerateBars(int x, int y, int z)
+    {
+        var bars = Game.NewBars(x, y, z, Blocks);
+        _bars.Add(bars);
+        AddChild(bars);
     }
 
     private void AnimateLiquid()
