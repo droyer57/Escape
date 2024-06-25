@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Escape.Blocks;
 using Godot;
 
@@ -120,6 +121,15 @@ public partial class Level : Node3D
             door.SetActive(state);
         foreach (var bars in _bars)
             bars.SetActive(state);
+    }
+
+    public void SwitchDoor(int id)
+    {
+        foreach (var door in _doors.Where(x => x.Id == id))
+        {
+            door.Switch();
+            break;
+        }
     }
 
     private void GenerateItems()

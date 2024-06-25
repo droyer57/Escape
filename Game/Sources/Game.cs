@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using Escape;
@@ -7,8 +6,8 @@ using Godot;
 
 public partial class Game : Node3D
 {
+    private const int LevelCount = 8;
     private static Game _instance = null!;
-    private readonly List<Door> _doors = [];
 
     private readonly List<Ladder> _ladders = [];
     [Export] private PackedScene _barsScene = null!;
@@ -17,8 +16,7 @@ public partial class Game : Node3D
     private Level _currentLevel = null!;
     [Export] private PackedScene _doorScene = null!;
     [Export] private PackedScene _ladderScene = null!;
-    private Level _level1 = null!;
-    private Level _level2 = null!;
+    private Level[] _levels = null!;
     [Export] private PackedScene _torchScene = null!;
 
     public static Player Player { get; private set; } = null!;
@@ -30,24 +28,21 @@ public partial class Game : Node3D
         Player = GetNode<Player>("Player");
         _changeLevelTimer = GetNode<Timer>("ChangeLevelTimer");
 
-        _level1 = GetNode<Level>("Level1");
-        _level2 = GetNode<Level>("Level2");
+        _levels = new Level[LevelCount];
 
-        _level1.Generate();
-        _level2.Generate();
-
-        for (var i = 1; i <= 2; i++)
+        for (var i = 0; i < _levels.Length; i++)
         {
-            var level = GetLevel(i);
+            _levels[i] = GetNode<Level>("Levels/Level" + (i + 1));
+            _levels[i].Generate();
 
-            if (level.IsVisibleInTree())
+            if (_levels[i].IsVisibleInTree())
             {
-                _currentLevel = level;
+                _currentLevel = _levels[i];
                 _currentLevel.SetActive(true);
             }
             else
             {
-                level.SetActive(false);
+                _levels[i].SetActive(false);
             }
         }
 
@@ -73,8 +68,6 @@ public partial class Game : Node3D
     {
         var door = _instance._doorScene.Instantiate<Door>();
         door.Init(x, y, z, type, blocks, id);
-        if (type == DoorType.Pulse)
-            _instance._doors.Add(door);
         return door;
     }
 
@@ -112,21 +105,7 @@ public partial class Game : Node3D
 
     public static void SwitchPulseDoor(int id)
     {
-        foreach (var door in _instance._doors.Where(door => door.Id == id))
-        {
-            door.Switch();
-            break;
-        }
-    }
-
-    private Level GetLevel(int num)
-    {
-        return num switch
-        {
-            1 => _level1!,
-            2 => _level2!,
-            _ => throw new ArgumentOutOfRangeException(nameof(num), num, null)
-        };
+        _instance._currentLevel.SwitchDoor(id);
     }
 
     private void ChangeLevel(Level level, Vector3 position, int ladderId)
@@ -144,6 +123,18 @@ public partial class Game : Node3D
         {
             2 when ladderId == 1 => -45,
             1 when ladderId == 1 => 180,
+            3 when ladderId == 2 => -150,
+            1 when ladderId == 2 => -89,
+            4 when ladderId == 3 => -180,
+            3 when ladderId == 3 => 0,
+            5 when ladderId == 4 => -180,
+            3 when ladderId == 4 => 0,
+            6 when ladderId == 5 => -180,
+            5 when ladderId == 5 => 0,
+            7 when ladderId == 6 => 28,
+            6 when ladderId == 6 => 0,
+            8 when ladderId == 7 => -90,
+            7 when ladderId == 7 => 0,
             _ => rotation
         };
 
