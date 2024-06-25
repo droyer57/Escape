@@ -140,9 +140,8 @@ public partial class Level : Node3D
 
     private void GenerateTorch(int x, int y, int z)
     {
-        var torch = Game.NewTorch();
+        var torch = Game.NewTorch(x, y, z, Blocks);
         _torch ??= torch;
-        torch.Init(Blocks, x, y, z);
         AddChild(torch);
     }
 

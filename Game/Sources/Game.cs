@@ -51,9 +51,11 @@ public partial class Game : Node3D
         Player.GlobalPosition = _currentLevel.StartPosition;
     }
 
-    public static Torch NewTorch()
+    public static Torch NewTorch(int x, int y, int z, Block[,,] blocks)
     {
-        return _instance._torchScene.Instantiate<Torch>();
+        var torch = _instance._torchScene.Instantiate<Torch>();
+        torch.Init(blocks, x, y, z);
+        return torch;
     }
 
     public static Ladder NewLadder(int x, int y, int z, LadderType type, int id)
