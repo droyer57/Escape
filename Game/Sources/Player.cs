@@ -89,11 +89,11 @@ public partial class Player : CharacterBody3D
 
         if (IsOnFloor())
         {
+            HandleBlockCollision();
+            HandleGroundPhysics((float)deltaTime);
+
             if (Input.IsActionPressed("Jump") && !_isInWater && !_isDead)
                 _velocity.Y = _jumpVelocity;
-
-            HandleGroundPhysics((float)deltaTime);
-            HandleBlockCollision();
         }
         else
         {
@@ -211,7 +211,8 @@ public partial class Player : CharacterBody3D
     {
         if (Input.IsActionJustPressed("Use") && _raycast.IsColliding())
         {
-            if (_raycast.GetCollider() is Door { Type: DoorType.Regular } door)
+            // if (_raycast.GetCollider() is Door { Type: DoorType.Regular } door)
+            if (_raycast.GetCollider() is Door door) // Temp
             {
                 door.Switch();
                 door.PlaySound();

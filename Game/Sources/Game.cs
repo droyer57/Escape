@@ -114,6 +114,7 @@ public partial class Game : Node3D
         _instance._currentLevel.SetActive(false);
         _instance._currentLevel = level;
         Player.GlobalPosition = position;
+        Player.Velocity = Vector3.Zero;
 
         var rotation = 0f;
         var name = (string)_instance._currentLevel.Name;
