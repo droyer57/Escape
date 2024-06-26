@@ -26,11 +26,9 @@ _texture = ExtResource("4_vkoq1")
 _type = 1
 
 [node name="WallPulseLayer" parent="." instance=ExtResource("2_bcxv2")]
-collision_layer = 10
 _texture = ExtResource("5_wxeg6")
 _type = 2
 
 [node name="WallKeyLayer" parent="." instance=ExtResource("2_bcxv2")]
-collision_layer = 10
 _texture = ExtResource("6_8uh7t")
 _type = 3
