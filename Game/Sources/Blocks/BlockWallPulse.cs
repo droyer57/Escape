@@ -1,6 +1,6 @@
 namespace Escape.Blocks;
 
-public sealed class BlockWallPulse : Block
+public sealed class BlockWallPulse : Block, IUsableObject
 {
     private readonly int _id;
 
@@ -12,12 +12,14 @@ public sealed class BlockWallPulse : Block
         LayerType = LayerType.WallPulse;
     }
 
-    public void Switch()
+    public void Use()
     {
         TextureCoord++;
         TextureCoord %= 2;
 
         Game.SwitchPulseDoor(_id);
         Audio.Play(TextureCoord == 1 ? AudioType.Click : AudioType.Click2);
+
+        Game.UpdateLayer(LayerType.WallPulse);
     }
 }

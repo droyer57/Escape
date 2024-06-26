@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ck1kdt12jg1ks"
-path="res://.godot/imported/WallKey.png-cfde01e1c98a93bcea59e42767c0b284.ctex"
+uid="uid://ccpvj01mia04b"
+path="res://.godot/imported/WallKeyLayer.png-3a695cd0d922211a9a6267575a5fa4b5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/Terrain/WallKey.png"
-dest_files=["res://.godot/imported/WallKey.png-cfde01e1c98a93bcea59e42767c0b284.ctex"]
+source_file="res://Assets/Textures/Terrain/WallKeyLayer.png"
+dest_files=["res://.godot/imported/WallKeyLayer.png-3a695cd0d922211a9a6267575a5fa4b5.ctex"]
 
 [params]
 

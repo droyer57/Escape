@@ -4,7 +4,7 @@ using Escape.Blocks;
 using Escape.Extensions;
 using Godot;
 
-public partial class Door : StaticBody3D
+public partial class Door : StaticBody3D, IUsableObject
 {
     private Block[,,] _blocks = null!;
     private CollisionShape3D _collider = null!;
@@ -16,9 +16,17 @@ public partial class Door : StaticBody3D
     [Export] private Texture2D _regularTexture = null!;
 
     private Vector3 _targetPosition;
+    private DoorType _type;
 
     public int? Id { get; private set; }
-    public DoorType Type { get; private set; }
+
+    public void Use()
+    {
+        // if (Type is not DoorType.Regular) return; // Temp
+
+        Switch();
+        Audio.Play(_isOpen ? AudioType.Click : AudioType.Click2);
+    }
 
     public override void _Process(double deltaTime)
     {
@@ -29,7 +37,7 @@ public partial class Door : StaticBody3D
     {
         _blocks = blocks;
         Position = new Vector3(x, y, z);
-        Type = type;
+        _type = type;
         Id = id;
 
         _mesh = GetNode<MeshInstance3D>("Front");
@@ -76,10 +84,5 @@ public partial class Door : StaticBody3D
     public void SetActive(bool state)
     {
         _collider.Disabled = !state;
-    }
-
-    public void PlaySound()
-    {
-        Audio.Play(_isOpen ? AudioType.Click : AudioType.Click2);
     }
 }

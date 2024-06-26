@@ -30,6 +30,7 @@ public partial class Level : Node3D
     private Layer _mainLayer = null!;
     private Torch? _torch;
     private Timer _torchTimer = null!;
+    public Layer WallKeyLayer { get; private set; } = null!;
     public Layer WallPulseLayer { get; private set; } = null!;
 
     [Export] public Color WallColor { get; private set; } = new(1, 1, 1);
@@ -46,6 +47,7 @@ public partial class Level : Node3D
     public override void _Ready()
     {
         _mainLayer = GetNode<Layer>("MainLayer");
+        WallKeyLayer = GetNode<Layer>("WallKeyLayer");
         _liquidLayer = GetNode<Layer>("LiquidLayer");
         WallPulseLayer = GetNode<Layer>("WallPulseLayer");
         _liquidTimer = GetNode<Timer>("LiquidTimer");
@@ -95,6 +97,7 @@ public partial class Level : Node3D
         _mainLayer.UpdateMesh(this);
         _liquidLayer.UpdateMesh(this);
         WallPulseLayer.UpdateMesh(this);
+        WallKeyLayer.UpdateMesh(this);
     }
 
     public void SetActive(bool state)

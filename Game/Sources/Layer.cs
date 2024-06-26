@@ -136,7 +136,7 @@ public partial class Layer : StaticBody3D
                 color = _level.WallGrassColor;
             else if (block is BlockFloorWood)
                 color = _level.FloorWoodColor;
-            else if (block is BlockWall or BlockWallPulse)
+            else if (block is BlockWall or BlockWallPulse or BlockWallKey)
                 color = _level.WallColor;
             else if (block is BlockFloor or BlockHole)
                 color = _level.FloorColor;

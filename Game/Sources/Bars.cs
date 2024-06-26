@@ -3,13 +3,21 @@ using Escape.Blocks;
 using Escape.Extensions;
 using Godot;
 
-public partial class Bars : StaticBody3D
+public partial class Bars : StaticBody3D, IUsableObject
 {
     private Block[,,] _blocks = null!;
     private CollisionShape3D _collider = null!;
     private bool _isCut;
     private StandardMaterial3D _material = null!;
     private MeshInstance3D _mesh = null!;
+
+    public void Use()
+    {
+        _material.Uv1Offset = new Vector3(0.5f, 0, 0);
+        _collider.Disabled = true;
+        Audio.Play(AudioType.Cut);
+        _isCut = true;
+    }
 
     public void Init(int x, int y, int z, Block[,,] blocks)
     {
@@ -22,14 +30,6 @@ public partial class Bars : StaticBody3D
 
         if (this.GetBlock(x, y, z - 1, _blocks) is not BlockAir ||
             this.GetBlock(x, y, z + 1, _blocks) is not BlockAir) this.Rotate();
-    }
-
-    public void Cut()
-    {
-        _material.Uv1Offset = new Vector3(0.5f, 0, 0);
-        _collider.Disabled = true;
-        Audio.Play(AudioType.Cut);
-        _isCut = true;
     }
 
     public void SetActive(bool state)

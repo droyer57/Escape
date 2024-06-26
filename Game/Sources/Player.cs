@@ -211,17 +211,9 @@ public partial class Player : CharacterBody3D
     {
         if (Input.IsActionJustPressed("Use") && _raycast.IsColliding())
         {
-            // if (_raycast.GetCollider() is Door { Type: DoorType.Regular } door)
-            if (_raycast.GetCollider() is Door door) // Temp
+            if (_raycast.GetCollider() is IUsableObject usableObject)
             {
-                door.Switch();
-                door.PlaySound();
-                return;
-            }
-
-            if (_raycast.GetCollider() is Bars bars)
-            {
-                bars.Cut();
+                usableObject.Use();
                 return;
             }
 
@@ -233,11 +225,8 @@ public partial class Player : CharacterBody3D
             var z = (int)Math.Floor(blockPosition.Z);
 
             var block = Game.GetBlock(x, y, z);
-            if (block is BlockWallPulse wallPulse)
-            {
-                wallPulse.Switch();
-                Game.UpdateLayer(LayerType.WallPulse);
-            }
+            if (block is IUsableObject blockObject)
+                blockObject.Use();
         }
     }
 }

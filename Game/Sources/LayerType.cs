@@ -4,5 +4,6 @@ public enum LayerType
 {
     Main,
     Liquid,
-    WallPulse
+    WallPulse,
+    WallKey
 }

@@ -99,8 +99,15 @@ public partial class Game : Node3D
 
     public static void UpdateLayer(LayerType type)
     {
-        if (type is LayerType.WallPulse)
-            _instance._currentLevel.WallPulseLayer.UpdateMesh(_instance._currentLevel);
+        switch (type)
+        {
+            case LayerType.WallPulse:
+                _instance._currentLevel.WallPulseLayer.UpdateMesh(_instance._currentLevel);
+                break;
+            case LayerType.WallKey:
+                _instance._currentLevel.WallKeyLayer.UpdateMesh(_instance._currentLevel);
+                break;
+        }
     }
 
     public static void SwitchPulseDoor(int id)
