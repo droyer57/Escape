@@ -1,8 +1,9 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Escape;
 using Godot;
 
-public partial class Audio : AudioStreamPlayer
+public partial class Audio : Node3D
 {
     private static Audio _instance = null!;
 
@@ -34,8 +35,17 @@ public partial class Audio : AudioStreamPlayer
 
     public static void Play(AudioType type)
     {
-        var audioStreamPlayer = (AudioStreamPlayer)_instance;
-        audioStreamPlayer.Stream = _instance._audioStreamMap[type];
-        audioStreamPlayer.Play();
+        var player = new AudioStreamPlayer();
+        _instance.AddChild(player);
+        player.Stream = _instance._audioStreamMap[type];
+        player.Play();
+
+        Task.Run(async () =>
+        {
+            while (player.Playing)
+                await Task.Delay(1000);
+
+            player.QueueFree();
+        });
     }
 }

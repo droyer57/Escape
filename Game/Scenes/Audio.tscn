@@ -9,12 +9,12 @@
 [ext_resource type="AudioStream" uid="uid://csjuakuojfo1o" path="res://Assets/Sounds/Cut.wav" id="7_ma7ib"]
 [ext_resource type="AudioStream" uid="uid://c6p4dehllqm3p" path="res://Assets/Sounds/Chest.wav" id="8_gdj2y"]
 
-[node name="Audio" type="AudioStreamPlayer"]
+[node name="Audio" type="Node3D"]
 script = ExtResource("1_ph5fx")
+_chest = ExtResource("8_gdj2y")
 _click = ExtResource("5_eefso")
 _click2 = ExtResource("6_61imo")
 _cut = ExtResource("7_ma7ib")
 _death = ExtResource("3_o1ngr")
 _ladder = ExtResource("4_48ha5")
 _splash = ExtResource("1_k0na0")
-_chest = ExtResource("8_gdj2y")
