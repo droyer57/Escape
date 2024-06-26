@@ -25,6 +25,7 @@ public partial class Ladder : Area3D
     public override void _Process(double delta)
     {
         _mesh.LookToPlayer();
+        _collider.LookToPlayer();
     }
 
     public void Init(Vector3 position, LadderType type, int id)

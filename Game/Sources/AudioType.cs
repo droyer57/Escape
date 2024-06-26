@@ -7,5 +7,6 @@ public enum AudioType
     Ladder,
     Click,
     Click2,
-    Cut
+    Cut,
+    Chest
 }

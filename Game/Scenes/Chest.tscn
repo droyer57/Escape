@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://jryr5tsv03uc"]
+
+[ext_resource type="Script" path="res://Sources/Chest.cs" id="1_im2b8"]
+[ext_resource type="Texture2D" uid="uid://x0qju8ys04a0" path="res://Assets/Textures/Terrain/Chest.png" id="2_a0erj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e1qgj"]
+resource_local_to_scene = true
+transparency = 1
+albedo_color = Color(1, 1, 0, 1)
+albedo_texture = ExtResource("2_a0erj")
+uv1_scale = Vector3(0.5, 1, 1)
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_1gw71"]
+flip_faces = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u3r1m"]
+size = Vector3(0.75, 0.7, 0.001)
+
+[node name="Chest" type="StaticBody3D"]
+collision_layer = 10
+collision_mask = 0
+script = ExtResource("1_im2b8")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0.5)
+material_override = SubResource("StandardMaterial3D_e1qgj")
+mesh = SubResource("QuadMesh_1gw71")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.349854, 0.5)
+shape = SubResource("BoxShape3D_u3r1m")

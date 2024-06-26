@@ -1,8 +1,9 @@
-[gd_scene load_steps=19 format=3 uid="uid://cb1mcuorpbiyg"]
+[gd_scene load_steps=20 format=3 uid="uid://cb1mcuorpbiyg"]
 
 [ext_resource type="Script" path="res://Sources/Game.cs" id="1_6anv2"]
 [ext_resource type="PackedScene" uid="uid://bn4sxavp7nd6u" path="res://Scenes/Torch.tscn" id="2_w7dt6"]
 [ext_resource type="PackedScene" uid="uid://dfywsm84mcggb" path="res://Scenes/Ladder.tscn" id="3_cpukt"]
+[ext_resource type="PackedScene" uid="uid://jryr5tsv03uc" path="res://Scenes/Chest.tscn" id="3_hbyho"]
 [ext_resource type="PackedScene" uid="uid://dt2600dkbcl4" path="res://Scenes/Door.tscn" id="3_xbapq"]
 [ext_resource type="PackedScene" uid="uid://cw3s5egubnxwo" path="res://Scenes/Bars.tscn" id="4_0c1d2"]
 [ext_resource type="Texture2D" uid="uid://bfegrwhxmuhi7" path="res://Assets/Textures/Levels/Map2.png" id="6_v5j8c"]
@@ -30,6 +31,7 @@ sky = SubResource("Sky_5dsi0")
 [node name="Game" type="Node3D"]
 script = ExtResource("1_6anv2")
 _barsScene = ExtResource("4_0c1d2")
+_chestScene = ExtResource("3_hbyho")
 _doorScene = ExtResource("3_xbapq")
 _ladderScene = ExtResource("3_cpukt")
 _torchScene = ExtResource("2_w7dt6")

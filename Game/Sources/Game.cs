@@ -12,6 +12,7 @@ public partial class Game : Node3D
     private readonly List<Ladder> _ladders = [];
     [Export] private PackedScene _barsScene = null!;
     private Timer _changeLevelTimer = null!;
+    [Export] private PackedScene _chestScene = null!;
 
     private Level _currentLevel = null!;
     [Export] private PackedScene _doorScene = null!;
@@ -76,6 +77,13 @@ public partial class Game : Node3D
         var bars = _instance._barsScene.Instantiate<Bars>();
         bars.Init(x, y, z, blocks);
         return bars;
+    }
+
+    public static Chest NewChest(int x, int y, int z, int id)
+    {
+        var chest = _instance._chestScene.Instantiate<Chest>();
+        chest.Init(x, y, z, id);
+        return chest;
     }
 
     public static Block GetBlock(int x, int y, int z)
