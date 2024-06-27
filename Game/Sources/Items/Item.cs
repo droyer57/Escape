@@ -10,7 +10,7 @@ public abstract class Item
     public Color Color { get; protected init; }
     public int Count { get; set; } = 1;
     public bool IsInfinite { get; protected init; }
-    public float AnimationTime { get; set; } = 0.1f;
+    public float AnimationTime { get; set; } = 0.2f;
 
     public static Item Get(ItemId itemId)
     {

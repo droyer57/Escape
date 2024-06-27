@@ -4,8 +4,8 @@ using Godot;
 
 public partial class ItemAnim : Control
 {
-    private const float HeadbobMoveAmount = 2.06f;
-    private const float HeadbobFrequency = 2.4f;
+    private const float ItemMoveAmount = 2.06f;
+    private const float ItemFrequency = 2.4f;
     private static ItemAnim _instance = null!;
     private float _animationTime;
 
@@ -68,8 +68,8 @@ public partial class ItemAnim : Control
 
         _headbobTime += (float)deltaTime * Game.Player.Velocity.Length();
         _currentTextureRect.Position = GetStartPos(currentItem.Id) + new Vector2(
-            MathF.Cos(_headbobTime * HeadbobFrequency * 0.5f) * HeadbobMoveAmount,
-            MathF.Sin(_headbobTime * HeadbobFrequency) * HeadbobMoveAmount
+            MathF.Cos(_headbobTime * ItemFrequency * 0.5f) * ItemMoveAmount,
+            MathF.Sin(_headbobTime * ItemFrequency) * ItemMoveAmount
         );
 
         if (_isAnimating)

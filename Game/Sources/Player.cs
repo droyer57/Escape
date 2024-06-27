@@ -30,6 +30,7 @@ public partial class Player : CharacterBody3D
     private float _headInWaterTransitionSpeed = 15.0f;
     private CanvasLayer _hud = null!;
     private bool _isDead;
+    private Timer _fireTimer = null!;
 
     private bool _isInWater;
     private float _jumpHeight = 1;
@@ -55,6 +56,7 @@ public partial class Player : CharacterBody3D
         _head = GetNode<Node3D>("Head");
         _hud = GetNode<CanvasLayer>("HUD");
         _raycast = GetNode<RayCast3D>("Head/Camera/RayCast3D");
+        _fireTimer = GetNode<Timer>("FireTimer");
 
         // Input.MouseMode = Input.MouseModeEnum.Captured;
 
@@ -85,6 +87,7 @@ public partial class Player : CharacterBody3D
 
         HandleRaycast();
         HandleInventory();
+        HandleFire();
     }
 
     public override void _PhysicsProcess(double deltaTime)
@@ -243,11 +246,27 @@ public partial class Player : CharacterBody3D
             if (block is IUsableObject blockObject)
                 blockObject.Use();
         }
+    }
 
-        if (Input.IsActionJustPressed("Fire"))
+    private void HandleFire()
+    {
+        var currentItem = Inventory.CurrentItem;
+        if (currentItem is null) return;
+
+        _fireTimer.WaitTime = currentItem.AnimationTime;
+        if (currentItem.Id is ItemId.Pistol)
+            _fireTimer.WaitTime = 0.1f;
+
+        if (!Input.IsActionJustPressed("Fire") || !_fireTimer.IsStopped()) return;
+
+        currentItem.Use();
+        ItemAnim.Animate();
+        _fireTimer.Start();
+
+        if (currentItem.Id is ItemId.Cutter or ItemId.Pistol or ItemId.Hand
+            && _raycast.GetCollider() is IHitObject attackObject)
         {
-            Inventory.CurrentItem?.Use();
-            ItemAnim.Animate();
+            attackObject.Hit();
         }
     }
 
