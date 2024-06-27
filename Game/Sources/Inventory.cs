@@ -12,7 +12,6 @@ public partial class Inventory : TextureRect
     private readonly Item?[] _items = new Item[SlotCount];
 
     private int _currentIndex;
-    public static Item? CurrentItem { get; private set; }
     [Export] private Texture2D _cutterTexture = null!;
 
     [Export] private Texture2D _handTexture = null!;
@@ -27,6 +26,7 @@ public partial class Inventory : TextureRect
 
     private TextureRect _selection = null!;
     private Vector2 _startSelectionPosition;
+    public static Item? CurrentItem { get; private set; }
 
     public override void _Ready()
     {
@@ -66,6 +66,7 @@ public partial class Inventory : TextureRect
 
     private void UpdateCurrentItem()
     {
+        ItemAnim.ResetAnimation();
         CurrentItem = _items[_currentIndex];
         _itemNameLabel.Text = CurrentItem is not null ? CurrentItem.Name : string.Empty;
 
@@ -87,13 +88,15 @@ public partial class Inventory : TextureRect
         }
         else
         {
-            var textureRect = new TextureRect();
-            textureRect.Texture = GetItemTexture(id);
-            textureRect.StretchMode = StretchModeEnum.KeepCentered;
-            textureRect.Size = new Vector2(15, 15);
-            textureRect.Name = item.Name;
-            textureRect.Modulate = item.Color;
-            textureRect.Position = Vector2.Zero + new Vector2(1, 0) * 16 * index;
+            var textureRect = new TextureRect
+            {
+                Texture = GetItemTexture(id),
+                StretchMode = StretchModeEnum.KeepCentered,
+                Size = new Vector2(15, 15),
+                Name = item.Name,
+                Modulate = item.Color,
+                Position = Vector2.Zero + new Vector2(1, 0) * 16 * index
+            };
 
             if (id == ItemId.KeyWall)
             {

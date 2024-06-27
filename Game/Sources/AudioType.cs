@@ -8,5 +8,7 @@ public enum AudioType
     Click,
     Click2,
     Cut,
-    Chest
+    Chest,
+    Potion,
+    Shoot
 }

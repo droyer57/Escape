@@ -1,6 +1,7 @@
 using System;
 using Escape;
 using Escape.Blocks;
+using Escape.Items;
 using Godot;
 
 public partial class Player : CharacterBody3D
@@ -65,6 +66,14 @@ public partial class Player : CharacterBody3D
 
         _targetHeadPosition = _head.Position;
         _lastPosition = Position;
+
+        // Temp
+        Inventory.NewItem(ItemId.Hand);
+        Inventory.NewItem(ItemId.Potion);
+        Inventory.NewItem(ItemId.Cutter);
+        Inventory.NewItem(ItemId.Key);
+        Inventory.NewItem(ItemId.KeyWall);
+        Inventory.NewItem(ItemId.Pistol);
     }
 
     public override void _Process(double deltaTime)
@@ -75,7 +84,6 @@ public partial class Player : CharacterBody3D
         _head.Position = _head.Position.Lerp(_targetHeadPosition, (float)deltaTime * HeadTransitionSpeed);
 
         HandleRaycast();
-
         HandleInventory();
     }
 
@@ -234,6 +242,12 @@ public partial class Player : CharacterBody3D
             var block = Game.GetBlock(x, y, z);
             if (block is IUsableObject blockObject)
                 blockObject.Use();
+        }
+
+        if (Input.IsActionJustPressed("Fire"))
+        {
+            Inventory.CurrentItem?.Use();
+            ItemAnim.Animate();
         }
     }
 

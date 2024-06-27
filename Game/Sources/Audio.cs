@@ -15,6 +15,8 @@ public partial class Audio : Node3D
 
     [Export] private AudioStreamWav _death = null!;
     [Export] private AudioStreamWav _ladder = null!;
+    [Export] private AudioStreamWav _potion = null!;
+    [Export] private AudioStreamWav _shoot = null!;
     [Export] private AudioStreamWav _splash = null!;
 
     public override void _Ready()
@@ -29,7 +31,9 @@ public partial class Audio : Node3D
             { AudioType.Click, _click },
             { AudioType.Click2, _click2 },
             { AudioType.Cut, _cut },
-            { AudioType.Chest, _chest }
+            { AudioType.Chest, _chest },
+            { AudioType.Potion, _potion },
+            { AudioType.Shoot, _shoot }
         };
     }
 
@@ -38,6 +42,7 @@ public partial class Audio : Node3D
         var player = new AudioStreamPlayer();
         _instance.AddChild(player);
         player.Stream = _instance._audioStreamMap[type];
+        player.VolumeDb = -20f; // Temp
         player.Play();
 
         Task.Run(async () =>

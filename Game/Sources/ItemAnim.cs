@@ -4,33 +4,27 @@ using Godot;
 
 public partial class ItemAnim : Control
 {
-    private static ItemAnim _instance = null!;
-
-    private TextureRect _regularTextureRect = null!;
-    private TextureRect _pistolTextureRect = null!;
-
-    [Export] private Texture2D _handAnim0 = null!;
-    [Export] private Texture2D _handAnim1 = null!;
-
-    [Export] private Texture2D _potionAnim0 = null!;
-    [Export] private Texture2D _potionAnim1 = null!;
-
-    [Export] private Texture2D _cutterAnim0 = null!;
-    [Export] private Texture2D _cutterAnim1 = null!;
-
-    [Export] private Texture2D _keyAnim0 = null!;
-
-    [Export] private Texture2D _pistolAnim0 = null!;
-    [Export] private Texture2D _pistolAnim1 = null!;
-    [Export] private Texture2D _pistolAnim2 = null!;
-
     private const float HeadbobMoveAmount = 2.06f;
     private const float HeadbobFrequency = 2.4f;
+    private static ItemAnim _instance = null!;
+    private float _animationTime;
+
+    private int _currentAnimIndex;
+    private TextureRect? _currentTextureRect;
+    [Export] private Texture2D[] _cutterAnimTextures = null!;
+
+    [Export] private Texture2D[] _handAnimTextures = null!;
     private float _headbobTime;
+    private bool _isAnimating;
+    [Export] private Texture2D[] _keyAnimTextures = null!;
+    [Export] private Texture2D[] _pistolAnimTextures = null!;
+    private TextureRect _pistolTextureRect = null!;
+    [Export] private Texture2D[] _potionAnimTextures = null!;
+
+    private TextureRect _regularTextureRect = null!;
+    private Vector2 _startPistolPos;
 
     private Vector2 _startRegularPos;
-    private Vector2 _startPistolPos;
-    private TextureRect? _currentTextureRect;
 
     public override void _Ready()
     {
@@ -62,32 +56,55 @@ public partial class ItemAnim : Control
         _currentTextureRect.Show();
         _currentTextureRect.Modulate = currentItem.Color;
 
-        if (currentItem.Id is ItemId.Hand)
+        _currentTextureRect.Texture = currentItem.Id switch
         {
-            _currentTextureRect.Texture = _handAnim0;
-        }
-        else if (currentItem.Id is ItemId.Potion)
-        {
-            _currentTextureRect.Texture = _potionAnim0;
-        }
-        else if (currentItem.Id is ItemId.Cutter)
-        {
-            _currentTextureRect.Texture = _cutterAnim0;
-        }
-        else if (currentItem.Id is ItemId.Key or ItemId.KeyWall)
-        {
-            _currentTextureRect.Texture = _keyAnim0;
-        }
-        else if (currentItem.Id is ItemId.Key or ItemId.Pistol)
-        {
-            _currentTextureRect.Texture = _pistolAnim0;
-        }
+            ItemId.Hand => _handAnimTextures[_currentAnimIndex],
+            ItemId.Potion => _potionAnimTextures[_currentAnimIndex],
+            ItemId.Cutter => _cutterAnimTextures[_currentAnimIndex],
+            ItemId.Key or ItemId.KeyWall => _keyAnimTextures[_currentAnimIndex],
+            ItemId.Key or ItemId.Pistol => _pistolAnimTextures[_currentAnimIndex],
+            _ => _currentTextureRect.Texture
+        };
 
         _headbobTime += (float)deltaTime * Game.Player.Velocity.Length();
         _currentTextureRect.Position = GetStartPos(currentItem.Id) + new Vector2(
             MathF.Cos(_headbobTime * HeadbobFrequency * 0.5f) * HeadbobMoveAmount,
             MathF.Sin(_headbobTime * HeadbobFrequency) * HeadbobMoveAmount
         );
+
+        if (_isAnimating)
+        {
+            _animationTime += (float)deltaTime;
+            if (_animationTime >= currentItem.AnimationTime)
+            {
+                _animationTime = 0;
+                _currentAnimIndex++;
+                if (_currentAnimIndex >= GetAnimationLength(currentItem.Id))
+                {
+                    _currentAnimIndex = 0;
+                    _isAnimating = false;
+                }
+            }
+        }
+    }
+
+    public static void Animate()
+    {
+        ResetAnimation();
+
+        if (Inventory.CurrentItem is null) return;
+
+        var animLength = _instance.GetAnimationLength(Inventory.CurrentItem.Id);
+        if (animLength == 1) return;
+
+        _instance._isAnimating = true;
+        _instance._currentAnimIndex++;
+    }
+
+    public static void ResetAnimation()
+    {
+        _instance._currentAnimIndex = 0;
+        _instance._isAnimating = false;
     }
 
     private TextureRect GetTextureRect(ItemId id)
@@ -98,5 +115,19 @@ public partial class ItemAnim : Control
     private Vector2 GetStartPos(ItemId id)
     {
         return id is ItemId.Pistol ? _startPistolPos : _startRegularPos;
+    }
+
+    private int GetAnimationLength(ItemId id)
+    {
+        return id switch
+        {
+            ItemId.Pistol => _pistolAnimTextures.Length,
+            ItemId.Cutter => _cutterAnimTextures.Length,
+            ItemId.Key => _keyAnimTextures.Length,
+            ItemId.Potion => _potionAnimTextures.Length,
+            ItemId.Hand => _handAnimTextures.Length,
+            ItemId.KeyWall => _keyAnimTextures.Length,
+            _ => throw new ArgumentOutOfRangeException(nameof(id), id, null)
+        };
     }
 }
