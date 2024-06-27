@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://dra54lfhj4dlj"]
+[gd_scene load_steps=27 format=3 uid="uid://dra54lfhj4dlj"]
 
 [ext_resource type="Script" path="res://Sources/Player.cs" id="1_m65n7"]
 [ext_resource type="Texture2D" uid="uid://gldf17g6c86c" path="res://Assets/Textures/Cursor.png" id="3_em4vf"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://Sources/Inventory.cs" id="4_njavu"]
 [ext_resource type="Texture2D" uid="uid://bvd0suf1jm3v0" path="res://Assets/Textures/Inventory/InventoryHover.png" id="5_dhbw4"]
 [ext_resource type="Texture2D" uid="uid://cetga1mpq01ax" path="res://Assets/Textures/Inventory/Heart.png" id="6_4q6rp"]
+[ext_resource type="Texture2D" uid="uid://b5yd2iti2ltf7" path="res://Assets/Textures/Player/PotionAnim0.png" id="6_iln1q"]
 [ext_resource type="FontFile" uid="uid://bkso8mgtpj8j2" path="res://Assets/Fonts/Minecraft.ttf" id="7_1h4y8"]
 [ext_resource type="Texture2D" uid="uid://c7nqiuo3l2jwe" path="res://Assets/Textures/Items/Pistol.png" id="7_mpec2"]
 [ext_resource type="Texture2D" uid="uid://dx3qlofk3pnm4" path="res://Assets/Textures/Items/Hand.png" id="8_qkhwl"]
@@ -13,6 +14,16 @@
 [ext_resource type="Texture2D" uid="uid://bcgg4mt0t08t5" path="res://Assets/Textures/Items/Key.png" id="9_1ncw5"]
 [ext_resource type="Texture2D" uid="uid://cf1hposurjfuu" path="res://Assets/Textures/Items/Potion.png" id="9_hiuo2"]
 [ext_resource type="Texture2D" uid="uid://de2d3gc7dbw1g" path="res://Assets/Textures/Items/Key Wall.png" id="10_v5b6a"]
+[ext_resource type="Texture2D" uid="uid://bwnt1yn2rm61f" path="res://Assets/Textures/Player/PistolAnim1.png" id="12_23trw"]
+[ext_resource type="Texture2D" uid="uid://4hd74h2yrvia" path="res://Assets/Textures/Player/PistolAnim2.png" id="13_htu6w"]
+[ext_resource type="Texture2D" uid="uid://ccqs51de5tdbp" path="res://Assets/Textures/Player/HandAnim0.png" id="14_c6lw8"]
+[ext_resource type="Script" path="res://Sources/ItemAnim.cs" id="14_isacv"]
+[ext_resource type="Texture2D" uid="uid://dkl7elx0aqpbl" path="res://Assets/Textures/Player/CutterAnim0.png" id="14_jbc5g"]
+[ext_resource type="Texture2D" uid="uid://jc3ybvd3djts" path="res://Assets/Textures/Player/KeyAnim0.png" id="14_ji5lp"]
+[ext_resource type="Texture2D" uid="uid://751myv01636l" path="res://Assets/Textures/Player/HandAnim1.png" id="14_ldhwn"]
+[ext_resource type="Texture2D" uid="uid://bruriivl1m84o" path="res://Assets/Textures/Player/PotionAnim1.png" id="14_sy1qt"]
+[ext_resource type="Texture2D" uid="uid://cnn4rjo6fhf7p" path="res://Assets/Textures/Player/CutterAnim1.png" id="14_xtfx1"]
+[ext_resource type="Texture2D" uid="uid://dguuovhaqjrx1" path="res://Assets/Textures/Player/PistolAnim0.png" id="15_dfo2l"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_x503b"]
 font = ExtResource("7_1h4y8")
@@ -43,6 +54,49 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_em4vf")
 stretch_mode = 3
 
+[node name="ItemAnim" type="Control" parent="HUD"]
+layout_mode = 3
+anchor_left = 0.499
+anchor_top = 1.0
+anchor_right = 0.499
+anchor_bottom = 1.0
+offset_left = -194.848
+offset_top = -643.0
+offset_right = 198.152
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("14_isacv")
+_handAnim0 = ExtResource("14_c6lw8")
+_handAnim1 = ExtResource("14_ldhwn")
+_potionAnim0 = ExtResource("6_iln1q")
+_potionAnim1 = ExtResource("14_sy1qt")
+_cutterAnim0 = ExtResource("14_jbc5g")
+_cutterAnim1 = ExtResource("14_xtfx1")
+_keyAnim0 = ExtResource("14_ji5lp")
+_pistolAnim0 = ExtResource("15_dfo2l")
+_pistolAnim1 = ExtResource("12_23trw")
+_pistolAnim2 = ExtResource("13_htu6w")
+
+[node name="Regular" type="TextureRect" parent="HUD/ItemAnim"]
+visible = false
+layout_mode = 0
+offset_left = 143.0
+offset_top = 408.0
+offset_right = 392.0
+offset_bottom = 563.0
+texture = ExtResource("14_c6lw8")
+stretch_mode = 5
+
+[node name="Pistol" type="TextureRect" parent="HUD/ItemAnim"]
+layout_mode = 0
+offset_left = 239.0
+offset_top = 439.0
+offset_right = 392.0
+offset_bottom = 563.0
+texture = ExtResource("15_dfo2l")
+stretch_mode = 5
+
 [node name="Inventory" type="TextureRect" parent="HUD"]
 anchors_preset = 7
 anchor_left = 0.5
@@ -59,12 +113,12 @@ scale = Vector2(3, 3)
 texture = ExtResource("4_7anhl")
 stretch_mode = 5
 script = ExtResource("4_njavu")
-_handTexture = ExtResource("8_qkhwl")
-_potionTexture = ExtResource("9_hiuo2")
-_pistolTexture = ExtResource("7_mpec2")
 _cutterTexture = ExtResource("8_rd0j1")
+_handTexture = ExtResource("8_qkhwl")
 _keyTexture = ExtResource("9_1ncw5")
 _keyWallTexture = ExtResource("10_v5b6a")
+_pistolTexture = ExtResource("7_mpec2")
+_potionTexture = ExtResource("9_hiuo2")
 
 [node name="Selection" type="TextureRect" parent="HUD/Inventory"]
 layout_mode = 0

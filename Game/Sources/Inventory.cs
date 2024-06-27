@@ -12,13 +12,14 @@ public partial class Inventory : TextureRect
     private readonly Item?[] _items = new Item[SlotCount];
 
     private int _currentIndex;
-    private Item? _currentItem;
+    public static Item? CurrentItem { get; private set; }
     [Export] private Texture2D _cutterTexture = null!;
 
     [Export] private Texture2D _handTexture = null!;
     private Label _itemCountLabel = null!;
     private Label _itemNameLabel = null!;
     private Control _itemsControl = null!;
+
     [Export] private Texture2D _keyTexture = null!;
     [Export] private Texture2D _keyWallTexture = null!;
     [Export] private Texture2D _pistolTexture = null!;
@@ -60,16 +61,17 @@ public partial class Inventory : TextureRect
 
         _selection.Position = _startSelectionPosition + new Vector2(1, 0) * 16 * _currentIndex;
 
-        _currentItem = _items[_currentIndex];
         UpdateCurrentItem();
     }
 
     private void UpdateCurrentItem()
     {
-        _itemNameLabel.Text = _currentItem is not null ? _currentItem.Name : string.Empty;
+        CurrentItem = _items[_currentIndex];
+        _itemNameLabel.Text = CurrentItem is not null ? CurrentItem.Name : string.Empty;
 
         var countText = string.Empty;
-        if (_currentItem is not null) countText = _currentItem.IsInfinite ? "Inf" : _currentItem.Count.ToString();
+        if (CurrentItem is not null)
+            countText = CurrentItem.IsInfinite ? "Inf" : CurrentItem.Count.ToString();
 
         _itemCountLabel.Text = countText;
     }
