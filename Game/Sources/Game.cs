@@ -18,6 +18,7 @@ public partial class Game : Node3D
     [Export] private PackedScene _doorScene = null!;
     [Export] private PackedScene _ladderScene = null!;
     private Level[] _levels = null!;
+    [Export] private PackedScene _particleScene = null!;
     [Export] private PackedScene _torchScene = null!;
 
     public static Player Player { get; private set; } = null!;
@@ -86,6 +87,19 @@ public partial class Game : Node3D
         var chest = _instance._chestScene.Instantiate<Chest>();
         chest.Init(x, y, z, id);
         return chest;
+    }
+
+    public static Particle NewParticle(Vector3 position, Color color)
+    {
+        var particle = _instance._particleScene.Instantiate<Particle>();
+        particle.Init(position, color);
+        _instance.AddChild(particle);
+        return particle;
+    }
+
+    public static Color GetBlockColor(Block block)
+    {
+        return _instance._currentLevel.GetBlockColor(block);
     }
 
     public static Block GetBlock(int x, int y, int z)

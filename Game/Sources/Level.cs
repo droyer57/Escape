@@ -112,6 +112,7 @@ public partial class Level : Node3D
         _mainLayer.SetActive(state);
         _liquidLayer.SetActive(state);
         WallPulseLayer.SetActive(state);
+        WallKeyLayer.SetActive(state);
 
         if (state)
             _liquidTimer.Start();
@@ -140,6 +141,22 @@ public partial class Level : Node3D
             door.Switch();
             break;
         }
+    }
+
+    public Color GetBlockColor(Block block)
+    {
+        if (block.Color is not null)
+            return block.Color.Value;
+
+        return block switch
+        {
+            BlockFloorGrass => FloorGrassColor,
+            BlockWallGrass => WallGrassColor,
+            BlockFloorWood => FloorWoodColor,
+            BlockWall or BlockWallPulse or BlockWallKey => WallColor,
+            BlockFloor or BlockHole => FloorColor,
+            _ => Colors.White
+        };
     }
 
     private void GenerateItems()

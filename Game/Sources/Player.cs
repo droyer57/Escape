@@ -45,6 +45,7 @@ public partial class Player : CharacterBody3D
     private float _maxMouseRotX = 90;
 
     private float _minMouseRotX = -90;
+    private RayCast3D _pistolRaycast = null!;
     private RayCast3D _raycast = null!;
     private Vector3 _targetDir;
     private Vector3 _targetHeadPosition;
@@ -63,6 +64,7 @@ public partial class Player : CharacterBody3D
         _fireTimer = GetNode<Timer>("FireTimer");
         _hurtTimer = GetNode<Timer>("HurtTimer");
         _hurtFlashRect = GetNode<ColorRect>("HUD/HurtFlash");
+        _pistolRaycast = GetNode<RayCast3D>("Head/Camera/PistolRayCast");
 
         // Input.MouseMode = Input.MouseModeEnum.Captured;
 
@@ -299,9 +301,31 @@ public partial class Player : CharacterBody3D
             Inventory.TryRemoveCurrentItem();
         }
 
-        if (currentItem.Id is ItemId.Cutter or ItemId.Pistol or ItemId.Hand
+        if (currentItem.Id is ItemId.Cutter or ItemId.Hand
             && _raycast.GetCollider() is IHitObject hitObject)
+        {
             hitObject.Hit();
+            return;
+        }
+
+        if (currentItem.Id is ItemId.Pistol && _pistolRaycast.GetCollider() is not null)
+        {
+            var blockPosition = (_pistolRaycast.GetCollisionPoint() - 0.5f * _pistolRaycast.GetCollisionNormal()) /
+                                Level.ScaleFactor;
+
+            // todo: make it in method
+            var x = (int)Math.Floor(blockPosition.X);
+            var y = (int)Math.Floor(blockPosition.Y);
+            var z = (int)Math.Floor(blockPosition.Z);
+
+            var block = Game.GetBlock(x, y, z);
+
+            Color? color = null;
+            if (block is not BlockAir) color = Game.GetBlockColor(block);
+
+            var position = _pistolRaycast.GetCollisionPoint() + _camera.GlobalTransform.Basis.Z * 0.1f;
+            Game.NewParticle(position, color ?? Colors.White);
+        }
     }
 
     private void HandleInventory()

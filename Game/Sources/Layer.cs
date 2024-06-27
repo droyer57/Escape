@@ -122,25 +122,7 @@ public partial class Layer : StaticBody3D
         var block = _level.Blocks[position.X, position.Y, position.Z];
         if (block is BlockAir || block.LayerType != _type) return;
 
-        Color? color = null;
-
-        if (block.Color is not null)
-        {
-            color = block.Color;
-        }
-        else
-        {
-            if (block is BlockFloorGrass)
-                color = _level.FloorGrassColor;
-            else if (block is BlockWallGrass)
-                color = _level.WallGrassColor;
-            else if (block is BlockFloorWood)
-                color = _level.FloorWoodColor;
-            else if (block is BlockWall or BlockWallPulse or BlockWallKey)
-                color = _level.WallColor;
-            else if (block is BlockFloor or BlockHole)
-                color = _level.FloorColor;
-        }
+        var color = _level.GetBlockColor(block);
 
         switch (position.Y)
         {
