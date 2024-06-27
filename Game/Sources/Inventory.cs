@@ -1,0 +1,136 @@
+using System;
+using Escape.Items;
+using Godot;
+
+public partial class Inventory : TextureRect
+{
+    private const int SlotCount = 8;
+    private const int MinIndex = 0;
+    private const int MaxIndex = SlotCount - 1;
+    private static Inventory _instance = null!;
+
+    private readonly Item?[] _items = new Item[SlotCount];
+
+    private int _currentIndex;
+    private Item? _currentItem;
+    [Export] private Texture2D _cutterTexture = null!;
+
+    [Export] private Texture2D _handTexture = null!;
+    private Label _itemCountLabel = null!;
+    private Label _itemNameLabel = null!;
+    private Control _itemsControl = null!;
+    [Export] private Texture2D _keyTexture = null!;
+    [Export] private Texture2D _keyWallTexture = null!;
+    [Export] private Texture2D _pistolTexture = null!;
+    [Export] private Texture2D _potionTexture = null!;
+
+    private TextureRect _selection = null!;
+    private Vector2 _startSelectionPosition;
+
+    public override void _Ready()
+    {
+        _instance = this;
+
+        _selection = GetNode<TextureRect>("Selection");
+        _itemsControl = GetNode<Control>("Items");
+        _itemNameLabel = GetNode<Label>("ItemName");
+        _itemCountLabel = GetNode<Label>("ItemCount");
+        _startSelectionPosition = _selection.Position;
+
+        UpdateCurrentItem();
+    }
+
+    public static void UpdateIndex(int delta)
+    {
+        _instance._UpdateIndex(delta);
+    }
+
+    public static void NewItem(ItemId id)
+    {
+        _instance._NewItem(id);
+    }
+
+    private void _UpdateIndex(int delta)
+    {
+        _currentIndex += delta;
+        if (_currentIndex < MinIndex)
+            _currentIndex = MaxIndex;
+        if (_currentIndex > MaxIndex)
+            _currentIndex = MinIndex;
+
+        _selection.Position = _startSelectionPosition + new Vector2(1, 0) * 16 * _currentIndex;
+
+        _currentItem = _items[_currentIndex];
+        UpdateCurrentItem();
+    }
+
+    private void UpdateCurrentItem()
+    {
+        _itemNameLabel.Text = _currentItem is not null ? _currentItem.Name : string.Empty;
+
+        var countText = string.Empty;
+        if (_currentItem is not null) countText = _currentItem.IsInfinite ? "Inf" : _currentItem.Count.ToString();
+
+        _itemCountLabel.Text = countText;
+    }
+
+    private void _NewItem(ItemId id)
+    {
+        var index = GetSlot(id);
+        var item = Item.Get(id);
+
+        if (_items[index] is not null)
+        {
+            _items[index]!.Count += item.Count;
+        }
+        else
+        {
+            var textureRect = new TextureRect();
+            textureRect.Texture = GetItemTexture(id);
+            textureRect.StretchMode = StretchModeEnum.KeepCentered;
+            textureRect.Size = new Vector2(15, 15);
+            textureRect.Name = item.Name;
+            textureRect.Modulate = item.Color;
+            textureRect.Position = Vector2.Zero + new Vector2(1, 0) * 16 * index;
+
+            if (id == ItemId.KeyWall)
+            {
+                textureRect.Scale = new Vector2(1.5f, 1.5f);
+                textureRect.Size = new Vector2(10, 10);
+                textureRect.Position += new Vector2(0, 1);
+            }
+
+            _itemsControl.AddChild(textureRect);
+            _items[index] = item;
+        }
+
+        UpdateCurrentItem();
+    }
+
+    private Texture2D GetItemTexture(ItemId itemId)
+    {
+        return itemId switch
+        {
+            ItemId.Potion => _potionTexture,
+            ItemId.Cutter => _cutterTexture,
+            ItemId.Key => _keyTexture,
+            ItemId.Hand => _handTexture,
+            ItemId.Pistol => _pistolTexture,
+            ItemId.KeyWall => _keyWallTexture,
+            _ => throw new ArgumentOutOfRangeException(nameof(itemId), itemId, null)
+        };
+    }
+
+    private int GetSlot(ItemId id)
+    {
+        for (var i = 0; i < _items.Length; i++)
+            if (_items[i]?.Id == id)
+                return i;
+
+        for (var i = 0; i < _items.Length; i++)
+            if (_items[i] is null)
+                return i;
+
+        throw new Exception();
+    }
+}

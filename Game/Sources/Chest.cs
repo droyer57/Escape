@@ -1,10 +1,12 @@
 using Escape;
 using Escape.Extensions;
+using Escape.Items;
 using Godot;
 
 public partial class Chest : StaticBody3D, IUsableObject
 {
     private CollisionShape3D _collider = null!;
+    private int _id;
     private bool _isOpen;
     private StandardMaterial3D _material = null!;
     private MeshInstance3D _mesh = null!;
@@ -16,6 +18,7 @@ public partial class Chest : StaticBody3D, IUsableObject
         _isOpen = true;
         _material.Uv1Offset = new Vector3(0.5f, 1, 1);
         Audio.Play(AudioType.Chest);
+        Inventory.NewItem((ItemId)_id);
     }
 
     public override void _Process(double deltaTime)
@@ -26,6 +29,7 @@ public partial class Chest : StaticBody3D, IUsableObject
 
     public void Init(int x, int y, int z, int id)
     {
+        _id = id;
         _mesh = GetNode<MeshInstance3D>("Mesh");
         _collider = GetNode<CollisionShape3D>("Collider");
         _material = (StandardMaterial3D)_mesh.MaterialOverride;

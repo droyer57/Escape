@@ -27,7 +27,7 @@ public partial class Player : CharacterBody3D
     private float _headDeathTransitionSpeed = 5.0f;
     private float _headInWaterFactor = 1.5f;
     private float _headInWaterTransitionSpeed = 15.0f;
-    private Control _hud = null!;
+    private CanvasLayer _hud = null!;
     private bool _isDead;
 
     private bool _isInWater;
@@ -52,10 +52,10 @@ public partial class Player : CharacterBody3D
     {
         _camera = GetNode<Camera3D>("Head/Camera");
         _head = GetNode<Node3D>("Head");
-        _hud = GetNode<Control>("HUD");
+        _hud = GetNode<CanvasLayer>("HUD");
         _raycast = GetNode<RayCast3D>("Head/Camera/RayCast3D");
 
-        Input.MouseMode = Input.MouseModeEnum.Captured;
+        // Input.MouseMode = Input.MouseModeEnum.Captured;
 
         _lookSensitivity = Mathf.DegToRad(_lookSensitivity);
         _minMouseRotX = Mathf.DegToRad(_minMouseRotX);
@@ -69,12 +69,14 @@ public partial class Player : CharacterBody3D
 
     public override void _Process(double deltaTime)
     {
-        if (Input.IsKeyPressed(Key.Escape))
-            GetTree().Quit();
+        // if (Input.IsKeyPressed(Key.Escape))
+        // GetTree().Quit();
 
         _head.Position = _head.Position.Lerp(_targetHeadPosition, (float)deltaTime * HeadTransitionSpeed);
 
         HandleRaycast();
+
+        HandleInventory();
     }
 
     public override void _PhysicsProcess(double deltaTime)
@@ -107,6 +109,11 @@ public partial class Player : CharacterBody3D
     public override void _Input(InputEvent @event)
     {
         if (_isDead) return;
+
+        if (@event is InputEventMouseButton)
+            Input.MouseMode = Input.MouseModeEnum.Captured;
+        else if (Input.IsActionPressed("Menu"))
+            Input.MouseMode = Input.MouseModeEnum.Visible;
 
         if (Input.MouseMode == Input.MouseModeEnum.Captured)
             if (@event is InputEventMouseMotion mouseMotion)
@@ -228,5 +235,13 @@ public partial class Player : CharacterBody3D
             if (block is IUsableObject blockObject)
                 blockObject.Use();
         }
+    }
+
+    private void HandleInventory()
+    {
+        if (Input.IsActionJustPressed("ItemNext"))
+            Inventory.UpdateIndex(1);
+        if (Input.IsActionJustPressed("ItemPrev"))
+            Inventory.UpdateIndex(-1);
     }
 }
