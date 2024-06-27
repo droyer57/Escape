@@ -26,7 +26,8 @@ public abstract class Item
         };
     }
 
-    public virtual void Use()
+    public virtual bool Use()
     {
+        return true;
     }
 }

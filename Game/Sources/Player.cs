@@ -8,6 +8,7 @@ public partial class Player : CharacterBody3D
 {
     private const float HeadbobMoveAmount = 0.06f;
     private const float HeadbobFrequency = 2.4f;
+    private const int MaxHealth = 5;
     private readonly float _gravity = ProjectSettings.GetSetting("physics/3d/default_gravity").AsSingle();
 
     private float _airAccel = 800.0f;
@@ -29,7 +30,10 @@ public partial class Player : CharacterBody3D
     private float _headDeathTransitionSpeed = 5.0f;
     private float _headInWaterFactor = 1.5f;
     private float _headInWaterTransitionSpeed = 15.0f;
+    private int _health = MaxHealth;
     private CanvasLayer _hud = null!;
+    private ColorRect _hurtFlashRect = null!;
+    private Timer _hurtTimer = null!;
     private bool _isDead;
 
     private bool _isInWater;
@@ -57,6 +61,8 @@ public partial class Player : CharacterBody3D
         _hud = GetNode<CanvasLayer>("HUD");
         _raycast = GetNode<RayCast3D>("Head/Camera/RayCast3D");
         _fireTimer = GetNode<Timer>("FireTimer");
+        _hurtTimer = GetNode<Timer>("HurtTimer");
+        _hurtFlashRect = GetNode<ColorRect>("HUD/HurtFlash");
 
         // Input.MouseMode = Input.MouseModeEnum.Captured;
 
@@ -65,6 +71,8 @@ public partial class Player : CharacterBody3D
         _maxMouseRotX = Mathf.DegToRad(_maxMouseRotX);
 
         _jumpVelocity = MathF.Sqrt(2 * _gravityScale * _gravity * _jumpHeight);
+
+        _hurtTimer.Timeout += HurtTimerOnTimeout;
 
         _targetHeadPosition = _head.Position;
         _lastPosition = Position;
@@ -82,6 +90,8 @@ public partial class Player : CharacterBody3D
         Inventory.NewItem(ItemId.KeyWall);
         Inventory.NewItem(ItemId.KeyWall);
         Inventory.NewItem(ItemId.KeyWall);
+
+        Inventory.InitHearts(_health);
     }
 
     public override void _Process(double deltaTime)
@@ -91,9 +101,11 @@ public partial class Player : CharacterBody3D
 
         _head.Position = _head.Position.Lerp(_targetHeadPosition, (float)deltaTime * HeadTransitionSpeed);
 
-        HandleRaycast();
+        HandleUse();
         HandleInventory();
         HandleFire();
+
+        if (Input.IsActionPressed("Hurt")) Hurt();
     }
 
     public override void _PhysicsProcess(double deltaTime)
@@ -140,6 +152,16 @@ public partial class Player : CharacterBody3D
                 var rotationX = Math.Clamp(_camera.Rotation.X, _minMouseRotX, _maxMouseRotX);
                 _camera.Rotation = new Vector3(rotationX, _camera.Rotation.Y, _camera.Rotation.Z);
             }
+    }
+
+    public bool Heal()
+    {
+        if (_health == MaxHealth)
+            return false;
+
+        _health++;
+        Inventory.AddHearth();
+        return true;
     }
 
     private void HandleGroundPhysics(float deltaTime)
@@ -231,8 +253,10 @@ public partial class Player : CharacterBody3D
         _hud.GetNode<TextureRect>("Crosshair").Hide();
     }
 
-    private void HandleRaycast()
+    private void HandleUse()
     {
+        if (_isDead) return;
+
         if (Input.IsActionJustPressed("Use") && _raycast.IsColliding())
         {
             if (_raycast.GetCollider() is IUsableObject usableObject)
@@ -256,6 +280,8 @@ public partial class Player : CharacterBody3D
 
     private void HandleFire()
     {
+        if (_isDead) return;
+
         var currentItem = Inventory.CurrentItem;
         if (currentItem is null) return;
         if (currentItem.Id is ItemId.Key or ItemId.KeyWall) return;
@@ -266,10 +292,12 @@ public partial class Player : CharacterBody3D
 
         if (!Input.IsActionJustPressed("Fire") || !_fireTimer.IsStopped()) return;
 
-        currentItem.Use();
-        ItemAnim.Animate();
-        _fireTimer.Start();
-        Inventory.TryRemoveCurrentItem();
+        if (currentItem.Use())
+        {
+            ItemAnim.Animate();
+            _fireTimer.Start();
+            Inventory.TryRemoveCurrentItem();
+        }
 
         if (currentItem.Id is ItemId.Cutter or ItemId.Pistol or ItemId.Hand
             && _raycast.GetCollider() is IHitObject hitObject)
@@ -278,9 +306,36 @@ public partial class Player : CharacterBody3D
 
     private void HandleInventory()
     {
+        if (_isDead) return;
+
         if (Input.IsActionJustPressed("ItemNext"))
             Inventory.UpdateIndex(1);
         if (Input.IsActionJustPressed("ItemPrev"))
             Inventory.UpdateIndex(-1);
+    }
+
+    private void Hurt()
+    {
+        if (!_hurtTimer.IsStopped()) return;
+        _hurtTimer.Start();
+
+        if (_health == 0) return;
+
+        _health--;
+        if (_health != 0)
+        {
+            Audio.Play(AudioType.Hurt);
+            _hurtFlashRect.Show();
+        }
+
+        Inventory.RemoveHearth();
+
+        if (_health <= 0)
+            Dead();
+    }
+
+    private void HurtTimerOnTimeout()
+    {
+        _hurtFlashRect.Hide();
     }
 }

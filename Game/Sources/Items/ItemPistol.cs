@@ -13,8 +13,9 @@ public sealed class ItemPistol : Item
         AnimationTime = 0.05f;
     }
 
-    public override void Use()
+    public override bool Use()
     {
         Audio.Play(AudioType.Shoot);
+        return base.Use();
     }
 }

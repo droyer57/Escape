@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://cep3vdj1ilgl0"]
+
+[ext_resource type="Texture2D" uid="uid://cetga1mpq01ax" path="res://Assets/Textures/Inventory/Heart.png" id="1_plt65"]
+
+[node name="Heart1" type="TextureRect"]
+modulate = Color(1, 0, 0, 1)
+texture = ExtResource("1_plt65")

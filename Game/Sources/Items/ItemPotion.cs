@@ -12,8 +12,12 @@ public sealed class ItemPotion : Item
         AnimationTime = 0.5f;
     }
 
-    public override void Use()
+    public override bool Use()
     {
+        if (!Game.Player.Heal())
+            return false;
+
         Audio.Play(AudioType.Potion);
+        return base.Use();
     }
 }

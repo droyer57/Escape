@@ -10,5 +10,6 @@ public enum AudioType
     Cut,
     Chest,
     Potion,
-    Shoot
+    Shoot,
+    Hurt
 }

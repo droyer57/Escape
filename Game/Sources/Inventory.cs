@@ -16,6 +16,9 @@ public partial class Inventory : TextureRect
     [Export] private Texture2D _cutterTexture = null!;
 
     [Export] private Texture2D _handTexture = null!;
+
+    [Export] private PackedScene _hearthScene = null!;
+    private HBoxContainer _heartsContainer = null!;
     private Label _itemCountLabel = null!;
     private Label _itemNameLabel = null!;
     private Control _itemsControl = null!;
@@ -37,6 +40,7 @@ public partial class Inventory : TextureRect
         _itemsControl = GetNode<Control>("Items");
         _itemNameLabel = GetNode<Label>("ItemName");
         _itemCountLabel = GetNode<Label>("ItemCount");
+        _heartsContainer = GetNode<HBoxContainer>("Hearts");
         _startSelectionPosition = _selection.Position;
 
         UpdateCurrentItem();
@@ -65,6 +69,24 @@ public partial class Inventory : TextureRect
     public static void UpdateCurrentItem()
     {
         _instance._UpdateCurrentItem();
+    }
+
+    public static void InitHearts(int health)
+    {
+        for (var i = 0; i < health; i++)
+            AddHearth();
+    }
+
+    public static void AddHearth()
+    {
+        var heart = _instance._hearthScene.Instantiate();
+        _instance._heartsContainer.AddChild(heart);
+    }
+
+    public static void RemoveHearth()
+    {
+        var heart = _instance._heartsContainer.GetChildren();
+        _instance._heartsContainer.RemoveChild(heart[0]);
     }
 
     private void _TryRemoveCurrentItem()
