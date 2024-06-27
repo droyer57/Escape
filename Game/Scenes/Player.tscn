@@ -36,6 +36,10 @@ radius = 0.4
 collision_mask = 2
 script = ExtResource("1_m65n7")
 
+[node name="FireTimer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
 [node name="HUD" type="CanvasLayer" parent="."]
 
 [node name="Crosshair" type="TextureRect" parent="HUD"]
@@ -67,11 +71,11 @@ offset_bottom = -80.0
 grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("14_isacv")
-_handAnimTextures = Array[Texture2D]([ExtResource("14_c6lw8"), ExtResource("14_ldhwn")])
-_potionAnimTextures = Array[Texture2D]([ExtResource("6_iln1q"), ExtResource("14_sy1qt")])
 _cutterAnimTextures = Array[Texture2D]([ExtResource("14_jbc5g"), ExtResource("14_xtfx1")])
+_handAnimTextures = Array[Texture2D]([ExtResource("14_c6lw8"), ExtResource("14_ldhwn")])
 _keyAnimTextures = Array[Texture2D]([ExtResource("14_ji5lp")])
 _pistolAnimTextures = Array[Texture2D]([ExtResource("15_dfo2l"), ExtResource("12_23trw"), ExtResource("13_htu6w")])
+_potionAnimTextures = Array[Texture2D]([ExtResource("6_iln1q"), ExtResource("14_sy1qt")])
 
 [node name="Regular" type="TextureRect" parent="HUD/ItemAnim"]
 layout_mode = 0

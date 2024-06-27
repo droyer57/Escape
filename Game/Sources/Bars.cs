@@ -12,6 +12,16 @@ public partial class Bars : StaticBody3D, IHitObject
     private StandardMaterial3D _material = null!;
     private MeshInstance3D _mesh = null!;
 
+    public void Hit()
+    {
+        if (Inventory.CurrentItem?.Id is not ItemId.Cutter) return;
+
+        _material.Uv1Offset = new Vector3(0.5f, 0, 0);
+        _collider.Disabled = true;
+        Audio.Play(AudioType.Cut);
+        _isCut = true;
+    }
+
     public void Init(int x, int y, int z, Block[,,] blocks)
     {
         Position = new Vector3(x, y, z);
@@ -30,15 +40,5 @@ public partial class Bars : StaticBody3D, IHitObject
         if (_isCut) return;
 
         _collider.Disabled = !state;
-    }
-
-    public void Hit()
-    {
-        if (Inventory.CurrentItem?.Id is not ItemId.Cutter) return;
-
-        _material.Uv1Offset = new Vector3(0.5f, 0, 0);
-        _collider.Disabled = true;
-        Audio.Play(AudioType.Cut);
-        _isCut = true;
     }
 }

@@ -15,6 +15,7 @@ public partial class Player : CharacterBody3D
     private float _airMoveSpeed = 500.0f;
 
     private Camera3D _camera = null!;
+    private Timer _fireTimer = null!;
 
     private float _gravityScale = 2.0f;
 
@@ -30,7 +31,6 @@ public partial class Player : CharacterBody3D
     private float _headInWaterTransitionSpeed = 15.0f;
     private CanvasLayer _hud = null!;
     private bool _isDead;
-    private Timer _fireTimer = null!;
 
     private bool _isInWater;
     private float _jumpHeight = 1;
@@ -72,10 +72,16 @@ public partial class Player : CharacterBody3D
         // Temp
         Inventory.NewItem(ItemId.Hand);
         Inventory.NewItem(ItemId.Potion);
+        Inventory.NewItem(ItemId.Potion);
+        Inventory.NewItem(ItemId.Potion);
         Inventory.NewItem(ItemId.Cutter);
         Inventory.NewItem(ItemId.Key);
         Inventory.NewItem(ItemId.KeyWall);
         Inventory.NewItem(ItemId.Pistol);
+
+        Inventory.NewItem(ItemId.KeyWall);
+        Inventory.NewItem(ItemId.KeyWall);
+        Inventory.NewItem(ItemId.KeyWall);
     }
 
     public override void _Process(double deltaTime)
@@ -252,6 +258,7 @@ public partial class Player : CharacterBody3D
     {
         var currentItem = Inventory.CurrentItem;
         if (currentItem is null) return;
+        if (currentItem.Id is ItemId.Key or ItemId.KeyWall) return;
 
         _fireTimer.WaitTime = currentItem.AnimationTime;
         if (currentItem.Id is ItemId.Pistol)
@@ -262,12 +269,11 @@ public partial class Player : CharacterBody3D
         currentItem.Use();
         ItemAnim.Animate();
         _fireTimer.Start();
+        Inventory.TryRemoveCurrentItem();
 
         if (currentItem.Id is ItemId.Cutter or ItemId.Pistol or ItemId.Hand
-            && _raycast.GetCollider() is IHitObject attackObject)
-        {
-            attackObject.Hit();
-        }
+            && _raycast.GetCollider() is IHitObject hitObject)
+            hitObject.Hit();
     }
 
     private void HandleInventory()

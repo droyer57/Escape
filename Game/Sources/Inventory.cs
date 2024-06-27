@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Escape.Items;
 using Godot;
 
@@ -51,6 +52,58 @@ public partial class Inventory : TextureRect
         _instance._NewItem(id);
     }
 
+    public static void TryRemoveCurrentItem()
+    {
+        _instance._TryRemoveCurrentItem();
+    }
+
+    public static bool TryRemoveItem(ItemId id)
+    {
+        return _instance._TryRemoveItem(id);
+    }
+
+    public static void UpdateCurrentItem()
+    {
+        _instance._UpdateCurrentItem();
+    }
+
+    private void _TryRemoveCurrentItem()
+    {
+        TryRemoveItem(_currentIndex);
+    }
+
+    private bool _TryRemoveItem(ItemId id)
+    {
+        for (var i = 0; i < _items.Length; i++)
+        {
+            var item = _items[i];
+
+            if (item?.Id != id) continue;
+
+            TryRemoveItem(i);
+            UpdateCurrentItem();
+
+            return true;
+        }
+
+        return false;
+    }
+
+    private void TryRemoveItem(int index)
+    {
+        var item = _items[index];
+        if (item is null || item.IsInfinite) return;
+
+        item.Count--;
+        if (_currentIndex == index)
+            _itemCountLabel.Text = item.Count.ToString();
+        if (item.Count == 0)
+        {
+            _itemsControl.GetChildren().First(x => x.Name == item.Name).QueueFree();
+            _items[index] = null;
+        }
+    }
+
     private void _UpdateIndex(int delta)
     {
         _currentIndex += delta;
@@ -64,7 +117,7 @@ public partial class Inventory : TextureRect
         UpdateCurrentItem();
     }
 
-    private void UpdateCurrentItem()
+    private void _UpdateCurrentItem()
     {
         ItemAnim.ResetAnimation();
         CurrentItem = _items[_currentIndex];

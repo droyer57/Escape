@@ -83,6 +83,7 @@ public partial class ItemAnim : Control
                 {
                     _currentAnimIndex = 0;
                     _isAnimating = false;
+                    Inventory.UpdateCurrentItem();
                 }
             }
         }

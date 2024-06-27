@@ -1,3 +1,5 @@
+using Escape.Items;
+
 namespace Escape.Blocks;
 
 public sealed class BlockWallKey : Block, IUsableObject
@@ -16,6 +18,8 @@ public sealed class BlockWallKey : Block, IUsableObject
     public void Use()
     {
         if (TextureCoord == MaxTextureCoord) return;
+
+        if (!Inventory.TryRemoveItem(ItemId.KeyWall)) return;
 
         TextureCoord++;
         if (TextureCoord == MaxTextureCoord)

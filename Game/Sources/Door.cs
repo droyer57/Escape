@@ -2,6 +2,7 @@ using System;
 using Escape;
 using Escape.Blocks;
 using Escape.Extensions;
+using Escape.Items;
 using Godot;
 
 public partial class Door : StaticBody3D, IUsableObject
@@ -22,7 +23,9 @@ public partial class Door : StaticBody3D, IUsableObject
 
     public void Use()
     {
-        // if (Type is not DoorType.Regular) return; // Temp
+        if (_type is not DoorType.Regular) return;
+
+        if (!Inventory.TryRemoveItem(ItemId.Key)) return;
 
         Switch();
         Audio.Play(_isOpen ? AudioType.Click : AudioType.Click2);
