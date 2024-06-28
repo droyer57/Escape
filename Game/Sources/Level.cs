@@ -18,9 +18,11 @@ public partial class Level : Node3D
     private const uint DoorPulsePixel = 0x41410000;
     private const uint BarsPixel = 0x808080FF;
     private const uint ChestPixel = 0xFFFF0000;
+    private const uint BatPixel = 0xB6FF00FF;
     private readonly List<Bars> _bars = [];
     private readonly List<Chest> _chests = [];
     private readonly List<Door> _doors = [];
+    private readonly List<Enemy> _enemies = [];
     private readonly List<Ladder> _ladders = [];
     private readonly List<IBlockLiquid> _liquidBlocks = [];
     [Export] private bool _hasCeiling = true;
@@ -132,6 +134,8 @@ public partial class Level : Node3D
             bars.SetActive(state);
         foreach (var chest in _chests)
             chest.SetActive(state);
+        foreach (var enemy in _enemies)
+            enemy.SetActive(state);
     }
 
     public void SwitchDoor(int id)
@@ -159,6 +163,11 @@ public partial class Level : Node3D
         };
     }
 
+    public void RemoveEnemy(Enemy enemy)
+    {
+        _enemies.Remove(enemy);
+    }
+
     private void GenerateItems()
     {
         for (var x = 0; x < Size.X; x++)
@@ -177,6 +186,8 @@ public partial class Level : Node3D
                 GenerateBars(x, y, z);
             else if ((pixel & BlockMask) == ChestPixel)
                 GenerateChest(x, y, z, pixel);
+            else if (pixel == BatPixel)
+                GenerateBat(x, y, z);
         }
 
         if (_torch is not null)
@@ -232,6 +243,13 @@ public partial class Level : Node3D
         var chest = Game.NewChest(x, y, z, (int)id);
         _chests.Add(chest);
         AddChild(chest);
+    }
+
+    private void GenerateBat(int x, int y, int z)
+    {
+        var bat = Game.NewBat(x, y, z);
+        _enemies.Add(bat);
+        AddChild(bat);
     }
 
     private void AnimateLiquid()

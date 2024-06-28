@@ -107,7 +107,8 @@ public partial class Player : CharacterBody3D
         HandleInventory();
         HandleFire();
 
-        if (Input.IsActionPressed("Hurt")) Hurt();
+        // if (Input.IsActionPressed("Hurt"))
+        // Hurt();
     }
 
     public override void _PhysicsProcess(double deltaTime)
@@ -164,6 +165,24 @@ public partial class Player : CharacterBody3D
         _health++;
         Inventory.AddHearth();
         return true;
+    }
+
+    public void Hurt()
+    {
+        if (!_hurtTimer.IsStopped()) return;
+        _hurtTimer.Start();
+
+        if (_health == 0) return;
+
+        _health--;
+        if (_health != 0)
+            Audio.Play(AudioType.Hurt);
+        _hurtFlashRect.Show();
+
+        Inventory.RemoveHearth();
+
+        if (_health <= 0)
+            Dead();
     }
 
     private void HandleGroundPhysics(float deltaTime)
@@ -249,6 +268,7 @@ public partial class Player : CharacterBody3D
 
     private void Dead()
     {
+        _hurtFlashRect.Show();
         _isDead = true;
         _targetHeadPosition += Vector3.Down * _headDeathFactor;
         Audio.Play(AudioType.Death);
@@ -291,34 +311,45 @@ public partial class Player : CharacterBody3D
         {
             ItemAnim.Animate();
             _fireTimer.Start();
-            Inventory.TryRemoveCurrentItem();
+            // Inventory.TryRemoveCurrentItem();
         }
 
-        if (currentItem.Id is ItemId.Cutter or ItemId.Hand
-            && _raycast.GetCollider() is IHitObject hitObject)
+        if (currentItem.Id is ItemId.Cutter && _raycast.GetCollider() is IHitObject hitObject)
         {
             hitObject.Hit();
             return;
         }
 
-        var hitCollider = _pistolRaycast.GetCollider();
-        if (currentItem.Id is ItemId.Pistol && hitCollider is not null)
+        if (currentItem.Id is ItemId.Pistol)
         {
-            var block = GetBlockFromPosition(_pistolRaycast.GetCollisionPoint(), _pistolRaycast.GetCollisionNormal());
+            var hitCollider = _pistolRaycast.GetCollider();
+            if (hitCollider is not null)
+            {
+                var block = GetBlockFromPosition(_pistolRaycast.GetCollisionPoint(),
+                    _pistolRaycast.GetCollisionNormal());
 
-            Color? color = null;
-            if (block is not null)
-                color = Game.GetBlockColor(block);
-            else
-                color = hitCollider switch
-                {
-                    Door door => door.Color,
-                    Chest chest => chest.Color,
-                    _ => color
-                };
+                Color? color = null;
+                if (block is not null)
+                    color = Game.GetBlockColor(block);
+                else
+                    color = hitCollider switch
+                    {
+                        Door door => door.Color,
+                        Chest chest => chest.Color,
+                        _ => color
+                    };
 
-            var position = _pistolRaycast.GetCollisionPoint() + _camera.GlobalTransform.Basis.Z * 0.1f;
-            Game.NewParticle(position, color ?? Colors.White);
+                var position = _pistolRaycast.GetCollisionPoint() + _camera.GlobalTransform.Basis.Z * 0.1f;
+                if (hitCollider is Enemy enemy)
+                    enemy.Hurt();
+                else
+                    Game.NewParticle(position, color ?? Colors.White);
+            }
+        }
+        else if (currentItem.Id is ItemId.Hand)
+        {
+            var hitCollider = _raycast.GetCollider();
+            if (hitCollider is Enemy enemy) enemy.Hurt();
         }
     }
 
@@ -332,28 +363,10 @@ public partial class Player : CharacterBody3D
             Inventory.UpdateIndex(-1);
     }
 
-    private void Hurt()
-    {
-        if (!_hurtTimer.IsStopped()) return;
-        _hurtTimer.Start();
-
-        if (_health == 0) return;
-
-        _health--;
-        if (_health != 0)
-        {
-            Audio.Play(AudioType.Hurt);
-            _hurtFlashRect.Show();
-        }
-
-        Inventory.RemoveHearth();
-
-        if (_health <= 0)
-            Dead();
-    }
-
     private void HurtTimerOnTimeout()
     {
+        if (_isDead) return;
+
         _hurtFlashRect.Hide();
     }
 

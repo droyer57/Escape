@@ -103,6 +103,7 @@ Hurt={
 3d_physics/layer_2="Wall"
 3d_physics/layer_3="Ladder"
 3d_physics/layer_4="Particle"
+3d_physics/layer_5="Enemy"
 
 [rendering]
 

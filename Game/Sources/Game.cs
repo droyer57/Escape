@@ -11,6 +11,7 @@ public partial class Game : Node3D
 
     private readonly List<Ladder> _ladders = [];
     [Export] private PackedScene _barsScene = null!;
+    [Export] private PackedScene _batScene = null!;
     private Timer _changeLevelTimer = null!;
     [Export] private PackedScene _chestScene = null!;
 
@@ -18,6 +19,7 @@ public partial class Game : Node3D
     [Export] private PackedScene _doorScene = null!;
     [Export] private PackedScene _ladderScene = null!;
     private Level[] _levels = null!;
+    [Export] private PackedScene _particleDeadScene = null!;
     [Export] private PackedScene _particleScene = null!;
     [Export] private PackedScene _torchScene = null!;
 
@@ -95,6 +97,26 @@ public partial class Game : Node3D
         particle.Init(position, color);
         _instance.AddChild(particle);
         return particle;
+    }
+
+    public static Enemy NewBat(int x, int y, int z)
+    {
+        var bat = _instance._batScene.Instantiate<Enemy>();
+        bat.Init(x, y, z);
+        return bat;
+    }
+
+    public static ParticleDead NewParticleDead(Vector3 position, Color color)
+    {
+        var particle = _instance._particleDeadScene.Instantiate<ParticleDead>();
+        particle.Init(position, color);
+        _instance.AddChild(particle);
+        return particle;
+    }
+
+    public static void RemoveEnemy(Enemy enemy)
+    {
+        _instance._currentLevel.RemoveEnemy(enemy);
     }
 
     public static Color GetBlockColor(Block block)

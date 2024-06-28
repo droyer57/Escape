@@ -11,5 +11,7 @@ public enum AudioType
     Chest,
     Potion,
     Shoot,
-    Hurt
+    Hurt,
+    Hurt2,
+    Kill
 }

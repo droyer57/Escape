@@ -15,6 +15,8 @@ public partial class Audio : Node3D
 
     [Export] private AudioStreamWav _death = null!;
     [Export] private AudioStreamWav _hurt = null!;
+    [Export] private AudioStreamWav _hurt2 = null!;
+    [Export] private AudioStreamWav _kill = null!;
     [Export] private AudioStreamWav _ladder = null!;
     [Export] private AudioStreamWav _potion = null!;
     [Export] private AudioStreamWav _shoot = null!;
@@ -35,7 +37,9 @@ public partial class Audio : Node3D
             { AudioType.Chest, _chest },
             { AudioType.Potion, _potion },
             { AudioType.Shoot, _shoot },
-            { AudioType.Hurt, _hurt }
+            { AudioType.Hurt, _hurt },
+            { AudioType.Hurt2, _hurt2 },
+            { AudioType.Kill, _kill }
         };
     }
 

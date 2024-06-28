@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://cb1mcuorpbiyg"]
+[gd_scene load_steps=23 format=3 uid="uid://cb1mcuorpbiyg"]
 
 [ext_resource type="Script" path="res://Sources/Game.cs" id="1_6anv2"]
 [ext_resource type="PackedScene" uid="uid://bn4sxavp7nd6u" path="res://Scenes/Torch.tscn" id="2_w7dt6"]
@@ -8,7 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://cw3s5egubnxwo" path="res://Scenes/Bars.tscn" id="4_0c1d2"]
 [ext_resource type="Texture2D" uid="uid://bfegrwhxmuhi7" path="res://Assets/Textures/Levels/Map2.png" id="6_v5j8c"]
 [ext_resource type="PackedScene" uid="uid://bvv6137v1mygm" path="res://Scenes/Particle.tscn" id="7_hqa8a"]
+[ext_resource type="PackedScene" uid="uid://fmmglwllll6j" path="res://Scenes/Bat.tscn" id="8_70tsb"]
 [ext_resource type="PackedScene" uid="uid://cu5hm0l68dytd" path="res://Scenes/Level.tscn" id="8_uyfth"]
+[ext_resource type="PackedScene" uid="uid://cnv5k8fegbgin" path="res://Scenes/ParticleDead.tscn" id="9_1wdcj"]
 [ext_resource type="Texture2D" uid="uid://c6k7xh6650qeq" path="res://Assets/Textures/Levels/Map1.png" id="9_do20y"]
 [ext_resource type="Texture2D" uid="uid://h75x1igi6fib" path="res://Assets/Textures/Levels/Map3.png" id="10_qhxvh"]
 [ext_resource type="Texture2D" uid="uid://bprkrmb5r2rey" path="res://Assets/Textures/Levels/Map4.png" id="11_ormqm"]
@@ -32,9 +34,11 @@ sky = SubResource("Sky_5dsi0")
 [node name="Game" type="Node3D"]
 script = ExtResource("1_6anv2")
 _barsScene = ExtResource("4_0c1d2")
+_batScene = ExtResource("8_70tsb")
 _chestScene = ExtResource("3_hbyho")
 _doorScene = ExtResource("3_xbapq")
 _ladderScene = ExtResource("3_cpukt")
+_particleDeadScene = ExtResource("9_1wdcj")
 _particleScene = ExtResource("7_hqa8a")
 _torchScene = ExtResource("2_w7dt6")
 

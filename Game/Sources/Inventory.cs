@@ -139,8 +139,6 @@ public partial class Inventory : TextureRect
 
     private void SetIndex(int index)
     {
-        if (_currentIndex is < MinIndex or >= MaxIndex) return;
-
         _currentIndex = index;
         _selection.Position = _startSelectionPosition + new Vector2(1, 0) * 16 * _currentIndex;
         UpdateCurrentItem();
