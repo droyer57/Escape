@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://th2xg8yf1761"
-path.s3tc="res://.godot/imported/Bat.png-838d2d8dd44300b8fd88fa5131267cfd.s3tc.ctex"
+path="res://.godot/imported/Bat.png-838d2d8dd44300b8fd88fa5131267cfd.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://Assets/Textures/Enemy/Bat.png"
-dest_files=["res://.godot/imported/Bat.png-838d2d8dd44300b8fd88fa5131267cfd.s3tc.ctex"]
+dest_files=["res://.godot/imported/Bat.png-838d2d8dd44300b8fd88fa5131267cfd.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

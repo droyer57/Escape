@@ -1,20 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://bvv6137v1mygm"]
+[gd_scene load_steps=4 format=3 uid="uid://bvv6137v1mygm"]
 
 [ext_resource type="Script" path="res://Sources/Particle.cs" id="1_wky2l"]
 [ext_resource type="Texture2D" uid="uid://71plmjeh1vi5" path="res://Assets/Textures/Terrain/Particle.png" id="1_xqmng"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tm5cw"]
-resource_local_to_scene = true
-transparency = 1
-albedo_texture = ExtResource("1_xqmng")
-texture_filter = 0
-texture_repeat = false
-
-[sub_resource type="QuadMesh" id="QuadMesh_wtcmq"]
-size = Vector2(0.4, 0.5)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_xuqd6"]
-size = Vector3(0.4, 0.5, 0.001)
+size = Vector3(0.25, 0.3, 0.001)
 
 [node name="Particle" type="RigidBody3D"]
 collision_layer = 8
@@ -23,9 +13,10 @@ axis_lock_angular_x = true
 axis_lock_angular_z = true
 script = ExtResource("1_wky2l")
 
-[node name="Mesh" type="MeshInstance3D" parent="."]
-material_override = SubResource("StandardMaterial3D_tm5cw")
-mesh = SubResource("QuadMesh_wtcmq")
+[node name="Sprite" type="Sprite3D" parent="."]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+texture_filter = 0
+texture = ExtResource("1_xqmng")
 
 [node name="Collider" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape3D_xuqd6")

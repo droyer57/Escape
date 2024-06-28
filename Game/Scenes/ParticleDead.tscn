@@ -1,21 +1,13 @@
-[gd_scene load_steps=5 format=3 uid="uid://cnv5k8fegbgin"]
+[gd_scene load_steps=3 format=3 uid="uid://cnv5k8fegbgin"]
 
 [ext_resource type="Texture2D" uid="uid://m3v5nme2pqc7" path="res://Assets/Textures/Terrain/ParticleDead.png" id="1_m68l7"]
 [ext_resource type="Script" path="res://Sources/ParticleDead.cs" id="1_qvjco"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_meu87"]
-resource_local_to_scene = true
-transparency = 1
-albedo_texture = ExtResource("1_m68l7")
-texture_filter = 0
-texture_repeat = false
-
-[sub_resource type="QuadMesh" id="QuadMesh_tvpnj"]
 
 [node name="ParticleDead" type="Node3D"]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 script = ExtResource("1_qvjco")
 
-[node name="Mesh" type="MeshInstance3D" parent="."]
-material_override = SubResource("StandardMaterial3D_meu87")
-mesh = SubResource("QuadMesh_tvpnj")
+[node name="Sprite" type="Sprite3D" parent="."]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)
+texture_filter = 0
+texture = ExtResource("1_m68l7")

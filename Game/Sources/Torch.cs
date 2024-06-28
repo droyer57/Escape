@@ -5,17 +5,23 @@ using Godot;
 
 public partial class Torch : Node3D, IGameObject
 {
-    private StandardMaterial3D _material = null!;
+    private Timer _animationTimer = null!;
+    private Sprite3D _sprite = null!;
 
     public void SetActive(bool state)
     {
         SetProcess(state);
+        if (state)
+            _animationTimer.Start();
+        else
+            _animationTimer.Stop();
     }
 
     public override void _Ready()
     {
-        var mesh = GetNode<MeshInstance3D>("Mesh");
-        _material = (StandardMaterial3D)mesh.MaterialOverride;
+        _sprite = GetNode<Sprite3D>("Sprite");
+        _animationTimer = GetNode<Timer>("AnimationTimer");
+        _animationTimer.Timeout += Animate;
     }
 
     public override void _Process(double deltaTime)
@@ -25,7 +31,7 @@ public partial class Torch : Node3D, IGameObject
 
     public void Init(Block[,,] blocks, int x, int y, int z)
     {
-        var position = new Vector3(x, y + 0.25f, z) + new Vector3(0.5f, 0.5f, 0.5f);
+        var position = new Vector3(x, y, z) + new Vector3(0.5f, 0.5f, 0.5f);
         const float delta = 0.45f;
 
         if (blocks[x + 1, y, z] is BlockWall)
@@ -40,10 +46,8 @@ public partial class Torch : Node3D, IGameObject
         Position = position;
     }
 
-    public void Animate()
+    private void Animate()
     {
-        var offset = _material.Uv1Offset.X;
-        offset = offset == 0 ? 0.5f : 0;
-        _material.Uv1Offset = new Vector3(offset, 0, 0);
+        _sprite.Frame = _sprite.Frame == 0 ? 1 : 0;
     }
 }

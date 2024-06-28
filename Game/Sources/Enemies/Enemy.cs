@@ -7,18 +7,17 @@ public partial class Enemy : CharacterBody3D, IGameObject
     private CollisionShape3D _collider = null!;
     private Vector3 _directionToPlayer;
     private int _health = 3;
+    private Vector3 _hitDirection;
     private bool _hurting;
     private float _hurtTime;
     private Timer _hurtTimer = null!;
     private bool _isActive;
-    private StandardMaterial3D _material = null!;
-    private MeshInstance3D _mesh = null!;
     private Color _originalColor;
     private RayCast3D _raycast = null!;
     private bool _showPlayer;
+    private Sprite3D _sprite = null!;
     private Vector3 _velocity;
     protected float Speed = 6;
-    private Vector3 _hitDirection;
 
     public void SetActive(bool state)
     {
@@ -43,7 +42,7 @@ public partial class Enemy : CharacterBody3D, IGameObject
         {
             if (_directionToPlayer.LengthSquared() > 0.3f && _showPlayer)
             {
-                _velocity = _directionToPlayer * 6;
+                _velocity = _directionToPlayer * Speed;
             }
             else
             {
@@ -66,30 +65,24 @@ public partial class Enemy : CharacterBody3D, IGameObject
     {
         Position = new Vector3(x + 0.5f, y + 0.5f, z + 0.5f);
 
-        _mesh = GetNode<MeshInstance3D>("Mesh");
+        _sprite = GetNode<Sprite3D>("Sprite");
         _collider = GetNode<CollisionShape3D>("Collider");
         _animationTimer = GetNode<Timer>("AnimationTimer");
         _animationTimer.Timeout += AnimationTimerOnTimeout;
         _hurtTimer = GetNode<Timer>("HurtTimer");
         _raycast = GetNode<RayCast3D>("RayCast3D");
         _hurtTimer.Timeout += HurtTimerOnTimeout;
-        _material = (StandardMaterial3D)_mesh.MaterialOverride;
-        _originalColor = _material.AlbedoColor;
+        _originalColor = _sprite.Modulate;
     }
 
     private void AnimationTimerOnTimeout()
     {
-        var offset = _material.Uv1Offset.X;
-        if (offset == 0)
-            offset = 0.5f;
-        else
-            offset = 0;
-        _material.Uv1Offset = new Vector3(offset, 0, 0);
+        _sprite.Frame = _sprite.Frame == 0 ? 1 : 0;
     }
 
     private void HurtTimerOnTimeout()
     {
-        _material.AlbedoColor = _originalColor;
+        _sprite.Modulate = _originalColor;
         _hurting = false;
     }
 
@@ -101,10 +94,12 @@ public partial class Enemy : CharacterBody3D, IGameObject
         _hitDirection = -GlobalTransform.Basis.Z;
         _hitDirection.Y = 0;
         _hurtTimer.Start();
-        _material.AlbedoColor = Colors.Red;
+        _sprite.Modulate = Colors.Red;
         _health--;
         if (_health > 0)
+        {
             Audio.Play(AudioType.Hurt2);
+        }
         else
         {
             Audio.Play(AudioType.Kill);

@@ -1,24 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://fmmglwllll6j"]
+[gd_scene load_steps=4 format=3 uid="uid://fmmglwllll6j"]
 
 [ext_resource type="Texture2D" uid="uid://th2xg8yf1761" path="res://Assets/Textures/Enemy/Bat.png" id="1_2fyoa"]
 [ext_resource type="Script" path="res://Sources/Enemies/EnemyBat.cs" id="1_ydqfp"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5k3rx"]
-resource_local_to_scene = true
-transparency = 2
-alpha_scissor_threshold = 0.5
-alpha_antialiasing_mode = 0
-albedo_color = Color(0.509804, 0.4, 0.431373, 1)
-albedo_texture = ExtResource("1_2fyoa")
-uv1_scale = Vector3(0.5, 1, 1)
-texture_filter = 0
-texture_repeat = false
-
-[sub_resource type="QuadMesh" id="QuadMesh_itc51"]
-size = Vector2(0.8, 0.3)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_2p01y"]
-size = Vector3(0.7, 0.3, 0.001)
+size = Vector3(0.835, 0.36, 0.001)
 
 [node name="Bat" type="CharacterBody3D"]
 collision_layer = 16
@@ -40,9 +26,13 @@ autostart = true
 wait_time = 0.1
 one_shot = true
 
-[node name="Mesh" type="MeshInstance3D" parent="."]
-material_override = SubResource("StandardMaterial3D_5k3rx")
-mesh = SubResource("QuadMesh_itc51")
+[node name="Sprite" type="Sprite3D" parent="."]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)
+modulate = Color(0.509804, 0.4, 0.431373, 1)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("1_2fyoa")
+hframes = 2
 
 [node name="Collider" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape3D_2p01y")

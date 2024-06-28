@@ -5,7 +5,7 @@ using Godot;
 public partial class Particle : RigidBody3D
 {
     private CollisionShape3D _collider = null!;
-    private MeshInstance3D _mesh = null!;
+    private Sprite3D _sprite = null!;
 
     public override void _Ready()
     {
@@ -18,7 +18,7 @@ public partial class Particle : RigidBody3D
 
     public override void _Process(double deltaTime)
     {
-        _mesh.LookToPlayer();
+        _sprite.LookToPlayer();
         _collider.LookToPlayer();
     }
 
@@ -26,10 +26,9 @@ public partial class Particle : RigidBody3D
     {
         Position = position;
 
-        _mesh = GetNode<MeshInstance3D>("Mesh");
+        _sprite = GetNode<Sprite3D>("Sprite");
         _collider = GetNode<CollisionShape3D>("Collider");
 
-        var material = (StandardMaterial3D)_mesh.MaterialOverride;
-        material.AlbedoColor = color;
+        _sprite.Modulate = color;
     }
 }

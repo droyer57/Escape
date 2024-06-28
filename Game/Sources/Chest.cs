@@ -8,7 +8,7 @@ public partial class Chest : StaticBody3D, IUsableObject, IGameObject
     private CollisionShape3D _collider = null!;
     private int _id;
     private bool _isOpen;
-    private StandardMaterial3D _material = null!;
+    private Sprite3D _sprite = null!;
     public Color Color { get; private set; }
 
     public void SetActive(bool state)
@@ -22,9 +22,16 @@ public partial class Chest : StaticBody3D, IUsableObject, IGameObject
         if (_isOpen) return;
 
         _isOpen = true;
-        _material.Uv1Offset = new Vector3(0.5f, 1, 1);
+        _sprite.Frame = 1;
         Audio.Play(AudioType.Chest);
         Inventory.NewItem((ItemId)_id);
+    }
+
+    public override void _Ready()
+    {
+        _collider = GetNode<CollisionShape3D>("Collider");
+        _sprite = GetNode<Sprite3D>("Sprite");
+        Color = _sprite.Modulate;
     }
 
     public override void _Process(double deltaTime)
@@ -35,11 +42,6 @@ public partial class Chest : StaticBody3D, IUsableObject, IGameObject
     public void Init(int x, int y, int z, int id)
     {
         _id = id;
-        var mesh = GetNode<MeshInstance3D>("Mesh");
-        _collider = GetNode<CollisionShape3D>("Collider");
-        _material = (StandardMaterial3D)mesh.MaterialOverride;
-        Color = _material.AlbedoColor;
-
         Position = new Vector3(x, y, z) + new Vector3(0.5f, 0.5f, 0.5f);
     }
 }

@@ -17,6 +17,7 @@ public partial class Game : Node3D
 
     private Level _currentLevel = null!;
     [Export] private PackedScene _doorScene = null!;
+    [Export] private PackedScene _eyeScene = null!;
     [Export] private PackedScene _ladderScene = null!;
     private Level[] _levels = null!;
     [Export] private PackedScene _particleDeadScene = null!;
@@ -104,6 +105,13 @@ public partial class Game : Node3D
         var bat = _instance._batScene.Instantiate<Enemy>();
         bat.Init(x, y, z);
         return bat;
+    }
+
+    public static Enemy NewEye(int x, int y, int z)
+    {
+        var eye = _instance._eyeScene.Instantiate<Enemy>();
+        eye.Init(x, y, z);
+        return eye;
     }
 
     public static ParticleDead NewParticleDead(Vector3 position, Color color)

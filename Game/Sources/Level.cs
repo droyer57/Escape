@@ -19,9 +19,10 @@ public partial class Level : Node3D
     private const uint BarsPixel = 0x808080FF;
     private const uint ChestPixel = 0xFFFF0000;
     private const uint BatPixel = 0xB6FF00FF;
+    private const uint EyePixel = 0xB6FF02FF;
     private readonly List<Door> _doors = [];
-    private readonly List<IBlockLiquid> _liquidBlocks = [];
     private readonly List<IGameObject> _gameObjects = [];
+    private readonly List<IBlockLiquid> _liquidBlocks = [];
     [Export] private bool _hasCeiling = true;
 
     private Image _levelImage = null!;
@@ -29,8 +30,6 @@ public partial class Level : Node3D
     private Layer _liquidLayer = null!;
     private Timer _liquidTimer = null!;
     private Layer _mainLayer = null!;
-    private Torch? _torch;
-    private Timer _torchTimer = null!;
     public Layer WallKeyLayer { get; private set; } = null!;
     public Layer WallPulseLayer { get; private set; } = null!;
 
@@ -52,7 +51,6 @@ public partial class Level : Node3D
         _liquidLayer = GetNode<Layer>("LiquidLayer");
         WallPulseLayer = GetNode<Layer>("WallPulseLayer");
         _liquidTimer = GetNode<Timer>("LiquidTimer");
-        _torchTimer = GetNode<Timer>("TorchTimer");
 
         _levelImage = _levelTexture.GetImage();
         Size = new Vector3I(_levelImage.GetWidth(), _hasCeiling ? 3 : 2, _levelImage.GetHeight());
@@ -118,11 +116,6 @@ public partial class Level : Node3D
         else
             _liquidTimer.Stop();
 
-        if (state && _torch is not null)
-            _torchTimer.Start();
-        else
-            _torchTimer.Stop();
-
         foreach (var item in _gameObjects)
             item.SetActive(state);
     }
@@ -177,17 +170,15 @@ public partial class Level : Node3D
                 GenerateChest(x, y, z, pixel);
             else if (pixel == BatPixel)
                 GenerateBat(x, y, z);
+            else if (pixel == EyePixel)
+                GenerateEye(x, y, z);
         }
-
-        if (_torch is not null)
-            _torchTimer.Timeout += AnimateTorch;
     }
 
     private void GenerateTorch(int x, int y, int z)
     {
         var torch = Game.NewTorch(x, y, z, Blocks);
         _gameObjects.Add(torch);
-        _torch ??= torch;
         AddChild(torch);
     }
 
@@ -243,16 +234,18 @@ public partial class Level : Node3D
         AddChild(bat);
     }
 
+    private void GenerateEye(int x, int y, int z)
+    {
+        var eye = Game.NewEye(x, y, z);
+        _gameObjects.Add(eye);
+        AddChild(eye);
+    }
+
     private void AnimateLiquid()
     {
         foreach (var block in _liquidBlocks)
             block.Animate();
 
         _liquidLayer.UpdateMesh(this);
-    }
-
-    private void AnimateTorch()
-    {
-        _torch?.Animate();
     }
 }

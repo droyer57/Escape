@@ -37,13 +37,12 @@ public partial class Ladder : Area3D, IGameObject
         Position = position + new Vector3(0.5f, 0.5f, 0.5f);
         Id = id;
 
-        var mesh = GetNode<MeshInstance3D>("Mesh");
-        var material = (StandardMaterial3D)mesh.MaterialOverride;
+        var sprite = GetNode<Sprite3D>("Sprite");
 
-        var offset = 0f;
+        var frame = 0;
         if (type == LadderType.Large)
-            offset = 0.5f;
+            frame = 1;
 
-        material.Uv1Offset = new Vector3(offset, 0, 0);
+        sprite.Frame = frame;
     }
 }

@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://dfkyw8rtq5h6n"]
+
+[ext_resource type="Script" path="res://Sources/Enemies/EyeEnemy.cs" id="1_apcta"]
+[ext_resource type="Texture2D" uid="uid://b6epeayxcc331" path="res://Assets/Textures/Enemy/Eye.png" id="2_6dhjo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2p01y"]
+size = Vector3(0.485, 0.47, 0.001)
+
+[node name="Eye" type="CharacterBody3D"]
+collision_layer = 16
+collision_mask = 2
+axis_lock_linear_y = true
+axis_lock_angular_x = true
+axis_lock_angular_z = true
+script = ExtResource("1_apcta")
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+target_position = Vector3(0, 0, 10)
+collision_mask = 19
+
+[node name="AnimationTimer" type="Timer" parent="."]
+wait_time = 0.25
+autostart = true
+
+[node name="HurtTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="Sprite" type="Sprite3D" parent="."]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)
+modulate = Color(0.517647, 0.92549, 1, 1)
+texture_filter = 0
+texture = ExtResource("2_6dhjo")
+hframes = 2
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0273237, 0)
+shape = SubResource("BoxShape3D_2p01y")
