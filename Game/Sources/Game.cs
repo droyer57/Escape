@@ -19,6 +19,7 @@ public partial class Game : Node3D
     private Level _currentLevel = null!;
     [Export] private PackedScene _doorScene = null!;
     [Export] private PackedScene _eyeScene = null!;
+    [Export] private PackedScene _ghostScene = null!;
     [Export] private PackedScene _ladderScene = null!;
     private Level[] _levels = null!;
     [Export] private PackedScene _ogreScene = null!;
@@ -102,25 +103,32 @@ public partial class Game : Node3D
         return particle;
     }
 
-    public static Enemy NewBat(int x, int y, int z)
+    public static EnemyBat NewBat(int x, int y, int z)
     {
-        var bat = _instance._batScene.Instantiate<Enemy>();
+        var bat = _instance._batScene.Instantiate<EnemyBat>();
         bat.Init(x, y, z);
         return bat;
     }
 
-    public static Enemy NewEye(int x, int y, int z)
+    public static EnemyEye NewEye(int x, int y, int z)
     {
-        var eye = _instance._eyeScene.Instantiate<Enemy>();
+        var eye = _instance._eyeScene.Instantiate<EnemyEye>();
         eye.Init(x, y, z);
         return eye;
     }
 
-    public static Enemy NewOgre(int x, int y, int z)
+    public static EnemyOgre NewOgre(int x, int y, int z)
     {
         var ogre = _instance._ogreScene.Instantiate<EnemyOgre>();
         ogre.Init(x, y, z);
         return ogre;
+    }
+
+    public static EnemyGhost NewGhost(int x, int y, int z)
+    {
+        var ghost = _instance._ghostScene.Instantiate<EnemyGhost>();
+        ghost.Init(x, y, z);
+        return ghost;
     }
 
     public static Bullet NewBullet(Vector3 position, Vector3 direction, Color color)

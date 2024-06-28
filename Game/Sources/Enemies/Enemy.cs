@@ -17,6 +17,7 @@ public partial class Enemy : CharacterBody3D, IGameObject
     private Vector3 _velocity;
     protected bool ApplyGravity = false;
     protected float HitThreshold = 1.5f;
+    protected bool MoveToPlayer;
     protected float Speed = 6;
     protected float StopThreshold = 1.5f;
     protected Vector3 DirectionToPlayer { get; private set; }
@@ -40,7 +41,7 @@ public partial class Enemy : CharacterBody3D, IGameObject
         var rotationY = Mathf.Atan2(DirectionToPlayer.X, DirectionToPlayer.Z);
         Rotation = new Vector3(0, rotationY, 0);
 
-        ShowPlayer = _raycast.GetCollider() is Player;
+        ShowPlayer = _raycast.GetCollider() is Player || MoveToPlayer;
 
         if (_distanceToPlayer < HitThreshold)
             Game.Player.Hurt();

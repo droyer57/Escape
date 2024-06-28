@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://cb1mcuorpbiyg"]
+[gd_scene load_steps=27 format=3 uid="uid://cb1mcuorpbiyg"]
 
 [ext_resource type="Script" path="res://Sources/Game.cs" id="1_6anv2"]
 [ext_resource type="PackedScene" uid="uid://bn4sxavp7nd6u" path="res://Scenes/Torch.tscn" id="2_w7dt6"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cw3s5egubnxwo" path="res://Scenes/Bars.tscn" id="4_0c1d2"]
 [ext_resource type="PackedScene" uid="uid://catehfgthwmrw" path="res://Scenes/Ogre.tscn" id="4_e6nxk"]
 [ext_resource type="PackedScene" uid="uid://dfkyw8rtq5h6n" path="res://Scenes/Eye.tscn" id="4_jgckv"]
+[ext_resource type="PackedScene" uid="uid://dvu1b5lkaejgt" path="res://Scenes/Ghost.tscn" id="4_y7u32"]
 [ext_resource type="PackedScene" uid="uid://ckp8kh6vtqepm" path="res://Scenes/Bullet.tscn" id="6_1dbmv"]
 [ext_resource type="Texture2D" uid="uid://bfegrwhxmuhi7" path="res://Assets/Textures/Levels/Map2.png" id="6_v5j8c"]
 [ext_resource type="PackedScene" uid="uid://bvv6137v1mygm" path="res://Scenes/Particle.tscn" id="7_hqa8a"]
@@ -42,6 +43,7 @@ _bulletScene = ExtResource("6_1dbmv")
 _chestScene = ExtResource("3_hbyho")
 _doorScene = ExtResource("3_xbapq")
 _eyeScene = ExtResource("4_jgckv")
+_ghostScene = ExtResource("4_y7u32")
 _ladderScene = ExtResource("3_cpukt")
 _ogreScene = ExtResource("4_e6nxk")
 _particleDeadScene = ExtResource("9_1wdcj")
