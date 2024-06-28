@@ -11,6 +11,13 @@ public partial class Bars : StaticBody3D, IHitObject, IGameObject
     private bool _isCut;
     private StandardMaterial3D _material = null!;
 
+    public void SetActive(bool state)
+    {
+        if (_isCut) return;
+
+        _collider.Disabled = !state;
+    }
+
     public void Hit()
     {
         if (Inventory.CurrentItem?.Id is not ItemId.Cutter) return;
@@ -19,13 +26,6 @@ public partial class Bars : StaticBody3D, IHitObject, IGameObject
         _collider.Disabled = true;
         Audio.Play(AudioType.Cut);
         _isCut = true;
-    }
-
-    public void SetActive(bool state)
-    {
-        if (_isCut) return;
-
-        _collider.Disabled = !state;
     }
 
     public void Init(int x, int y, int z, Block[,,] blocks)

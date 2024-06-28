@@ -4,8 +4,6 @@ using Godot;
 
 public partial class ParticleDead : Node3D
 {
-    private StandardMaterial3D _material = null!;
-    private MeshInstance3D _mesh = null!;
 
     public override void _Process(double deltaTime)
     {
@@ -15,9 +13,9 @@ public partial class ParticleDead : Node3D
     public void Init(Vector3 position, Color color)
     {
         Position = position;
-        _mesh = GetNode<MeshInstance3D>("Mesh");
-        _material = (StandardMaterial3D)_mesh.MaterialOverride;
-        _material.AlbedoColor = color;
+        var mesh = GetNode<MeshInstance3D>("Mesh");
+        var material = (StandardMaterial3D)mesh.MaterialOverride;
+        material.AlbedoColor = color;
 
         Task.Run(async () =>
         {

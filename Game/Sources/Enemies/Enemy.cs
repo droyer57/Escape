@@ -18,6 +18,7 @@ public partial class Enemy : CharacterBody3D, IGameObject
     private bool _showPlayer;
     private Vector3 _velocity;
     protected float Speed = 6;
+    private Vector3 _hitDirection;
 
     public void SetActive(bool state)
     {
@@ -53,9 +54,7 @@ public partial class Enemy : CharacterBody3D, IGameObject
         }
         else
         {
-            var hitDirection = -GlobalTransform.Basis.Z;
-            hitDirection.Y = 0;
-            _velocity += hitDirection * 150 * (float)deltaTime;
+            _velocity += _hitDirection * 150 * (float)deltaTime;
         }
 
         _velocity.Y = 0;
@@ -99,13 +98,13 @@ public partial class Enemy : CharacterBody3D, IGameObject
         if (_hurting) return;
 
         _hurting = true;
+        _hitDirection = -GlobalTransform.Basis.Z;
+        _hitDirection.Y = 0;
         _hurtTimer.Start();
         _material.AlbedoColor = Colors.Red;
         _health--;
         if (_health > 0)
-        {
             Audio.Play(AudioType.Hurt2);
-        }
         else
         {
             Audio.Play(AudioType.Kill);
