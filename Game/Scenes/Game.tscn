@@ -35,8 +35,8 @@ _barsScene = ExtResource("4_0c1d2")
 _chestScene = ExtResource("3_hbyho")
 _doorScene = ExtResource("3_xbapq")
 _ladderScene = ExtResource("3_cpukt")
-_torchScene = ExtResource("2_w7dt6")
 _particleScene = ExtResource("7_hqa8a")
+_torchScene = ExtResource("2_w7dt6")
 
 [node name="ChangeLevelTimer" type="Timer" parent="."]
 one_shot = true

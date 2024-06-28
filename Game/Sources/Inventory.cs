@@ -134,8 +134,15 @@ public partial class Inventory : TextureRect
         if (_currentIndex > MaxIndex)
             _currentIndex = MinIndex;
 
-        _selection.Position = _startSelectionPosition + new Vector2(1, 0) * 16 * _currentIndex;
+        SetIndex(_currentIndex);
+    }
 
+    private void SetIndex(int index)
+    {
+        if (_currentIndex is < MinIndex or >= MaxIndex) return;
+
+        _currentIndex = index;
+        _selection.Position = _startSelectionPosition + new Vector2(1, 0) * 16 * _currentIndex;
         UpdateCurrentItem();
     }
 
@@ -184,7 +191,7 @@ public partial class Inventory : TextureRect
             _items[index] = item;
         }
 
-        UpdateCurrentItem();
+        SetIndex(index);
     }
 
     private Texture2D GetItemTexture(ItemId itemId)

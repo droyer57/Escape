@@ -20,6 +20,7 @@ public partial class Door : StaticBody3D, IUsableObject
     private DoorType _type;
 
     public int? Id { get; private set; }
+    public Color Color { get; private set; }
 
     public void Use()
     {
@@ -56,6 +57,7 @@ public partial class Door : StaticBody3D, IUsableObject
         };
 
         materialFront.AlbedoTexture = texture;
+        Color = materialFront.AlbedoColor;
 
         if (this.GetBlock(x, y, z - 1, _blocks) is not BlockAir && this.GetBlock(x, y, z + 1, _blocks) is not BlockAir)
         {

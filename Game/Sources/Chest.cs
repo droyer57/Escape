@@ -10,6 +10,7 @@ public partial class Chest : StaticBody3D, IUsableObject
     private bool _isOpen;
     private StandardMaterial3D _material = null!;
     private MeshInstance3D _mesh = null!;
+    public Color Color { get; private set; }
 
     public void Use()
     {
@@ -33,6 +34,7 @@ public partial class Chest : StaticBody3D, IUsableObject
         _mesh = GetNode<MeshInstance3D>("Mesh");
         _collider = GetNode<CollisionShape3D>("Collider");
         _material = (StandardMaterial3D)_mesh.MaterialOverride;
+        Color = _material.AlbedoColor;
 
         Position = new Vector3(x, y, z);
     }

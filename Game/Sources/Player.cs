@@ -267,14 +267,7 @@ public partial class Player : CharacterBody3D
                 return;
             }
 
-            var blockPosition = (_raycast.GetCollisionPoint() - 0.5f * _raycast.GetCollisionNormal()) /
-                                Level.ScaleFactor;
-
-            var x = (int)Math.Floor(blockPosition.X);
-            var y = (int)Math.Floor(blockPosition.Y);
-            var z = (int)Math.Floor(blockPosition.Z);
-
-            var block = Game.GetBlock(x, y, z);
+            var block = GetBlockFromPosition(_pistolRaycast.GetCollisionPoint(), _pistolRaycast.GetCollisionNormal());
             if (block is IUsableObject blockObject)
                 blockObject.Use();
         }
@@ -308,20 +301,21 @@ public partial class Player : CharacterBody3D
             return;
         }
 
-        if (currentItem.Id is ItemId.Pistol && _pistolRaycast.GetCollider() is not null)
+        var hitCollider = _pistolRaycast.GetCollider();
+        if (currentItem.Id is ItemId.Pistol && hitCollider is not null)
         {
-            var blockPosition = (_pistolRaycast.GetCollisionPoint() - 0.5f * _pistolRaycast.GetCollisionNormal()) /
-                                Level.ScaleFactor;
-
-            // todo: make it in method
-            var x = (int)Math.Floor(blockPosition.X);
-            var y = (int)Math.Floor(blockPosition.Y);
-            var z = (int)Math.Floor(blockPosition.Z);
-
-            var block = Game.GetBlock(x, y, z);
+            var block = GetBlockFromPosition(_pistolRaycast.GetCollisionPoint(), _pistolRaycast.GetCollisionNormal());
 
             Color? color = null;
-            if (block is not BlockAir) color = Game.GetBlockColor(block);
+            if (block is not null)
+                color = Game.GetBlockColor(block);
+            else
+                color = hitCollider switch
+                {
+                    Door door => door.Color,
+                    Chest chest => chest.Color,
+                    _ => color
+                };
 
             var position = _pistolRaycast.GetCollisionPoint() + _camera.GlobalTransform.Basis.Z * 0.1f;
             Game.NewParticle(position, color ?? Colors.White);
@@ -361,5 +355,17 @@ public partial class Player : CharacterBody3D
     private void HurtTimerOnTimeout()
     {
         _hurtFlashRect.Hide();
+    }
+
+    private Block? GetBlockFromPosition(Vector3 hitPoint, Vector3 normal)
+    {
+        var blockPosition = (hitPoint - 0.5f * normal) / Level.ScaleFactor;
+
+        var x = (int)Math.Floor(blockPosition.X);
+        var y = (int)Math.Floor(blockPosition.Y);
+        var z = (int)Math.Floor(blockPosition.Z);
+
+        var block = Game.GetBlock(x, y, z);
+        return block is not BlockAir ? block : null;
     }
 }
