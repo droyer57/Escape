@@ -19,6 +19,7 @@ public partial class Level : Node3D
     private const uint BarsPixel = 0x808080FF;
     private const uint ChestPixel = 0xFFFF0000;
     private const uint BatPixel = 0xB6FF00FF;
+    private const uint OgrePixel = 0xB6FF01FF;
     private const uint EyePixel = 0xB6FF02FF;
     private readonly List<Door> _doors = [];
     private readonly List<IGameObject> _gameObjects = [];
@@ -172,6 +173,8 @@ public partial class Level : Node3D
                 GenerateBat(x, y, z);
             else if (pixel == EyePixel)
                 GenerateEye(x, y, z);
+            else if (pixel == OgrePixel)
+                GenerateOgre(x, y, z);
         }
     }
 
@@ -239,6 +242,13 @@ public partial class Level : Node3D
         var eye = Game.NewEye(x, y, z);
         _gameObjects.Add(eye);
         AddChild(eye);
+    }
+
+    private void GenerateOgre(int x, int y, int z)
+    {
+        var ogre = Game.NewOgre(x, y, z);
+        _gameObjects.Add(ogre);
+        AddChild(ogre);
     }
 
     private void AnimateLiquid()

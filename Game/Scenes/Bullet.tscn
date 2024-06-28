@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://ckp8kh6vtqepm"]
+
+[ext_resource type="Script" path="res://Sources/Bullet.cs" id="1_eow8m"]
+[ext_resource type="Texture2D" uid="uid://qnhcetje8y08" path="res://Assets/Textures/Terrain/Bullet.png" id="1_riq6x"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_168wc"]
+radius = 0.304099
+
+[node name="Bullet" type="Area3D"]
+collision_layer = 32
+script = ExtResource("1_eow8m")
+
+[node name="Sprite" type="Sprite3D" parent="."]
+transform = Transform3D(12, 0, 0, 0, 12, 0, 0, 0, 12, 0, 0, 0)
+texture_filter = 0
+texture = ExtResource("1_riq6x")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_168wc")

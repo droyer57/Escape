@@ -14,7 +14,7 @@ public sealed class ItemPotion : Item
 
     public override bool Use()
     {
-        if (!Game.Player.Heal())
+        if (!Game.Player.TryHeal())
             return false;
 
         Audio.Play(AudioType.Potion);

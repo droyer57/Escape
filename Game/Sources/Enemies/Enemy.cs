@@ -5,19 +5,23 @@ public partial class Enemy : CharacterBody3D, IGameObject
 {
     private Timer _animationTimer = null!;
     private CollisionShape3D _collider = null!;
-    private Vector3 _directionToPlayer;
+    private float _distanceToPlayer;
     private int _health = 3;
     private Vector3 _hitDirection;
     private bool _hurting;
     private float _hurtTime;
     private Timer _hurtTimer = null!;
     private bool _isActive;
-    private Color _originalColor;
     private RayCast3D _raycast = null!;
-    private bool _showPlayer;
     private Sprite3D _sprite = null!;
     private Vector3 _velocity;
+    protected bool ApplyGravity = false;
+    protected float HitThreshold = 1.5f;
     protected float Speed = 6;
+    protected float StopThreshold = 1.5f;
+    protected Vector3 DirectionToPlayer { get; private set; }
+    protected Color OriginalColor { get; private set; }
+    protected bool ShowPlayer { get; private set; }
 
     public void SetActive(bool state)
     {
@@ -28,42 +32,44 @@ public partial class Enemy : CharacterBody3D, IGameObject
 
     public override void _Process(double deltaTime)
     {
-        _directionToPlayer = (Game.Player.GlobalPosition - GlobalPosition).Normalized();
-        _directionToPlayer.Y = 0;
-        var rotationY = Mathf.Atan2(_directionToPlayer.X, _directionToPlayer.Z);
+        var directionToPlayer = Game.Player.GlobalPosition - GlobalPosition;
+        directionToPlayer.Y = 0;
+        _distanceToPlayer = directionToPlayer.Length();
+        DirectionToPlayer = directionToPlayer.Normalized();
+
+        var rotationY = Mathf.Atan2(DirectionToPlayer.X, DirectionToPlayer.Z);
         Rotation = new Vector3(0, rotationY, 0);
 
-        _showPlayer = _raycast.GetCollider() is Player;
+        ShowPlayer = _raycast.GetCollider() is Player;
+
+        if (_distanceToPlayer < HitThreshold)
+            Game.Player.Hurt();
     }
 
     public override void _PhysicsProcess(double deltaTime)
     {
         if (!_hurting)
         {
-            if (_directionToPlayer.LengthSquared() > 0.3f && _showPlayer)
-            {
-                _velocity = _directionToPlayer * Speed;
-            }
+            if (_distanceToPlayer > StopThreshold && ShowPlayer)
+                _velocity = DirectionToPlayer * Speed;
             else
-            {
                 _velocity = Vector3.Zero;
-                if (_showPlayer)
-                    Game.Player.Hurt();
-            }
         }
         else
         {
             _velocity += _hitDirection * 150 * (float)deltaTime;
         }
 
-        _velocity.Y = 0;
+        if (ApplyGravity && !IsOnFloor())
+            _velocity.Y -= 20 * (float)deltaTime;
+
         Velocity = _velocity;
         MoveAndSlide();
     }
 
     public void Init(int x, int y, int z)
     {
-        Position = new Vector3(x + 0.5f, y + 0.5f, z + 0.5f);
+        Position = new Vector3(x, y, z) + new Vector3(0.5f, 0.5f, 0.5f);
 
         _sprite = GetNode<Sprite3D>("Sprite");
         _collider = GetNode<CollisionShape3D>("Collider");
@@ -72,7 +78,7 @@ public partial class Enemy : CharacterBody3D, IGameObject
         _hurtTimer = GetNode<Timer>("HurtTimer");
         _raycast = GetNode<RayCast3D>("RayCast3D");
         _hurtTimer.Timeout += HurtTimerOnTimeout;
-        _originalColor = _sprite.Modulate;
+        OriginalColor = _sprite.Modulate;
     }
 
     private void AnimationTimerOnTimeout()
@@ -82,7 +88,7 @@ public partial class Enemy : CharacterBody3D, IGameObject
 
     private void HurtTimerOnTimeout()
     {
-        _sprite.Modulate = _originalColor;
+        _sprite.Modulate = OriginalColor;
         _hurting = false;
     }
 
@@ -103,7 +109,7 @@ public partial class Enemy : CharacterBody3D, IGameObject
         else
         {
             Audio.Play(AudioType.Kill);
-            Game.NewParticleDead(GlobalPosition, _originalColor);
+            Game.NewParticleDead(GlobalPosition, OriginalColor);
             Game.RemoveEnemy(this);
             QueueFree();
         }

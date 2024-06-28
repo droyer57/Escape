@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://catehfgthwmrw"]
+
+[ext_resource type="Script" path="res://Sources/Enemies/EnemyOgre.cs" id="1_52peu"]
+[ext_resource type="Texture2D" uid="uid://yq15mlaa3l5o" path="res://Assets/Textures/Enemy/Ogre.png" id="2_jobpu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2p01y"]
+size = Vector3(0.48, 0.78, 0.001)
+
+[node name="Ogre" type="CharacterBody3D"]
+collision_layer = 16
+collision_mask = 2
+axis_lock_angular_x = true
+axis_lock_angular_z = true
+script = ExtResource("1_52peu")
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+target_position = Vector3(0, 0, 10)
+collision_mask = 19
+
+[node name="AnimationTimer" type="Timer" parent="."]
+wait_time = 0.25
+autostart = true
+
+[node name="HurtTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="BulletTimer" type="Timer" parent="."]
+
+[node name="Sprite" type="Sprite3D" parent="."]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)
+modulate = Color(0.509804, 0.658824, 0.129412, 1)
+texture_filter = 0
+texture = ExtResource("2_jobpu")
+hframes = 2
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_2p01y")

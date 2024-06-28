@@ -157,7 +157,7 @@ public partial class Player : CharacterBody3D
             }
     }
 
-    public bool Heal()
+    public bool TryHeal()
     {
         if (_health == MaxHealth)
             return false;
@@ -317,10 +317,8 @@ public partial class Player : CharacterBody3D
         if (currentItem.Id is ItemId.Cutter && _raycast.GetCollider() is IHitObject hitObject)
         {
             hitObject.Hit();
-            return;
         }
-
-        if (currentItem.Id is ItemId.Pistol)
+        else if (currentItem.Id is ItemId.Pistol)
         {
             var hitCollider = _pistolRaycast.GetCollider();
             if (hitCollider is not null)
@@ -346,11 +344,9 @@ public partial class Player : CharacterBody3D
                     Game.NewParticle(position, color ?? Colors.White);
             }
         }
-        else if (currentItem.Id is ItemId.Hand)
+        else if (currentItem.Id is ItemId.Hand && _raycast.GetCollider() is Enemy enemy)
         {
-            var hitCollider = _raycast.GetCollider();
-            if (hitCollider is Enemy enemy)
-                enemy.Hurt();
+            enemy.Hurt();
         }
     }
 

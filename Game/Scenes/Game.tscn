@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://cb1mcuorpbiyg"]
+[gd_scene load_steps=26 format=3 uid="uid://cb1mcuorpbiyg"]
 
 [ext_resource type="Script" path="res://Sources/Game.cs" id="1_6anv2"]
 [ext_resource type="PackedScene" uid="uid://bn4sxavp7nd6u" path="res://Scenes/Torch.tscn" id="2_w7dt6"]
@@ -6,7 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://jryr5tsv03uc" path="res://Scenes/Chest.tscn" id="3_hbyho"]
 [ext_resource type="PackedScene" uid="uid://dt2600dkbcl4" path="res://Scenes/Door.tscn" id="3_xbapq"]
 [ext_resource type="PackedScene" uid="uid://cw3s5egubnxwo" path="res://Scenes/Bars.tscn" id="4_0c1d2"]
+[ext_resource type="PackedScene" uid="uid://catehfgthwmrw" path="res://Scenes/Ogre.tscn" id="4_e6nxk"]
 [ext_resource type="PackedScene" uid="uid://dfkyw8rtq5h6n" path="res://Scenes/Eye.tscn" id="4_jgckv"]
+[ext_resource type="PackedScene" uid="uid://ckp8kh6vtqepm" path="res://Scenes/Bullet.tscn" id="6_1dbmv"]
 [ext_resource type="Texture2D" uid="uid://bfegrwhxmuhi7" path="res://Assets/Textures/Levels/Map2.png" id="6_v5j8c"]
 [ext_resource type="PackedScene" uid="uid://bvv6137v1mygm" path="res://Scenes/Particle.tscn" id="7_hqa8a"]
 [ext_resource type="PackedScene" uid="uid://fmmglwllll6j" path="res://Scenes/Bat.tscn" id="8_70tsb"]
@@ -36,10 +38,12 @@ sky = SubResource("Sky_5dsi0")
 script = ExtResource("1_6anv2")
 _barsScene = ExtResource("4_0c1d2")
 _batScene = ExtResource("8_70tsb")
-_eyeScene = ExtResource("4_jgckv")
+_bulletScene = ExtResource("6_1dbmv")
 _chestScene = ExtResource("3_hbyho")
 _doorScene = ExtResource("3_xbapq")
+_eyeScene = ExtResource("4_jgckv")
 _ladderScene = ExtResource("3_cpukt")
+_ogreScene = ExtResource("4_e6nxk")
 _particleDeadScene = ExtResource("9_1wdcj")
 _particleScene = ExtResource("7_hqa8a")
 _torchScene = ExtResource("2_w7dt6")
@@ -59,7 +63,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
 [node name="Levels" type="Node3D" parent="."]
 
 [node name="Level1" parent="Levels" instance=ExtResource("8_uyfth")]
-visible = false
 _hasCeiling = false
 _levelTexture = ExtResource("9_do20y")
 WallColor = Color(0.701961, 0.807843, 0.886275, 1)
@@ -100,6 +103,7 @@ FloorGrassColor = Color(0.313726, 0.509804, 0.32549, 1)
 FloorWoodColor = Color(0.709804, 0.4, 0, 1)
 
 [node name="Level6" parent="Levels" instance=ExtResource("8_uyfth")]
+visible = false
 _levelTexture = ExtResource("13_oug37")
 WallColor = Color(0.419608, 0.909804, 1, 1)
 WallGrassColor = Color(0.164706, 0.686275, 0.2, 1)
