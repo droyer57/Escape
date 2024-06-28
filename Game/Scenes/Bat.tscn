@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://fmmglwllll6j"]
 
 [ext_resource type="Texture2D" uid="uid://th2xg8yf1761" path="res://Assets/Textures/Enemy/Bat.png" id="1_2fyoa"]
-[ext_resource type="Script" path="res://Sources/Enemy.cs" id="1_bs0o1"]
+[ext_resource type="Script" path="res://Sources/Enemies/EnemyBat.cs" id="1_ydqfp"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5k3rx"]
 resource_local_to_scene = true
@@ -26,7 +26,7 @@ collision_mask = 2
 axis_lock_linear_y = true
 axis_lock_angular_x = true
 axis_lock_angular_z = true
-script = ExtResource("1_bs0o1")
+script = ExtResource("1_ydqfp")
 
 [node name="RayCast3D" type="RayCast3D" parent="."]
 target_position = Vector3(0, 0, 10)

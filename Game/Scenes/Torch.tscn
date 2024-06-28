@@ -12,12 +12,10 @@ texture_filter = 0
 texture_repeat = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_8bc8m"]
-flip_faces = true
 
 [node name="Torch" type="Node3D"]
 script = ExtResource("2_e3oyd")
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0.5)
 material_override = SubResource("StandardMaterial3D_xmh40")
 mesh = SubResource("QuadMesh_8bc8m")

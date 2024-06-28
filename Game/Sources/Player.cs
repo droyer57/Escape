@@ -349,7 +349,8 @@ public partial class Player : CharacterBody3D
         else if (currentItem.Id is ItemId.Hand)
         {
             var hitCollider = _raycast.GetCollider();
-            if (hitCollider is Enemy enemy) enemy.Hurt();
+            if (hitCollider is Enemy enemy)
+                enemy.Hurt();
         }
     }
 

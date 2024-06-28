@@ -1,7 +1,7 @@
 using Escape;
 using Godot;
 
-public partial class Enemy : CharacterBody3D
+public partial class Enemy : CharacterBody3D, IGameObject
 {
     private Timer _animationTimer = null!;
     private CollisionShape3D _collider = null!;
@@ -17,11 +17,17 @@ public partial class Enemy : CharacterBody3D
     private RayCast3D _raycast = null!;
     private bool _showPlayer;
     private Vector3 _velocity;
+    protected float Speed = 6;
+
+    public void SetActive(bool state)
+    {
+        _collider.Disabled = !state;
+        SetProcess(state);
+        SetPhysicsProcess(state);
+    }
 
     public override void _Process(double deltaTime)
     {
-        if (!_isActive) return;
-
         _directionToPlayer = (Game.Player.GlobalPosition - GlobalPosition).Normalized();
         _directionToPlayer.Y = 0;
         var rotationY = Mathf.Atan2(_directionToPlayer.X, _directionToPlayer.Z);
@@ -32,8 +38,6 @@ public partial class Enemy : CharacterBody3D
 
     public override void _PhysicsProcess(double deltaTime)
     {
-        if (!_isActive) return;
-
         if (!_hurting)
         {
             if (_directionToPlayer.LengthSquared() > 0.3f && _showPlayer)
@@ -88,12 +92,6 @@ public partial class Enemy : CharacterBody3D
     {
         _material.AlbedoColor = _originalColor;
         _hurting = false;
-    }
-
-    public void SetActive(bool state)
-    {
-        _isActive = state;
-        _collider.Disabled = !state;
     }
 
     public void Hurt()

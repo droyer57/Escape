@@ -140,7 +140,7 @@ public partial class Game : Node3D
 
         var ladder = _instance._ladders.Where(x => x.Id == id).First(x => x.GetParent() != _instance._currentLevel);
         var level = (Level)ladder.GetParent();
-        _instance.CallDeferred(nameof(ChangeLevel), level, ladder.GlobalPosition + new Vector3(0.5f, 0, 0.5f) * 3, id);
+        _instance.CallDeferred(nameof(ChangeLevel), level, ladder.GlobalPosition + new Vector3(0, -0.5f, 0) * 3, id);
     }
 
     public static void UpdateLayer(LayerType type)

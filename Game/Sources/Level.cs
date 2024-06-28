@@ -19,12 +19,9 @@ public partial class Level : Node3D
     private const uint BarsPixel = 0x808080FF;
     private const uint ChestPixel = 0xFFFF0000;
     private const uint BatPixel = 0xB6FF00FF;
-    private readonly List<Bars> _bars = [];
-    private readonly List<Chest> _chests = [];
     private readonly List<Door> _doors = [];
-    private readonly List<Enemy> _enemies = [];
-    private readonly List<Ladder> _ladders = [];
     private readonly List<IBlockLiquid> _liquidBlocks = [];
+    private readonly List<IGameObject> _gameObjects = [];
     [Export] private bool _hasCeiling = true;
 
     private Image _levelImage = null!;
@@ -126,16 +123,8 @@ public partial class Level : Node3D
         else
             _torchTimer.Stop();
 
-        foreach (var ladder in _ladders)
-            ladder.SetActive(state);
-        foreach (var door in _doors)
-            door.SetActive(state);
-        foreach (var bars in _bars)
-            bars.SetActive(state);
-        foreach (var chest in _chests)
-            chest.SetActive(state);
-        foreach (var enemy in _enemies)
-            enemy.SetActive(state);
+        foreach (var item in _gameObjects)
+            item.SetActive(state);
     }
 
     public void SwitchDoor(int id)
@@ -165,7 +154,7 @@ public partial class Level : Node3D
 
     public void RemoveEnemy(Enemy enemy)
     {
-        _enemies.Remove(enemy);
+        _gameObjects.Remove(enemy);
     }
 
     private void GenerateItems()
@@ -197,6 +186,7 @@ public partial class Level : Node3D
     private void GenerateTorch(int x, int y, int z)
     {
         var torch = Game.NewTorch(x, y, z, Blocks);
+        _gameObjects.Add(torch);
         _torch ??= torch;
         AddChild(torch);
     }
@@ -212,7 +202,7 @@ public partial class Level : Node3D
 
         var id = (pixel & BlockIdMask) >> 8;
         var ladder = Game.NewLadder(x, y, z, ladderType, (int)id);
-        _ladders.Add(ladder);
+        _gameObjects.Add(ladder);
         AddChild(ladder);
     }
 
@@ -227,13 +217,14 @@ public partial class Level : Node3D
         var id = (pixel & BlockIdMask) >> 8;
         var door = Game.NewDoor(x, y, z, doorType, Blocks, doorType == DoorType.Pulse ? (int)id : null);
         _doors.Add(door);
+        _gameObjects.Add(door);
         AddChild(door);
     }
 
     private void GenerateBars(int x, int y, int z)
     {
         var bars = Game.NewBars(x, y, z, Blocks);
-        _bars.Add(bars);
+        _gameObjects.Add(bars);
         AddChild(bars);
     }
 
@@ -241,14 +232,14 @@ public partial class Level : Node3D
     {
         var id = (pixel & BlockIdMask) >> 8;
         var chest = Game.NewChest(x, y, z, (int)id);
-        _chests.Add(chest);
+        _gameObjects.Add(chest);
         AddChild(chest);
     }
 
     private void GenerateBat(int x, int y, int z)
     {
         var bat = Game.NewBat(x, y, z);
-        _enemies.Add(bat);
+        _gameObjects.Add(bat);
         AddChild(bat);
     }
 

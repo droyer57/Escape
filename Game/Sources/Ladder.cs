@@ -2,11 +2,16 @@ using Escape;
 using Escape.Extensions;
 using Godot;
 
-public partial class Ladder : Area3D
+public partial class Ladder : Area3D, IGameObject
 {
     private CollisionShape3D _collider = null!;
-    private MeshInstance3D _mesh = null!;
     public int Id { get; private set; }
+
+    public void SetActive(bool state)
+    {
+        _collider.Disabled = !state;
+        SetProcess(state);
+    }
 
     public override void _Ready()
     {
@@ -24,27 +29,21 @@ public partial class Ladder : Area3D
 
     public override void _Process(double delta)
     {
-        _mesh.LookToPlayer();
-        _collider.LookToPlayer();
+        this.LookToPlayer();
     }
 
     public void Init(Vector3 position, LadderType type, int id)
     {
-        Position = position;
+        Position = position + new Vector3(0.5f, 0.5f, 0.5f);
         Id = id;
 
-        _mesh = GetNode<MeshInstance3D>("Mesh");
-        var material = (StandardMaterial3D)_mesh.MaterialOverride;
+        var mesh = GetNode<MeshInstance3D>("Mesh");
+        var material = (StandardMaterial3D)mesh.MaterialOverride;
 
         var offset = 0f;
         if (type == LadderType.Large)
             offset = 0.5f;
 
         material.Uv1Offset = new Vector3(offset, 0, 0);
-    }
-
-    public void SetActive(bool state)
-    {
-        _collider.Disabled = !state;
     }
 }

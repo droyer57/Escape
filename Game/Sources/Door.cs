@@ -5,7 +5,7 @@ using Escape.Extensions;
 using Escape.Items;
 using Godot;
 
-public partial class Door : StaticBody3D, IUsableObject
+public partial class Door : StaticBody3D, IUsableObject, IGameObject
 {
     private Block[,,] _blocks = null!;
     private CollisionShape3D _collider = null!;
@@ -22,10 +22,15 @@ public partial class Door : StaticBody3D, IUsableObject
     public int? Id { get; private set; }
     public Color Color { get; private set; }
 
+    public void SetActive(bool state)
+    {
+        _collider.Disabled = !state;
+        SetProcess(state);
+    }
+
     public void Use()
     {
         if (_type is not DoorType.Regular) return;
-
         if (!Inventory.TryRemoveItem(ItemId.Key)) return;
 
         Switch();
@@ -34,13 +39,14 @@ public partial class Door : StaticBody3D, IUsableObject
 
     public override void _Process(double deltaTime)
     {
-        Position = Position.Lerp(_targetPosition, (float)deltaTime * 5);
+        if (Position != _targetPosition)
+            Position = Position.Lerp(_targetPosition, (float)deltaTime * 5);
     }
 
     public void Init(int x, int y, int z, DoorType type, Block[,,] blocks, int? id)
     {
         _blocks = blocks;
-        Position = new Vector3(x, y, z);
+        Position = new Vector3(x, y, z) + new Vector3(0.5f, 0.5f, 0.5f);
         _type = type;
         Id = id;
 
@@ -84,10 +90,5 @@ public partial class Door : StaticBody3D, IUsableObject
             true => _targetPosition + direction * openFactor,
             false => _targetPosition - direction * openFactor
         };
-    }
-
-    public void SetActive(bool state)
-    {
-        _collider.Disabled = !state;
     }
 }

@@ -27,20 +27,19 @@ _pulseTexture = ExtResource("2_najjt")
 _regularTexture = ExtResource("2_ejskq")
 
 [node name="Back" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
 material_override = ExtResource("4_aexmi")
 mesh = SubResource("QuadMesh_ttqqf")
 
 [node name="Front" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
 material_override = ExtResource("4_aexmi")
 mesh = SubResource("QuadMesh_58dev")
 
 [node name="Face" type="MeshInstance3D" parent="."]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0.5, 0.5)
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -0.5, 0, 0)
 material_override = SubResource("StandardMaterial3D_168t6")
 mesh = SubResource("QuadMesh_f1jtd")
 
 [node name="Collider" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0.504627)
 shape = SubResource("BoxShape3D_3vbug")

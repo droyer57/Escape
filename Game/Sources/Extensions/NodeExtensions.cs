@@ -9,7 +9,7 @@ public static class NodeExtensions
     {
         var direction = (node.GlobalPosition - Game.Player.GlobalPosition).Normalized();
         direction.Y = 0;
-        var rotationY = Mathf.Atan2(direction.X, direction.Z);
+        var rotationY = Mathf.Atan2(-direction.X, -direction.Z);
         node.Rotation = new Vector3(0, rotationY, 0);
     }
 
@@ -25,8 +25,5 @@ public static class NodeExtensions
     public static void Rotate(this Node3D node)
     {
         node.RotateY(Mathf.DegToRad(-90));
-        var position = node.Position;
-        position.X += 1;
-        node.Position = position;
     }
 }

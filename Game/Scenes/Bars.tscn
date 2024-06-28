@@ -17,15 +17,12 @@ collision_mask = 0
 script = ExtResource("1_ouyia")
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0.5)
 material_override = ExtResource("2_wvq7o")
 mesh = SubResource("QuadMesh_4afhr")
 
 [node name="Mesh2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0.5)
 material_override = ExtResource("2_wvq7o")
 mesh = SubResource("QuadMesh_cqjvy")
 
 [node name="Collider" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0.5)
 shape = SubResource("BoxShape3D_6pr8e")

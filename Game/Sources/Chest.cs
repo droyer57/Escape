@@ -3,14 +3,19 @@ using Escape.Extensions;
 using Escape.Items;
 using Godot;
 
-public partial class Chest : StaticBody3D, IUsableObject
+public partial class Chest : StaticBody3D, IUsableObject, IGameObject
 {
     private CollisionShape3D _collider = null!;
     private int _id;
     private bool _isOpen;
     private StandardMaterial3D _material = null!;
-    private MeshInstance3D _mesh = null!;
     public Color Color { get; private set; }
+
+    public void SetActive(bool state)
+    {
+        _collider.Disabled = !state;
+        SetProcess(state);
+    }
 
     public void Use()
     {
@@ -24,23 +29,17 @@ public partial class Chest : StaticBody3D, IUsableObject
 
     public override void _Process(double deltaTime)
     {
-        _mesh.LookToPlayer();
-        _collider.LookToPlayer();
+        this.LookToPlayer();
     }
 
     public void Init(int x, int y, int z, int id)
     {
         _id = id;
-        _mesh = GetNode<MeshInstance3D>("Mesh");
+        var mesh = GetNode<MeshInstance3D>("Mesh");
         _collider = GetNode<CollisionShape3D>("Collider");
-        _material = (StandardMaterial3D)_mesh.MaterialOverride;
+        _material = (StandardMaterial3D)mesh.MaterialOverride;
         Color = _material.AlbedoColor;
 
-        Position = new Vector3(x, y, z);
-    }
-
-    public void SetActive(bool state)
-    {
-        _collider.Disabled = !state;
+        Position = new Vector3(x, y, z) + new Vector3(0.5f, 0.5f, 0.5f);
     }
 }

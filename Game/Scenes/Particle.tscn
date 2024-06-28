@@ -11,7 +11,6 @@ texture_filter = 0
 texture_repeat = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_wtcmq"]
-flip_faces = true
 size = Vector2(0.4, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xuqd6"]
