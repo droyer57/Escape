@@ -71,6 +71,11 @@ public partial class Inventory : TextureRect
         _instance._UpdateCurrentItem();
     }
 
+    public static void SetIndex(int index)
+    {
+        _instance._SetIndex(index);
+    }
+
     public static void InitHearts(int health)
     {
         for (var i = 0; i < health; i++)
@@ -137,7 +142,7 @@ public partial class Inventory : TextureRect
         SetIndex(_currentIndex);
     }
 
-    private void SetIndex(int index)
+    private void _SetIndex(int index)
     {
         _currentIndex = index;
         _selection.Position = _startSelectionPosition + new Vector2(1, 0) * 16 * _currentIndex;

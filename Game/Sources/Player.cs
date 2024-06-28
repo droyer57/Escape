@@ -360,8 +360,25 @@ public partial class Player : CharacterBody3D
 
         if (Input.IsActionJustPressed("ItemNext"))
             Inventory.UpdateIndex(1);
-        if (Input.IsActionJustPressed("ItemPrev"))
+        else if (Input.IsActionJustPressed("ItemPrev"))
             Inventory.UpdateIndex(-1);
+
+        else if (Input.IsActionJustPressed("Slot1"))
+            Inventory.SetIndex(0);
+        else if (Input.IsActionJustPressed("Slot2"))
+            Inventory.SetIndex(1);
+        else if (Input.IsActionJustPressed("Slot3"))
+            Inventory.SetIndex(2);
+        else if (Input.IsActionJustPressed("Slot4"))
+            Inventory.SetIndex(3);
+        else if (Input.IsActionJustPressed("Slot5"))
+            Inventory.SetIndex(4);
+        else if (Input.IsActionJustPressed("Slot6"))
+            Inventory.SetIndex(5);
+        else if (Input.IsActionJustPressed("Slot7"))
+            Inventory.SetIndex(6);
+        else if (Input.IsActionJustPressed("Slot8"))
+            Inventory.SetIndex(7);
     }
 
     private void HurtTimerOnTimeout()
