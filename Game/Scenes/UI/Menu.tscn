@@ -1,0 +1,65 @@
+[gd_scene load_steps=4 format=3 uid="uid://xicu0rtc1j4o"]
+
+[ext_resource type="FontFile" uid="uid://bkso8mgtpj8j2" path="res://Assets/Fonts/Minecraft.ttf" id="1_atwsm"]
+[ext_resource type="Script" path="res://Sources/Menu.cs" id="1_cnwyd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_n1m14"]
+font = ExtResource("1_atwsm")
+font_size = 72
+
+[node name="Menu" type="Panel"]
+process_mode = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cnwyd")
+
+[node name="Container" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Container"]
+layout_mode = 2
+theme_override_constants/margin_top = 100
+
+[node name="Title" type="Label" parent="Container"]
+layout_mode = 2
+text = "Escape"
+label_settings = SubResource("LabelSettings_n1m14")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="Container"]
+layout_mode = 2
+theme_override_constants/margin_top = 100
+
+[node name="StartButton" type="Button" parent="Container"]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_atwsm")
+theme_override_font_sizes/font_size = 24
+text = "Start"
+
+[node name="RestartButton" type="Button" parent="Container"]
+visible = false
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_atwsm")
+theme_override_font_sizes/font_size = 24
+text = "Restart"
+
+[node name="ExitButton" type="Button" parent="Container"]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_atwsm")
+theme_override_font_sizes/font_size = 24
+text = "Exit"

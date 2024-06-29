@@ -15,5 +15,6 @@ public enum AudioType
     Hurt2,
     Kill,
     Kill2,
-    Key
+    Key,
+    Altar
 }

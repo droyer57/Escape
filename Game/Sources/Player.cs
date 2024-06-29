@@ -16,6 +16,7 @@ public partial class Player : CharacterBody3D
     private float _airMoveSpeed = 500.0f;
 
     private Camera3D _camera = null!;
+    private bool _enabled;
     private Timer _fireTimer = null!;
 
     private float _gravityScale = 2.0f;
@@ -66,8 +67,6 @@ public partial class Player : CharacterBody3D
         _hurtFlashRect = GetNode<ColorRect>("HUD/HurtFlash");
         _pistolRaycast = GetNode<RayCast3D>("Head/Camera/PistolRayCast");
 
-        // Input.MouseMode = Input.MouseModeEnum.Captured;
-
         _lookSensitivity = Mathf.DegToRad(_lookSensitivity);
         _minMouseRotX = Mathf.DegToRad(_minMouseRotX);
         _maxMouseRotX = Mathf.DegToRad(_maxMouseRotX);
@@ -80,12 +79,16 @@ public partial class Player : CharacterBody3D
         _lastPosition = Position;
 
         Inventory.InitHearts(_health);
+
+        SetEnabled(false);
     }
 
     public override void _Process(double deltaTime)
     {
-        // if (Input.IsKeyPressed(Key.Escape))
-        // GetTree().Quit();
+        if (!_enabled) return;
+
+        if (Input.IsActionJustPressed("Menu"))
+            Game.ShowMenu();
 
         _head.Position = _head.Position.Lerp(_targetHeadPosition, (float)deltaTime * HeadTransitionSpeed);
 
@@ -96,6 +99,8 @@ public partial class Player : CharacterBody3D
 
     public override void _PhysicsProcess(double deltaTime)
     {
+        if (!_enabled) return;
+
         _velocity = Velocity;
 
         var inputDir = Input.GetVector("Left", "Right", "Backward", "Forward");
@@ -123,12 +128,7 @@ public partial class Player : CharacterBody3D
 
     public override void _Input(InputEvent @event)
     {
-        if (_isDead) return;
-
-        if (@event is InputEventMouseButton)
-            Input.MouseMode = Input.MouseModeEnum.Captured;
-        else if (Input.IsActionPressed("Menu"))
-            Input.MouseMode = Input.MouseModeEnum.Visible;
+        if (_isDead || !_enabled) return;
 
         if (Input.MouseMode == Input.MouseModeEnum.Captured)
             if (@event is InputEventMouseMotion mouseMotion)
@@ -166,6 +166,21 @@ public partial class Player : CharacterBody3D
 
         if (_health <= 0)
             Dead();
+    }
+
+    public void SetEnabled(bool state)
+    {
+        _enabled = state;
+        if (state)
+        {
+            _hud.Show();
+            Input.MouseMode = Input.MouseModeEnum.Captured;
+        }
+        else
+        {
+            _hud.Hide();
+            Input.MouseMode = Input.MouseModeEnum.Visible;
+        }
     }
 
     private void HandleGroundPhysics(float deltaTime)
@@ -264,7 +279,7 @@ public partial class Player : CharacterBody3D
 
     private void HandleUse()
     {
-        if (_isDead) return;
+        if (_isDead || !_enabled) return;
 
         if (Input.IsActionJustPressed("Use") && _raycast.IsColliding())
         {
@@ -282,7 +297,7 @@ public partial class Player : CharacterBody3D
 
     private void HandleFire()
     {
-        if (_isDead) return;
+        if (_isDead || !_enabled) return;
 
         var currentItem = Inventory.CurrentItem;
         if (currentItem is null) return;
@@ -339,7 +354,7 @@ public partial class Player : CharacterBody3D
 
     private void HandleInventory()
     {
-        if (_isDead) return;
+        if (_isDead || !_enabled) return;
 
         if (Input.IsActionJustPressed("ItemNext"))
             Inventory.UpdateIndex(1);
@@ -366,7 +381,7 @@ public partial class Player : CharacterBody3D
 
     private void HurtTimerOnTimeout()
     {
-        if (_isDead) return;
+        if (_isDead || !_enabled) return;
 
         _hurtFlashRect.Hide();
     }

@@ -6,6 +6,7 @@ using Godot;
 public partial class Audio : Node3D
 {
     private static Audio _instance = null!;
+    [Export] private AudioStreamWav _altar = null!;
 
     private Dictionary<AudioType, AudioStreamWav> _audioStreamMap = null!;
     [Export] private AudioStreamWav _chest = null!;
@@ -43,7 +44,8 @@ public partial class Audio : Node3D
             { AudioType.Hurt2, _hurt2 },
             { AudioType.Kill, _kill },
             { AudioType.Kill2, _kill2 },
-            { AudioType.Key, _key }
+            { AudioType.Key, _key },
+            { AudioType.Altar, _altar }
         };
     }
 

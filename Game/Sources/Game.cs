@@ -24,6 +24,7 @@ public partial class Game : Node3D
     [Export] private PackedScene _itemDropScene = null!;
     [Export] private PackedScene _ladderScene = null!;
     private Level[] _levels = null!;
+    private Menu _menu = null!;
     [Export] private PackedScene _ogreScene = null!;
     [Export] private PackedScene _particleDeadScene = null!;
     [Export] private PackedScene _particleScene = null!;
@@ -39,6 +40,7 @@ public partial class Game : Node3D
 
         Player = GetNode<Player>("Player");
         _changeLevelTimer = GetNode<Timer>("ChangeLevelTimer");
+        _menu = GetNode<Menu>("Menu");
 
         _levels = new Level[LevelCount];
 
@@ -182,9 +184,17 @@ public partial class Game : Node3D
         if (!_instance._changeLevelTimer.IsStopped()) return;
         _instance._changeLevelTimer.Start();
 
-        var ladder = _instance._ladders.Where(x => x.Id == id).First(x => x.GetParent() != _instance._currentLevel);
-        var level = (Level)ladder.GetParent();
-        _instance.CallDeferred(nameof(ChangeLevel), level, ladder.GlobalPosition + new Vector3(0, -0.5f, 0) * 3, id);
+        if (id == 8)
+        {
+            _instance._menu.Active(MenuState.Win);
+        }
+        else
+        {
+            var ladder = _instance._ladders.Where(x => x.Id == id).First(x => x.GetParent() != _instance._currentLevel);
+            var level = (Level)ladder.GetParent();
+            _instance.CallDeferred(nameof(ChangeLevel), level, ladder.GlobalPosition + new Vector3(0, -0.5f, 0) * 3,
+                id);
+        }
     }
 
     public static void UpdateLayer(LayerType type)
@@ -203,6 +213,11 @@ public partial class Game : Node3D
     public static void SwitchPulseDoor(int id)
     {
         _instance._currentLevel.SwitchDoor(id);
+    }
+
+    public static void ShowMenu()
+    {
+        _instance._menu.Active(MenuState.Normal);
     }
 
     private void ChangeLevel(Level level, Vector3 position, int ladderId)

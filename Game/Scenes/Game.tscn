@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://cb1mcuorpbiyg"]
+[gd_scene load_steps=29 format=3 uid="uid://cb1mcuorpbiyg"]
 
 [ext_resource type="Script" path="res://Sources/Game.cs" id="1_6anv2"]
 [ext_resource type="PackedScene" uid="uid://bn4sxavp7nd6u" path="res://Scenes/Torch.tscn" id="2_w7dt6"]
@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://dhqrwxyxoqj6q" path="res://Assets/Textures/Levels/Map7.png" id="14_0oqey"]
 [ext_resource type="PackedScene" uid="uid://cclbc88filw64" path="res://Scenes/ItemDrop.tscn" id="14_3jlav"]
 [ext_resource type="Texture2D" uid="uid://b460ly2sdxk26" path="res://Assets/Textures/Levels/Map8.png" id="15_ahk76"]
+[ext_resource type="PackedScene" uid="uid://xicu0rtc1j4o" path="res://Scenes/UI/Menu.tscn" id="25_btsow"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5yb25"]
 sky_curve = 1.0
@@ -52,6 +53,8 @@ _particleDeadScene = ExtResource("9_1wdcj")
 _particleScene = ExtResource("7_hqa8a")
 _torchScene = ExtResource("2_w7dt6")
 
+[node name="Menu" parent="." instance=ExtResource("25_btsow")]
+
 [node name="ChangeLevelTimer" type="Timer" parent="."]
 one_shot = true
 
@@ -62,7 +65,7 @@ sky_mode = 2
 environment = SubResource("Environment_mfmws")
 
 [node name="Player" parent="." instance=ExtResource("11_xmdou")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.5, 0, 0.5)
 
 [node name="Levels" type="Node3D" parent="."]
 
