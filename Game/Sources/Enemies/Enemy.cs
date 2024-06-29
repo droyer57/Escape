@@ -7,7 +7,6 @@ public partial class Enemy : CharacterBody3D, IGameObject
     private Timer _animationTimer = null!;
     private CollisionShape3D _collider = null!;
     private float _distanceToPlayer;
-    private int _health = 3;
     private Vector3 _hitDirection;
     private bool _hurting;
     private float _hurtTime;
@@ -17,6 +16,8 @@ public partial class Enemy : CharacterBody3D, IGameObject
     private Sprite3D _sprite = null!;
     private Vector3 _velocity;
     protected bool ApplyGravity = false;
+    protected int Health = 3;
+    protected int HitDamage = 1;
     protected float HitThreshold = 1f;
     protected ItemId? ItemDrop;
     protected bool MoveToPlayer;
@@ -46,7 +47,7 @@ public partial class Enemy : CharacterBody3D, IGameObject
         ShowPlayer = _raycast.GetCollider() is Player || MoveToPlayer;
 
         if (_distanceToPlayer < HitThreshold)
-            Game.Player.Hurt();
+            Game.Player.Hurt(HitDamage);
     }
 
     public override void _PhysicsProcess(double deltaTime)
@@ -104,8 +105,8 @@ public partial class Enemy : CharacterBody3D, IGameObject
         _hitDirection.Y = 0;
         _hurtTimer.Start();
         _sprite.Modulate = Colors.Red;
-        _health--;
-        if (_health > 0)
+        Health--;
+        if (Health > 0)
             Audio.Play(AudioType.Hurt2);
         else
             Dead();

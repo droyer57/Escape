@@ -79,7 +79,6 @@ public partial class Player : CharacterBody3D
         _lastPosition = Position;
 
         Inventory.InitHearts(_health);
-
         SetEnabled(false);
     }
 
@@ -150,19 +149,19 @@ public partial class Player : CharacterBody3D
         return true;
     }
 
-    public void Hurt()
+    public void Hurt(int damage)
     {
         if (!_hurtTimer.IsStopped()) return;
         _hurtTimer.Start();
 
         if (_health == 0) return;
 
-        _health--;
+        _health -= damage;
+        for (var i = 0; i < damage; i++)
+            Inventory.RemoveHearth();
         if (_health != 0)
             Audio.Play(AudioType.Hurt);
         _hurtFlashRect.Show();
-
-        Inventory.RemoveHearth();
 
         if (_health <= 0)
             Dead();

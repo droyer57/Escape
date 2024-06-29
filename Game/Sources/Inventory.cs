@@ -90,8 +90,10 @@ public partial class Inventory : TextureRect
 
     public static void RemoveHearth()
     {
-        var heart = _instance._heartsContainer.GetChildren();
-        _instance._heartsContainer.RemoveChild(heart[0]);
+        var children = _instance._heartsContainer.GetChildren();
+        if (children.Count == 0) return;
+
+        _instance._heartsContainer.RemoveChild(children[0]);
     }
 
     public static Texture2D GetItemTexture(ItemId itemId)

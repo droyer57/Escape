@@ -22,7 +22,7 @@ public partial class Bullet : Area3D
     {
         if (body is not Player player) return;
 
-        player.Hurt();
+        player.Hurt(1);
         QueueFree();
     }
 
