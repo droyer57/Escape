@@ -33,7 +33,7 @@ font_color = Color(0, 0, 0, 1)
 radius = 0.4
 
 [node name="Player" type="CharacterBody3D"]
-collision_mask = 2
+collision_mask = 66
 script = ExtResource("1_m65n7")
 
 [node name="FireTimer" type="Timer" parent="."]
@@ -190,8 +190,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.79, 0)
 
 [node name="RayCast3D" type="RayCast3D" parent="Head/Camera"]
 target_position = Vector3(0, 0, -3)
-collision_mask = 18
+collision_mask = 82
 
 [node name="PistolRayCast" type="RayCast3D" parent="Head/Camera"]
 target_position = Vector3(0, 0, -100)
-collision_mask = 18
+collision_mask = 82

@@ -89,5 +89,7 @@ public partial class Door : StaticBody3D, IUsableObject, IGameObject
             true => _targetPosition + direction * openFactor,
             false => _targetPosition - direction * openFactor
         };
+
+        CollisionLayer = _isOpen ? (uint)64 : 2;
     }
 }
