@@ -8,6 +8,7 @@ public partial class Menu : Panel
     private bool _hasStarted;
     private Button _restartButton = null!;
     private Button _startButton = null!;
+    private bool _started;
     private Label _title = null!;
 
     public override void _Ready()
@@ -22,17 +23,18 @@ public partial class Menu : Panel
         _startButton.Pressed += StartButtonOnPressed;
         _exitButton.Pressed += ExitButtonOnPressed;
         _restartButton.Pressed += RestartButtonOnPressed;
-
-        GetTree().Paused = true;
     }
 
     private void StartButtonOnPressed()
     {
+        if (!_started)
+            Audio.Play(AudioType.Click);
         Hide();
         GetTree().Paused = false;
         Game.Player.SetEnabled(true);
         _startButton.Text = "Resume";
         _restartButton.Show();
+        _started = true;
     }
 
     private void ExitButtonOnPressed()
