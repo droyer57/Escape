@@ -9,6 +9,8 @@ public partial class Door : StaticBody3D, IUsableObject, IGameObject
 {
     private Block[,,] _blocks = null!;
     private CollisionShape3D _collider = null!;
+
+    private bool _isLocked = true;
     private bool _isOpen;
     private bool _isRotated;
 
@@ -31,7 +33,12 @@ public partial class Door : StaticBody3D, IUsableObject, IGameObject
     public void Use()
     {
         if (_type is not DoorType.Regular) return;
-        if (!Inventory.TryRemoveItem(ItemId.Key)) return;
+        if (_isLocked)
+        {
+            if (!Inventory.TryRemoveItem(ItemId.Key))
+                return;
+            _isLocked = false;
+        }
 
         Switch();
         Audio.Play(_isOpen ? AudioType.Click : AudioType.Click2);
