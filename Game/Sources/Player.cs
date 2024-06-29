@@ -92,9 +92,6 @@ public partial class Player : CharacterBody3D
         HandleUse();
         HandleInventory();
         HandleFire();
-
-        // if (Input.IsActionPressed("Hurt"))
-        // Hurt();
     }
 
     public override void _PhysicsProcess(double deltaTime)
@@ -254,6 +251,10 @@ public partial class Player : CharacterBody3D
 
     private void Dead()
     {
+        for (var i = 0; i < _health; i++)
+            Inventory.RemoveHearth();
+
+        _health = 0;
         _hurtFlashRect.Show();
         _isDead = true;
         _targetHeadPosition += Vector3.Down * _headDeathFactor;

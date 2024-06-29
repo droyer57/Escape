@@ -45,12 +45,12 @@ _chestScene = ExtResource("3_hbyho")
 _doorScene = ExtResource("3_xbapq")
 _eyeScene = ExtResource("4_jgckv")
 _ghostScene = ExtResource("4_y7u32")
+_itemDropScene = ExtResource("14_3jlav")
 _ladderScene = ExtResource("3_cpukt")
 _ogreScene = ExtResource("4_e6nxk")
 _particleDeadScene = ExtResource("9_1wdcj")
 _particleScene = ExtResource("7_hqa8a")
 _torchScene = ExtResource("2_w7dt6")
-_itemDropScene = ExtResource("14_3jlav")
 
 [node name="ChangeLevelTimer" type="Timer" parent="."]
 one_shot = true

@@ -6,7 +6,7 @@ public partial class EnemyEye : Enemy
 {
     public EnemyEye()
     {
-        Speed = 12;
+        Speed = 12.5f;
     }
 
     public override void Init(int x, int y, int z, string levelName)

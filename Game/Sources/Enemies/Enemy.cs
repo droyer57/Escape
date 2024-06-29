@@ -17,11 +17,11 @@ public partial class Enemy : CharacterBody3D, IGameObject
     private Sprite3D _sprite = null!;
     private Vector3 _velocity;
     protected bool ApplyGravity = false;
-    protected float HitThreshold = 1.5f;
+    protected float HitThreshold = 1f;
     protected ItemId? ItemDrop;
     protected bool MoveToPlayer;
-    protected float Speed = 6;
-    protected float StopThreshold = 1.5f;
+    protected float Speed = 7.5f;
+    protected float StopThreshold = 1f;
     protected Vector3 DirectionToPlayer { get; private set; }
     protected Color OriginalColor { get; private set; }
     protected bool ShowPlayer { get; private set; }

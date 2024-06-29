@@ -4,7 +4,7 @@ public partial class EnemyGhost : Enemy
 {
     public EnemyGhost()
     {
-        Speed = 9;
+        Speed = 8.5f;
     }
 
     public override void _Process(double deltaTime)

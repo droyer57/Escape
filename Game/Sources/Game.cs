@@ -35,7 +35,7 @@ public partial class Game : Node3D
     {
         _instance = this;
 
-        DisplayServer.WindowSetMinSize(new Vector2I(400, 400));
+        DisplayServer.WindowSetMinSize(new Vector2I(800, 600));
 
         Player = GetNode<Player>("Player");
         _changeLevelTimer = GetNode<Timer>("ChangeLevelTimer");

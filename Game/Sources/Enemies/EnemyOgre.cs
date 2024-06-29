@@ -9,7 +9,7 @@ public partial class EnemyOgre : Enemy
 
     public EnemyOgre()
     {
-        Speed = 3;
+        Speed = 5;
         StopThreshold = 6f;
         ApplyGravity = true;
     }
