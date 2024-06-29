@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://cb1mcuorpbiyg"]
+[gd_scene load_steps=28 format=3 uid="uid://cb1mcuorpbiyg"]
 
 [ext_resource type="Script" path="res://Sources/Game.cs" id="1_6anv2"]
 [ext_resource type="PackedScene" uid="uid://bn4sxavp7nd6u" path="res://Scenes/Torch.tscn" id="2_w7dt6"]
@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://crbi3byibgm62" path="res://Assets/Textures/Levels/Map5.png" id="12_2r87r"]
 [ext_resource type="Texture2D" uid="uid://dtxoj2bgwi5ny" path="res://Assets/Textures/Levels/Map6.png" id="13_oug37"]
 [ext_resource type="Texture2D" uid="uid://dhqrwxyxoqj6q" path="res://Assets/Textures/Levels/Map7.png" id="14_0oqey"]
+[ext_resource type="PackedScene" uid="uid://cclbc88filw64" path="res://Scenes/ItemDrop.tscn" id="14_3jlav"]
 [ext_resource type="Texture2D" uid="uid://b460ly2sdxk26" path="res://Assets/Textures/Levels/Map8.png" id="15_ahk76"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5yb25"]
@@ -49,6 +50,7 @@ _ogreScene = ExtResource("4_e6nxk")
 _particleDeadScene = ExtResource("9_1wdcj")
 _particleScene = ExtResource("7_hqa8a")
 _torchScene = ExtResource("2_w7dt6")
+_itemDropScene = ExtResource("14_3jlav")
 
 [node name="ChangeLevelTimer" type="Timer" parent="."]
 one_shot = true

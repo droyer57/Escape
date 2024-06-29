@@ -94,6 +94,11 @@ public partial class Inventory : TextureRect
         _instance._heartsContainer.RemoveChild(heart[0]);
     }
 
+    public static Texture2D GetItemTexture(ItemId itemId)
+    {
+        return _instance._GetItemTexture(itemId);
+    }
+
     private void _TryRemoveCurrentItem()
     {
         TryRemoveItem(_currentIndex);
@@ -197,7 +202,7 @@ public partial class Inventory : TextureRect
         SetIndex(index);
     }
 
-    private Texture2D GetItemTexture(ItemId itemId)
+    private Texture2D _GetItemTexture(ItemId itemId)
     {
         return itemId switch
         {

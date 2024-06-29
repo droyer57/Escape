@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://c3rfquc5yah82"]
+[gd_scene load_steps=16 format=3 uid="uid://c3rfquc5yah82"]
 
 [ext_resource type="AudioStream" uid="uid://cs524l8rtu4v0" path="res://Assets/Sounds/Splash.wav" id="1_k0na0"]
 [ext_resource type="Script" path="res://Sources/Audio.cs" id="1_ph5fx"]
@@ -11,8 +11,10 @@
 [ext_resource type="AudioStream" uid="uid://b282c6pbe2vja" path="res://Assets/Sounds/Hurt2.wav" id="8_wirjd"]
 [ext_resource type="AudioStream" uid="uid://83k8q4su6rt0" path="res://Assets/Sounds/Potion.wav" id="9_y1rpp"]
 [ext_resource type="AudioStream" uid="uid://b50iq51eokhbt" path="res://Assets/Sounds/Shoot.wav" id="10_1hivs"]
+[ext_resource type="AudioStream" uid="uid://bvpyovgb0iujr" path="res://Assets/Sounds/Kill2.wav" id="10_ckwk6"]
 [ext_resource type="AudioStream" uid="uid://4u67hgnnot7m" path="res://Assets/Sounds/Hurt.wav" id="11_rjw4l"]
 [ext_resource type="AudioStream" uid="uid://m54urj0qrvut" path="res://Assets/Sounds/Kill.wav" id="13_6wmfy"]
+[ext_resource type="AudioStream" uid="uid://b56b84bkrcd4b" path="res://Assets/Sounds/Key.wav" id="15_m7lwg"]
 
 [node name="Audio" type="Node3D"]
 script = ExtResource("1_ph5fx")
@@ -24,7 +26,9 @@ _death = ExtResource("3_o1ngr")
 _hurt = ExtResource("11_rjw4l")
 _hurt2 = ExtResource("8_wirjd")
 _kill = ExtResource("13_6wmfy")
+_kill2 = ExtResource("10_ckwk6")
 _ladder = ExtResource("4_48ha5")
 _potion = ExtResource("9_y1rpp")
 _shoot = ExtResource("10_1hivs")
 _splash = ExtResource("1_k0na0")
+_key = ExtResource("15_m7lwg")

@@ -16,7 +16,7 @@ script = ExtResource("1_ydqfp")
 
 [node name="RayCast3D" type="RayCast3D" parent="."]
 target_position = Vector3(0, 0, 10)
-collision_mask = 19
+collision_mask = 3
 
 [node name="AnimationTimer" type="Timer" parent="."]
 wait_time = 0.25

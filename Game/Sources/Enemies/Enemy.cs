@@ -1,4 +1,5 @@
 using Escape;
+using Escape.Items;
 using Godot;
 
 public partial class Enemy : CharacterBody3D, IGameObject
@@ -17,6 +18,7 @@ public partial class Enemy : CharacterBody3D, IGameObject
     private Vector3 _velocity;
     protected bool ApplyGravity = false;
     protected float HitThreshold = 1.5f;
+    protected ItemId? ItemDrop;
     protected bool MoveToPlayer;
     protected float Speed = 6;
     protected float StopThreshold = 1.5f;
@@ -68,7 +70,7 @@ public partial class Enemy : CharacterBody3D, IGameObject
         MoveAndSlide();
     }
 
-    public void Init(int x, int y, int z)
+    public virtual void Init(int x, int y, int z, string levelName)
     {
         Position = new Vector3(x, y, z) + new Vector3(0.5f, 0.5f, 0.5f);
 
@@ -104,15 +106,25 @@ public partial class Enemy : CharacterBody3D, IGameObject
         _sprite.Modulate = Colors.Red;
         _health--;
         if (_health > 0)
-        {
             Audio.Play(AudioType.Hurt2);
+        else
+            Dead();
+    }
+
+    private void Dead()
+    {
+        if (ItemDrop.HasValue)
+        {
+            Audio.Play(AudioType.Kill2);
+            Game.NewItemDrop(GlobalPosition, ItemDrop.Value);
         }
         else
         {
             Audio.Play(AudioType.Kill);
-            Game.NewParticleDead(GlobalPosition, OriginalColor);
-            Game.RemoveEnemy(this);
-            QueueFree();
         }
+
+        Game.NewParticleDead(GlobalPosition, OriginalColor);
+        Game.RemoveGameObject(this);
+        QueueFree();
     }
 }

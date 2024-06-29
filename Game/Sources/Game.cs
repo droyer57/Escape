@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Escape;
 using Escape.Blocks;
+using Escape.Items;
 using Godot;
 
 public partial class Game : Node3D
@@ -20,6 +21,7 @@ public partial class Game : Node3D
     [Export] private PackedScene _doorScene = null!;
     [Export] private PackedScene _eyeScene = null!;
     [Export] private PackedScene _ghostScene = null!;
+    [Export] private PackedScene _itemDropScene = null!;
     [Export] private PackedScene _ladderScene = null!;
     private Level[] _levels = null!;
     [Export] private PackedScene _ogreScene = null!;
@@ -103,31 +105,31 @@ public partial class Game : Node3D
         return particle;
     }
 
-    public static EnemyBat NewBat(int x, int y, int z)
+    public static EnemyBat NewBat(int x, int y, int z, string levelName)
     {
         var bat = _instance._batScene.Instantiate<EnemyBat>();
-        bat.Init(x, y, z);
+        bat.Init(x, y, z, levelName);
         return bat;
     }
 
-    public static EnemyEye NewEye(int x, int y, int z)
+    public static EnemyEye NewEye(int x, int y, int z, string levelName)
     {
         var eye = _instance._eyeScene.Instantiate<EnemyEye>();
-        eye.Init(x, y, z);
+        eye.Init(x, y, z, levelName);
         return eye;
     }
 
-    public static EnemyOgre NewOgre(int x, int y, int z)
+    public static EnemyOgre NewOgre(int x, int y, int z, string levelName)
     {
         var ogre = _instance._ogreScene.Instantiate<EnemyOgre>();
-        ogre.Init(x, y, z);
+        ogre.Init(x, y, z, levelName);
         return ogre;
     }
 
-    public static EnemyGhost NewGhost(int x, int y, int z)
+    public static EnemyGhost NewGhost(int x, int y, int z, string levelName)
     {
         var ghost = _instance._ghostScene.Instantiate<EnemyGhost>();
-        ghost.Init(x, y, z);
+        ghost.Init(x, y, z, levelName);
         return ghost;
     }
 
@@ -147,9 +149,18 @@ public partial class Game : Node3D
         return particle;
     }
 
-    public static void RemoveEnemy(Enemy enemy)
+    public static ItemDrop NewItemDrop(Vector3 position, ItemId id)
     {
-        _instance._currentLevel.RemoveEnemy(enemy);
+        var itemDrop = _instance._itemDropScene.Instantiate<ItemDrop>();
+        itemDrop.Init(position, id);
+        AddGameObject(itemDrop);
+        _instance.AddChild(itemDrop);
+        return itemDrop;
+    }
+
+    public static void RemoveGameObject(IGameObject gameObject)
+    {
+        _instance._currentLevel.RemoveGameObject(gameObject);
     }
 
     public static Color GetBlockColor(Block block)
@@ -230,5 +241,10 @@ public partial class Game : Node3D
         Player.GlobalRotation = currentRot;
 
         Audio.Play(AudioType.Ladder);
+    }
+
+    private static void AddGameObject(IGameObject gameObject)
+    {
+        _instance._currentLevel.AddGameObject(gameObject);
     }
 }

@@ -79,20 +79,6 @@ public partial class Player : CharacterBody3D
         _targetHeadPosition = _head.Position;
         _lastPosition = Position;
 
-        // Temp
-        Inventory.NewItem(ItemId.Hand);
-        Inventory.NewItem(ItemId.Potion);
-        Inventory.NewItem(ItemId.Potion);
-        Inventory.NewItem(ItemId.Potion);
-        Inventory.NewItem(ItemId.Cutter);
-        Inventory.NewItem(ItemId.Key);
-        Inventory.NewItem(ItemId.KeyWall);
-        Inventory.NewItem(ItemId.Pistol);
-
-        Inventory.NewItem(ItemId.KeyWall);
-        Inventory.NewItem(ItemId.KeyWall);
-        Inventory.NewItem(ItemId.KeyWall);
-
         Inventory.InitHearts(_health);
     }
 
@@ -311,7 +297,7 @@ public partial class Player : CharacterBody3D
         {
             ItemAnim.Animate();
             _fireTimer.Start();
-            // Inventory.TryRemoveCurrentItem();
+            Inventory.TryRemoveCurrentItem();
         }
 
         if (currentItem.Id is ItemId.Cutter && _raycast.GetCollider() is IHitObject hitObject)

@@ -147,9 +147,14 @@ public partial class Level : Node3D
         };
     }
 
-    public void RemoveEnemy(Enemy enemy)
+    public void AddGameObject(IGameObject gameObject)
     {
-        _gameObjects.Remove(enemy);
+        _gameObjects.Add(gameObject);
+    }
+
+    public void RemoveGameObject(IGameObject gameObject)
+    {
+        _gameObjects.Remove(gameObject);
     }
 
     private void GenerateItems()
@@ -235,28 +240,28 @@ public partial class Level : Node3D
 
     private void GenerateBat(int x, int y, int z)
     {
-        var bat = Game.NewBat(x, y, z);
+        var bat = Game.NewBat(x, y, z, Name);
         _gameObjects.Add(bat);
         AddChild(bat);
     }
 
     private void GenerateEye(int x, int y, int z)
     {
-        var eye = Game.NewEye(x, y, z);
+        var eye = Game.NewEye(x, y, z, Name);
         _gameObjects.Add(eye);
         AddChild(eye);
     }
 
     private void GenerateOgre(int x, int y, int z)
     {
-        var ogre = Game.NewOgre(x, y, z);
+        var ogre = Game.NewOgre(x, y, z, Name);
         _gameObjects.Add(ogre);
         AddChild(ogre);
     }
 
     private void GenerateGhost(int x, int y, int z)
     {
-        var ghost = Game.NewGhost(x, y, z);
+        var ghost = Game.NewGhost(x, y, z, Name);
         _gameObjects.Add(ghost);
         AddChild(ghost);
     }

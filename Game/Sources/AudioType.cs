@@ -13,5 +13,7 @@ public enum AudioType
     Shoot,
     Hurt,
     Hurt2,
-    Kill
+    Kill,
+    Kill2,
+    Key
 }

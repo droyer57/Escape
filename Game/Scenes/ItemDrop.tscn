@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://cclbc88filw64"]
+
+[ext_resource type="Script" path="res://Sources/ItemDrop.cs" id="1_jndp1"]
+[ext_resource type="Texture2D" uid="uid://bcgg4mt0t08t5" path="res://Assets/Textures/Items/Key.png" id="1_k4t3f"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t2a85"]
+size = Vector3(0.78, 0.305, 0.001)
+
+[node name="ItemDrop" type="Area3D"]
+collision_layer = 8
+script = ExtResource("1_jndp1")
+
+[node name="Sprite" type="Sprite3D" parent="."]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+texture_filter = 0
+texture = ExtResource("1_k4t3f")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_t2a85")
