@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Escape;
@@ -23,6 +24,11 @@ public partial class Game : Node3D
     [Export] private PackedScene _ghostScene = null!;
     [Export] private PackedScene _itemDropScene = null!;
     [Export] private PackedScene _ladderScene = null!;
+    private int _lastHealth;
+    private List<ItemData> _lastItemData = [];
+    private Vector3 _lastLadderPosition;
+    private Vector3 _lastLadderRotation;
+    private int _lastLevelNum;
     private Level[] _levels = null!;
     private Menu _menu = null!;
     [Export] private PackedScene _ogreScene = null!;
@@ -31,6 +37,8 @@ public partial class Game : Node3D
     [Export] private PackedScene _torchScene = null!;
 
     public static Player Player { get; private set; } = null!;
+
+    public static bool HasCheckpoint => _instance._lastLevelNum != 0;
 
     public override void _Ready()
     {
@@ -220,6 +228,16 @@ public partial class Game : Node3D
         _instance._menu.Active(MenuState.Normal);
     }
 
+    public static void RemoveLadder(Ladder ladder)
+    {
+        _instance._ladders.Remove(ladder);
+    }
+
+    public static void GoToLastCheckpoint()
+    {
+        _instance._GoToLastCheckpoint();
+    }
+
     private void ChangeLevel(Level level, Vector3 position, int ladderId)
     {
         level.SetActive(true);
@@ -229,9 +247,8 @@ public partial class Game : Node3D
         Player.Velocity = Vector3.Zero;
 
         var rotation = 0f;
-        var name = (string)_instance._currentLevel.Name;
-        var levelNum = name[^1] - '0';
 
+        var levelNum = level.Num;
         rotation = levelNum switch
         {
             2 when ladderId == 1 => -45,
@@ -255,11 +272,51 @@ public partial class Game : Node3D
         currentRot.Y = Mathf.DegToRad(rotation);
         Player.GlobalRotation = currentRot;
 
+        if (levelNum is 5 or 7 or 8)
+            SaveCheckpoint(levelNum, position, currentRot);
+
         Audio.Play(AudioType.Ladder);
     }
 
     private static void AddGameObject(IGameObject gameObject)
     {
         _instance._currentLevel.AddGameObject(gameObject);
+    }
+
+    private void SaveCheckpoint(int levelNum, Vector3 position, Vector3 rotation)
+    {
+        if (_lastLevelNum >= levelNum) return;
+
+        _lastLevelNum = levelNum;
+        _lastLadderPosition = position;
+        _lastLadderRotation = rotation;
+        _lastItemData = Inventory.Save();
+        _lastHealth = Player.Health;
+        Console.WriteLine("Checkpoint"); // todo: ui
+    }
+
+    private void _GoToLastCheckpoint()
+    {
+        if (_lastLevelNum == 0) return;
+
+        _currentLevel.SetActive(false);
+        Player.SetHealth(_lastHealth);
+
+        Inventory.Reset();
+        foreach (var data in _lastItemData)
+            Inventory.NewItem(data.Id, data.Count);
+        Inventory.SetIndex(0);
+
+        for (var i = _lastLevelNum - 1; i < _levels.Length; i++)
+        {
+            _levels[i].Reset();
+            _levels[i].SetActive(false);
+        }
+
+        _changeLevelTimer.Start();
+        Player.GlobalPosition = _lastLadderPosition;
+        Player.GlobalRotation = _lastLadderRotation;
+        _currentLevel = _levels[_lastLevelNum - 1];
+        _currentLevel.SetActive(true);
     }
 }

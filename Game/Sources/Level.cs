@@ -46,6 +46,16 @@ public partial class Level : Node3D
 
     public Vector3 StartPosition { get; private set; }
 
+    public int Num
+    {
+        get
+        {
+            var name = (string)Name;
+            var num = name[^1] - '0';
+            return num;
+        }
+    }
+
     public override void _Ready()
     {
         _mainLayer = GetNode<Layer>("MainLayer");
@@ -155,6 +165,28 @@ public partial class Level : Node3D
     public void RemoveGameObject(IGameObject gameObject)
     {
         _gameObjects.Remove(gameObject);
+    }
+
+    public void Reset()
+    {
+        var children = GetChildren()[5..];
+        foreach (var child in children)
+        {
+            if (child is IGameObject gameObject)
+                Game.RemoveGameObject(gameObject);
+            if (child is Ladder ladder)
+                Game.RemoveLadder(ladder);
+            child.QueueFree();
+        }
+
+        _doors.Clear();
+        _gameObjects.Clear();
+        if (_liquidBlocks.Count > 0)
+            _liquidTimer.Timeout -= AnimateLiquid;
+        _liquidBlocks.Clear();
+        _liquidTimer.Dispose();
+        _Ready();
+        Generate();
     }
 
     private void GenerateItems()

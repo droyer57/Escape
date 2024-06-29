@@ -3,6 +3,7 @@ using Godot;
 
 public partial class Menu : Panel
 {
+    private Button _checkpointButton = null!;
     private Button _exitButton = null!;
 
     private bool _hasStarted;
@@ -18,11 +19,31 @@ public partial class Menu : Panel
         _startButton = GetNode<Button>("Container/StartButton");
         _exitButton = GetNode<Button>("Container/ExitButton");
         _restartButton = GetNode<Button>("Container/RestartButton");
+        _checkpointButton = GetNode<Button>("Container/Checkpoint");
         _title = GetNode<Label>("Container/Title");
 
         _startButton.Pressed += StartButtonOnPressed;
         _exitButton.Pressed += ExitButtonOnPressed;
         _restartButton.Pressed += RestartButtonOnPressed;
+        _checkpointButton.Pressed += CheckpointButtonOnPressed;
+    }
+
+    public void Active(MenuState state)
+    {
+        GetTree().Paused = true;
+        Show();
+        Game.Player.SetEnabled(false);
+        if (Game.Player.IsDead)
+            _startButton.Hide();
+        if (Game.HasCheckpoint)
+            _checkpointButton.Show();
+
+        if (state == MenuState.Win)
+        {
+            _startButton.Hide();
+            _title.Text = "You Win !";
+            Audio.Play(AudioType.Altar);
+        }
     }
 
     private void StartButtonOnPressed()
@@ -47,17 +68,11 @@ public partial class Menu : Panel
         GetTree().ReloadCurrentScene();
     }
 
-    public void Active(MenuState state)
+    private void CheckpointButtonOnPressed()
     {
-        GetTree().Paused = true;
-        Show();
-        Game.Player.SetEnabled(false);
-
-        if (state == MenuState.Win)
-        {
-            _startButton.Hide();
-            _title.Text = "You Win !";
-            Audio.Play(AudioType.Altar);
-        }
+        Hide();
+        GetTree().Paused = false;
+        Game.Player.SetEnabled(true);
+        Game.GoToLastCheckpoint();
     }
 }

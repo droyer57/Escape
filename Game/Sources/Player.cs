@@ -32,11 +32,9 @@ public partial class Player : CharacterBody3D
     private float _headDeathTransitionSpeed = 5.0f;
     private float _headInWaterFactor = 1.5f;
     private float _headInWaterTransitionSpeed = 15.0f;
-    private int _health = MaxHealth;
     private CanvasLayer _hud = null!;
     private ColorRect _hurtFlashRect = null!;
     private Timer _hurtTimer = null!;
-    private bool _isDead;
 
     private bool _isInWater;
     private float _jumpHeight = 1;
@@ -47,15 +45,18 @@ public partial class Player : CharacterBody3D
     private float _maxMouseRotX = 90;
 
     private float _minMouseRotX = -90;
+    private Vector3 _originalHeadPosition;
     private RayCast3D _pistolRaycast = null!;
     private RayCast3D _raycast = null!;
     private Vector3 _targetDir;
     private Vector3 _targetHeadPosition;
     private Vector3 _velocity;
     private float _walkSpeed = 10.0f;
+    public int Health { get; private set; } = MaxHealth;
+    public bool IsDead { get; private set; }
 
     private float MovementSpeed => _isInWater ? _walkSpeed * 0.5f : _walkSpeed;
-    private float HeadTransitionSpeed => _isDead ? _headDeathTransitionSpeed : _headInWaterTransitionSpeed;
+    private float HeadTransitionSpeed => IsDead ? _headDeathTransitionSpeed : _headInWaterTransitionSpeed;
 
     public override void _Ready()
     {
@@ -77,10 +78,11 @@ public partial class Player : CharacterBody3D
 
         _hurtTimer.Timeout += HurtTimerOnTimeout;
 
+        _originalHeadPosition = _head.Position;
         _targetHeadPosition = _head.Position;
         _lastPosition = Position;
 
-        Inventory.InitHearts(_health);
+        Inventory.InitHearts(Health);
         SetEnabled(false);
     }
 
@@ -105,7 +107,7 @@ public partial class Player : CharacterBody3D
         _velocity = Velocity;
 
         var inputDir = Input.GetVector("Left", "Right", "Backward", "Forward");
-        if (_isDead)
+        if (IsDead)
             inputDir = Vector2.Zero;
 
         _targetDir = GlobalTransform.Basis * new Vector3(inputDir.X, 0, -inputDir.Y);
@@ -115,7 +117,7 @@ public partial class Player : CharacterBody3D
             HandleBlockCollision();
             HandleGroundPhysics((float)deltaTime);
 
-            if (Input.IsActionPressed("Jump") && !_isInWater && !_isDead)
+            if (Input.IsActionPressed("Jump") && !_isInWater && !IsDead)
                 _velocity.Y = _jumpVelocity;
         }
         else
@@ -129,7 +131,7 @@ public partial class Player : CharacterBody3D
 
     public override void _Input(InputEvent @event)
     {
-        if (_isDead || !_enabled) return;
+        if (IsDead || !_enabled) return;
 
         if (Input.MouseMode == Input.MouseModeEnum.Captured)
             if (@event is InputEventMouseMotion mouseMotion)
@@ -143,10 +145,10 @@ public partial class Player : CharacterBody3D
 
     public bool TryHeal()
     {
-        if (_health == MaxHealth)
+        if (Health == MaxHealth)
             return false;
 
-        _health++;
+        Health++;
         Inventory.AddHearth();
         return true;
     }
@@ -156,16 +158,16 @@ public partial class Player : CharacterBody3D
         if (!_hurtTimer.IsStopped()) return;
         _hurtTimer.Start();
 
-        if (_health == 0) return;
+        if (Health == 0) return;
 
-        _health -= damage;
+        Health -= damage;
         for (var i = 0; i < damage; i++)
             Inventory.RemoveHearth();
-        if (_health != 0)
+        if (Health != 0)
             Audio.Play(AudioType.Hurt);
         _hurtFlashRect.Show();
 
-        if (_health <= 0)
+        if (Health <= 0)
             Dead();
     }
 
@@ -182,6 +184,13 @@ public partial class Player : CharacterBody3D
             _hud.Hide();
             Input.MouseMode = Input.MouseModeEnum.Visible;
         }
+    }
+
+    public void SetHealth(int health)
+    {
+        UnDead();
+        Health = health;
+        Inventory.InitHearts(Health);
     }
 
     private void HandleGroundPhysics(float deltaTime)
@@ -237,7 +246,7 @@ public partial class Player : CharacterBody3D
 
     private void HandleBlockCollision()
     {
-        if (Position == _lastPosition || _isDead) return;
+        if (Position == _lastPosition || IsDead) return;
         _lastPosition = Position;
 
         var position = Position / 3f;
@@ -269,20 +278,29 @@ public partial class Player : CharacterBody3D
 
     private void Dead()
     {
-        for (var i = 0; i < _health; i++)
+        for (var i = 0; i < Health; i++)
             Inventory.RemoveHearth();
 
-        _health = 0;
+        Health = 0;
         _hurtFlashRect.Show();
-        _isDead = true;
+        IsDead = true;
         _targetHeadPosition += Vector3.Down * _headDeathFactor;
         Audio.Play(AudioType.Death);
         _hud.GetNode<TextureRect>("Crosshair").Hide();
     }
 
+    private void UnDead()
+    {
+        _hurtFlashRect.Hide();
+        IsDead = false;
+        _targetHeadPosition = _originalHeadPosition;
+        _head.Position = _originalHeadPosition;
+        _hud.GetNode<TextureRect>("Crosshair").Show();
+    }
+
     private void HandleUse()
     {
-        if (_isDead || !_enabled) return;
+        if (IsDead || !_enabled) return;
 
         if (Input.IsActionJustPressed("Use") && _raycast.IsColliding())
         {
@@ -300,7 +318,7 @@ public partial class Player : CharacterBody3D
 
     private void HandleFire()
     {
-        if (_isDead || !_enabled) return;
+        if (IsDead || !_enabled) return;
 
         var currentItem = Inventory.CurrentItem;
         if (currentItem is null) return;
@@ -357,7 +375,7 @@ public partial class Player : CharacterBody3D
 
     private void HandleInventory()
     {
-        if (_isDead || !_enabled) return;
+        if (IsDead || !_enabled) return;
 
         if (Input.IsActionJustPressed("ItemNext"))
             Inventory.UpdateIndex(1);
@@ -384,7 +402,7 @@ public partial class Player : CharacterBody3D
 
     private void HurtTimerOnTimeout()
     {
-        if (_isDead || !_enabled) return;
+        if (IsDead || !_enabled) return;
 
         _hurtFlashRect.Hide();
     }

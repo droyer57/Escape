@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Escape;
 using Escape.Items;
@@ -52,9 +53,9 @@ public partial class Inventory : TextureRect
         _instance._UpdateIndex(delta);
     }
 
-    public static void NewItem(ItemId id)
+    public static void NewItem(ItemId id, int? count = null)
     {
-        _instance._NewItem(id);
+        _instance._NewItem(id, count);
     }
 
     public static void TryRemoveCurrentItem()
@@ -79,6 +80,8 @@ public partial class Inventory : TextureRect
 
     public static void InitHearts(int health)
     {
+        foreach (var child in _instance._heartsContainer.GetChildren())
+            child.QueueFree();
         for (var i = 0; i < health; i++)
             AddHearth();
     }
@@ -100,6 +103,33 @@ public partial class Inventory : TextureRect
     public static Texture2D GetItemTexture(ItemId itemId)
     {
         return _instance._GetItemTexture(itemId);
+    }
+
+    public static void Reset()
+    {
+        for (var i = 0; i < _instance._items.Length; i++)
+            _instance._items[i] = null;
+        foreach (var child in _instance._itemsControl.GetChildren())
+            child.QueueFree();
+        SetIndex(0);
+        CurrentItem = null;
+    }
+
+    public static List<ItemData> Save()
+    {
+        return _instance._Save();
+    }
+
+    private List<ItemData> _Save()
+    {
+        List<ItemData> data = [];
+        foreach (var item in _items)
+        {
+            if (item is null) continue;
+            data.Add(new ItemData { Id = item.Id, Count = item.Count });
+        }
+
+        return data;
     }
 
     private void _TryRemoveCurrentItem()
@@ -170,7 +200,7 @@ public partial class Inventory : TextureRect
         _itemCountLabel.Text = countText;
     }
 
-    private void _NewItem(ItemId id)
+    private void _NewItem(ItemId id, int? count)
     {
         var index = GetSlot(id);
         var item = Item.Get(id);
@@ -199,6 +229,8 @@ public partial class Inventory : TextureRect
             }
 
             _itemsControl.AddChild(textureRect);
+            if (count is not null)
+                item.Count = count.Value;
             _items[index] = item;
         }
 
