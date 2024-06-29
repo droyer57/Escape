@@ -47,6 +47,8 @@ public partial class Audio : Node3D
             { AudioType.Key, _key },
             { AudioType.Altar, _altar }
         };
+
+        AudioServer.SetBusVolumeDb(AudioServer.GetBusIndex("Master"), Mathf.LinearToDb(ConfigService.Volume));
     }
 
     public static void Play(AudioType type)
@@ -54,7 +56,6 @@ public partial class Audio : Node3D
         var player = new AudioStreamPlayer();
         _instance.AddChild(player);
         player.Stream = _instance._audioStreamMap[type];
-        player.VolumeDb = -20f; // Temp
         player.Play();
 
         Task.Run(async () =>

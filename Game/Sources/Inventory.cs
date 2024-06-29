@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Escape;
 using Escape.Items;
 using Godot;
 
@@ -201,7 +202,9 @@ public partial class Inventory : TextureRect
             _items[index] = item;
         }
 
-        SetIndex(index);
+        if (ConfigService.AutoSwitchChestItem)
+            SetIndex(index);
+        UpdateCurrentItem();
     }
 
     private Texture2D _GetItemTexture(ItemId itemId)

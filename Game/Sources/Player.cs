@@ -26,6 +26,7 @@ public partial class Player : CharacterBody3D
     private float _groundFriction = 6.0f;
     private bool _hasEnteredWater;
     private Node3D _head = null!;
+    private bool _headbob = true;
     private float _headbobTime;
     private float _headDeathFactor = 1.65f;
     private float _headDeathTransitionSpeed = 5.0f;
@@ -67,10 +68,11 @@ public partial class Player : CharacterBody3D
         _hurtFlashRect = GetNode<ColorRect>("HUD/HurtFlash");
         _pistolRaycast = GetNode<RayCast3D>("Head/Camera/PistolRayCast");
 
-        _lookSensitivity = Mathf.DegToRad(_lookSensitivity);
+        _lookSensitivity = Mathf.DegToRad(ConfigService.MouseSensitivity);
         _minMouseRotX = Mathf.DegToRad(_minMouseRotX);
         _maxMouseRotX = Mathf.DegToRad(_maxMouseRotX);
 
+        _headbob = ConfigService.Headbob;
         _jumpVelocity = MathF.Sqrt(2 * _gravityScale * _gravity * _jumpHeight);
 
         _hurtTimer.Timeout += HurtTimerOnTimeout;
@@ -220,6 +222,8 @@ public partial class Player : CharacterBody3D
 
     private void HandleHeadbobEffect(float deltaTime)
     {
+        if (!_headbob) return;
+
         _headbobTime += deltaTime * _velocity.Length();
         var transform = _camera.Transform;
 
