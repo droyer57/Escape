@@ -1,7 +1,5 @@
 using Godot;
 
-namespace Escape.Blocks;
-
 public sealed class BlockLava : Block, IBlockLiquid
 {
     public BlockLava()

@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://jryr5tsv03uc"]
+
+[ext_resource type="Script" path="res://Sources/Prefabs/Chest.cs" id="1_im2b8"]
+[ext_resource type="Texture2D" uid="uid://x0qju8ys04a0" path="res://Assets/Textures/Terrain/Chest.png" id="2_a0erj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u3r1m"]
+size = Vector3(0.726761, 0.663776, 0.001)
+
+[node name="Chest" type="StaticBody3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_im2b8")
+
+[node name="Sprite" type="Sprite3D" parent="."]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)
+modulate = Color(1, 1, 0, 1)
+texture_filter = 0
+texture = ExtResource("2_a0erj")
+hframes = 2
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+shape = SubResource("BoxShape3D_u3r1m")

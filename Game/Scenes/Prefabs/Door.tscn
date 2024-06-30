@@ -1,0 +1,45 @@
+[gd_scene load_steps=10 format=3 uid="uid://dt2600dkbcl4"]
+
+[ext_resource type="Script" path="res://Sources/Prefabs/Door.cs" id="1_48rps"]
+[ext_resource type="Texture2D" uid="uid://34napi65opmy" path="res://Assets/Textures/Terrain/Door.png" id="2_ejskq"]
+[ext_resource type="Texture2D" uid="uid://dl8dk185scevx" path="res://Assets/Textures/Terrain/DoorPulse.png" id="2_najjt"]
+[ext_resource type="Material" uid="uid://dfh7kihr76xwp" path="res://Materials/DoorMaterial.tres" id="4_aexmi"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_ttqqf"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_58dev"]
+flip_faces = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_168t6"]
+albedo_color = Color(0.588235, 0.588235, 0.588235, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_f1jtd"]
+size = Vector2(0.4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3vbug"]
+size = Vector3(1, 1, 0.4)
+
+[node name="Door" type="StaticBody3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_48rps")
+_pulseTexture = ExtResource("2_najjt")
+_regularTexture = ExtResource("2_ejskq")
+
+[node name="Back" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+material_override = ExtResource("4_aexmi")
+mesh = SubResource("QuadMesh_ttqqf")
+
+[node name="Front" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
+material_override = ExtResource("4_aexmi")
+mesh = SubResource("QuadMesh_58dev")
+
+[node name="Face" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -0.5, 0, 0)
+material_override = SubResource("StandardMaterial3D_168t6")
+mesh = SubResource("QuadMesh_f1jtd")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_3vbug")

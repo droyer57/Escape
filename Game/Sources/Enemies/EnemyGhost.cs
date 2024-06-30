@@ -1,5 +1,3 @@
-namespace Escape;
-
 public partial class EnemyGhost : Enemy
 {
     public EnemyGhost()

@@ -1,5 +1,3 @@
-namespace Escape;
-
 public enum LayerType
 {
     Main,

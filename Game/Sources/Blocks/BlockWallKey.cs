@@ -1,7 +1,3 @@
-using Escape.Items;
-
-namespace Escape.Blocks;
-
 public sealed class BlockWallKey : Block, IUsableObject
 {
     private const int MaxTextureCoord = 4;

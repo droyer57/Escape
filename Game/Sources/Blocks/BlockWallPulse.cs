@@ -1,5 +1,3 @@
-namespace Escape.Blocks;
-
 public sealed class BlockWallPulse : Block, IUsableObject
 {
     private readonly int _id;

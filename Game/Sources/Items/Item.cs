@@ -1,8 +1,6 @@
 using System;
 using Godot;
 
-namespace Escape.Items;
-
 public abstract class Item
 {
     public ItemId Id { get; protected set; }

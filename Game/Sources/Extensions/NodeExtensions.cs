@@ -1,7 +1,4 @@
-using Escape.Blocks;
 using Godot;
-
-namespace Escape.Extensions;
 
 public static class NodeExtensions
 {

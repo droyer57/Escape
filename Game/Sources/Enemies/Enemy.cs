@@ -1,5 +1,3 @@
-using Escape;
-using Escape.Items;
 using Godot;
 
 public partial class Enemy : CharacterBody3D, IGameObject

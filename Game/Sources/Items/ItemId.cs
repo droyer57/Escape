@@ -1,5 +1,3 @@
-namespace Escape.Items;
-
 public enum ItemId
 {
     Pistol = 1,

@@ -1,7 +1,5 @@
 using Godot;
 
-namespace Escape.Items;
-
 public sealed class ItemKey : Item
 {
     public ItemKey()

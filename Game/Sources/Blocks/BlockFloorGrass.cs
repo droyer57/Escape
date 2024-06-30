@@ -1,5 +1,3 @@
-namespace Escape.Blocks;
-
 public sealed class BlockFloorGrass : Block
 {
     public BlockFloorGrass()

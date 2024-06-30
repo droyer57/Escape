@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://cnv5k8fegbgin"]
+
+[ext_resource type="Texture2D" uid="uid://m3v5nme2pqc7" path="res://Assets/Textures/Terrain/ParticleDead.png" id="1_m68l7"]
+[ext_resource type="Script" path="res://Sources/Prefabs/ParticleDead.cs" id="1_qvjco"]
+
+[node name="ParticleDead" type="Node3D"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+script = ExtResource("1_qvjco")
+
+[node name="Sprite" type="Sprite3D" parent="."]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+texture_filter = 0
+texture = ExtResource("1_m68l7")

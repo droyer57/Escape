@@ -1,7 +1,4 @@
-using Escape.Items;
 using Godot;
-
-namespace Escape;
 
 public partial class EnemyOgre : Enemy
 {

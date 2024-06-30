@@ -1,7 +1,5 @@
 using Godot;
 
-namespace Escape.Blocks;
-
 public abstract class Block
 {
     public int TextureCoord { get; protected set; }

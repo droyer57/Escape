@@ -1,8 +1,6 @@
 using System.IO;
 using Godot;
 
-namespace Escape;
-
 public partial class ConfigService : Node
 {
     private const string FileName = "settings.ini";

@@ -1,8 +1,5 @@
 using System.Threading;
-using Escape.Blocks;
 using Godot;
-
-namespace Escape;
 
 public partial class Layer : StaticBody3D
 {

@@ -1,10 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Escape.Blocks;
 using Godot;
-
-namespace Escape;
 
 public partial class Level : Node3D
 {

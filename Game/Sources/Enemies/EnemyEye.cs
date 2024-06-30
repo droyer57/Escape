@@ -1,7 +1,3 @@
-using Escape.Items;
-
-namespace Escape;
-
 public partial class EnemyEye : Enemy
 {
     public EnemyEye()
