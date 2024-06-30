@@ -15,7 +15,7 @@ run/main_scene="res://Scenes/Game.tscn"
 config/features=PackedStringArray("4.2", "C#", "Forward Plus")
 run/max_fps=60
 boot_splash/image="res://Assets/Textures/Splash.png"
-config/icon="res://icon.svg"
+config/icon="res://Icon.png"
 
 [autoload]
 
