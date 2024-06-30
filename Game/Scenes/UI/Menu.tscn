@@ -34,6 +34,7 @@ text = "Escape"
 label_settings = SubResource("LabelSettings_n1m14")
 horizontal_alignment = 1
 vertical_alignment = 1
+uppercase = true
 
 [node name="MarginContainer2" type="MarginContainer" parent="Container"]
 layout_mode = 2
