@@ -115,14 +115,14 @@ public partial class Enemy : CharacterBody3D, IGameObject
         if (ItemDrop.HasValue)
         {
             Audio.Play(AudioType.Kill2);
-            Game.NewItemDrop(GlobalPosition, ItemDrop.Value);
+            Game.NewItemDrop(GlobalPosition, GlobalRotation, ItemDrop.Value);
         }
         else
         {
             Audio.Play(AudioType.Kill);
         }
 
-        Game.NewParticleDead(GlobalPosition, OriginalColor);
+        Game.NewParticleDead(GlobalPosition, GlobalRotation, OriginalColor);
         Game.RemoveGameObject(this);
         QueueFree();
     }

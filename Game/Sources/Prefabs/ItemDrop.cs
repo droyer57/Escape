@@ -36,9 +36,10 @@ public partial class ItemDrop : Area3D, IGameObject
         Position += _velocity * (float)deltaTime;
     }
 
-    public void Init(Vector3 position, ItemId id)
+    public void Init(Vector3 position, Vector3 rotation, ItemId id)
     {
         Position = position;
+        Rotation = rotation;
         _id = id;
 
         _sprite = GetNode<Sprite3D>("Sprite");

@@ -370,7 +370,7 @@ public partial class Player : CharacterBody3D
                 if (hitCollider is Enemy enemy)
                     enemy.Hurt();
                 else
-                    Game.NewParticle(position, color ?? Colors.White);
+                    Game.NewParticle(position, _pistolRaycast.GlobalRotation, color ?? Colors.White);
             }
         }
         else if (currentItem.Id is ItemId.Hand && _raycast.GetCollider() is Enemy enemy)

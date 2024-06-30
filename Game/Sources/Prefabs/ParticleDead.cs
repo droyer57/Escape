@@ -8,9 +8,10 @@ public partial class ParticleDead : Node3D
         this.LookToPlayer();
     }
 
-    public void Init(Vector3 position, Color color)
+    public void Init(Vector3 position, Vector3 rotation, Color color)
     {
         Position = position;
+        Rotation = rotation;
         var sprite = GetNode<Sprite3D>("Sprite");
         sprite.Modulate = color;
 

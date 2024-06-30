@@ -32,11 +32,13 @@ public partial class Bullet : Area3D
         GlobalPosition += _direction * 15 * (float)deltaTime;
     }
 
-    public void Init(Vector3 position, Vector3 direction, Color color)
+    public void Init(Vector3 position, Vector3 rotation, Vector3 direction, Color color)
     {
         _sprite = GetNode<Sprite3D>("Sprite");
 
         Position = position;
+        Rotation = rotation;
+
         _direction = direction;
         _sprite.Modulate = color;
     }

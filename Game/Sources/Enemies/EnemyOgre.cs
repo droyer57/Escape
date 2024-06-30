@@ -55,6 +55,6 @@ public partial class EnemyOgre : Enemy
 
     private void BulletTimerOnTimeout()
     {
-        Game.NewBullet(GlobalPosition, DirectionToPlayer, OriginalColor);
+        Game.NewBullet(GlobalPosition, GlobalRotation, DirectionToPlayer, OriginalColor);
     }
 }

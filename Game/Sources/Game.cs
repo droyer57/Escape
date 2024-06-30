@@ -103,10 +103,10 @@ public partial class Game : Node3D
         return chest;
     }
 
-    public static Particle NewParticle(Vector3 position, Color color)
+    public static Particle NewParticle(Vector3 position, Vector3 rotation, Color color)
     {
         var particle = _instance._particleScene.Instantiate<Particle>();
-        particle.Init(position, color);
+        particle.Init(position, rotation, color);
         _instance.AddChild(particle);
         return particle;
     }
@@ -139,26 +139,26 @@ public partial class Game : Node3D
         return ghost;
     }
 
-    public static Bullet NewBullet(Vector3 position, Vector3 direction, Color color)
+    public static Bullet NewBullet(Vector3 position, Vector3 rotation, Vector3 direction, Color color)
     {
         var bullet = _instance._bulletScene.Instantiate<Bullet>();
-        bullet.Init(position, direction, color);
+        bullet.Init(position, rotation, direction, color);
         _instance.AddChild(bullet);
         return bullet;
     }
 
-    public static ParticleDead NewParticleDead(Vector3 position, Color color)
+    public static ParticleDead NewParticleDead(Vector3 position, Vector3 rotation, Color color)
     {
         var particle = _instance._particleDeadScene.Instantiate<ParticleDead>();
-        particle.Init(position, color);
+        particle.Init(position, rotation, color);
         _instance.AddChild(particle);
         return particle;
     }
 
-    public static ItemDrop NewItemDrop(Vector3 position, ItemId id)
+    public static ItemDrop NewItemDrop(Vector3 position, Vector3 rotation, ItemId id)
     {
         var itemDrop = _instance._itemDropScene.Instantiate<ItemDrop>();
-        itemDrop.Init(position, id);
+        itemDrop.Init(position, rotation, id);
         AddGameObject(itemDrop);
         _instance.AddChild(itemDrop);
         return itemDrop;
