@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using Escape;
@@ -292,7 +291,7 @@ public partial class Game : Node3D
         _lastLadderRotation = rotation;
         _lastItemData = Inventory.Save();
         _lastHealth = Player.Health;
-        Console.WriteLine("Checkpoint"); // todo: ui
+        Player.Checkpoint();
     }
 
     private void _GoToLastCheckpoint()

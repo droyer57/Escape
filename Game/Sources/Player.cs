@@ -16,6 +16,8 @@ public partial class Player : CharacterBody3D
     private float _airMoveSpeed = 500.0f;
 
     private Camera3D _camera = null!;
+    private Label _checkpointLabel = null!;
+    private Timer _checkpointTimer = null!;
     private bool _enabled;
     private Timer _fireTimer = null!;
 
@@ -68,6 +70,8 @@ public partial class Player : CharacterBody3D
         _hurtTimer = GetNode<Timer>("HurtTimer");
         _hurtFlashRect = GetNode<ColorRect>("HUD/HurtFlash");
         _pistolRaycast = GetNode<RayCast3D>("Head/Camera/PistolRayCast");
+        _checkpointTimer = GetNode<Timer>("CheckpointTimer");
+        _checkpointLabel = GetNode<Label>("HUD/CheckpointLabel");
 
         _lookSensitivity = Mathf.DegToRad(ConfigService.MouseSensitivity);
         _minMouseRotX = Mathf.DegToRad(_minMouseRotX);
@@ -77,6 +81,7 @@ public partial class Player : CharacterBody3D
         _jumpVelocity = MathF.Sqrt(2 * _gravityScale * _gravity * _jumpHeight);
 
         _hurtTimer.Timeout += HurtTimerOnTimeout;
+        _checkpointTimer.Timeout += CheckpointTimerOnTimeout;
 
         _originalHeadPosition = _head.Position;
         _targetHeadPosition = _head.Position;
@@ -191,6 +196,12 @@ public partial class Player : CharacterBody3D
         UnDead();
         Health = health;
         Inventory.InitHearts(Health);
+    }
+
+    public void Checkpoint()
+    {
+        _checkpointTimer.Start();
+        _checkpointLabel.Show();
     }
 
     private void HandleGroundPhysics(float deltaTime)
@@ -325,8 +336,6 @@ public partial class Player : CharacterBody3D
         if (currentItem.Id is ItemId.Key or ItemId.KeyWall) return;
 
         _fireTimer.WaitTime = currentItem.AnimationTime;
-        if (currentItem.Id is ItemId.Pistol)
-            _fireTimer.WaitTime = 0.1f;
 
         if (!Input.IsActionJustPressed("Fire") || !_fireTimer.IsStopped()) return;
 
@@ -417,5 +426,10 @@ public partial class Player : CharacterBody3D
 
         var block = Game.GetBlock(x, y, z);
         return block is not BlockAir ? block : null;
+    }
+
+    private void CheckpointTimerOnTimeout()
+    {
+        _checkpointLabel.Hide();
     }
 }

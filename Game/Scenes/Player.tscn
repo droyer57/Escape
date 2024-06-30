@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://dra54lfhj4dlj"]
+[gd_scene load_steps=28 format=3 uid="uid://dra54lfhj4dlj"]
 
 [ext_resource type="Script" path="res://Sources/Player.cs" id="1_m65n7"]
 [ext_resource type="Texture2D" uid="uid://gldf17g6c86c" path="res://Assets/Textures/Cursor.png" id="3_em4vf"]
@@ -29,6 +29,10 @@
 font = ExtResource("7_1h4y8")
 font_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_udqrk"]
+font = ExtResource("7_1h4y8")
+font_size = 24
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xjajx"]
 radius = 0.4
 
@@ -42,6 +46,10 @@ one_shot = true
 
 [node name="HurtTimer" type="Timer" parent="."]
 wait_time = 0.5
+one_shot = true
+
+[node name="CheckpointTimer" type="Timer" parent="."]
+wait_time = 5.0
 one_shot = true
 
 [node name="HUD" type="CanvasLayer" parent="."]
@@ -178,6 +186,25 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.807843, 0, 0, 0.196078)
+
+[node name="CheckpointLabel" type="Label" parent="HUD"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -82.5
+offset_top = -108.16
+offset_right = 82.5
+offset_bottom = -84.16
+grow_horizontal = 2
+grow_vertical = 0
+text = "Checkpoint"
+label_settings = SubResource("LabelSettings_udqrk")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
 
 [node name="Collider" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

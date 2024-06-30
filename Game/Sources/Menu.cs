@@ -43,6 +43,7 @@ public partial class Menu : Panel
             _startButton.Hide();
             _title.Text = "You Win !";
             Audio.Play(AudioType.Altar);
+            _checkpointButton.Hide();
         }
     }
 
