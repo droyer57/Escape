@@ -60,7 +60,7 @@ public partial class Menu : Panel
 
     private void ExitButtonOnPressed()
     {
-        GetTree().Root.QueueFree();
+        GetTree().Quit();
     }
 
     private void RestartButtonOnPressed()
