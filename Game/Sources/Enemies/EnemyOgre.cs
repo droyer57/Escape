@@ -3,7 +3,6 @@ using Godot;
 public partial class EnemyOgre : Enemy
 {
     private Timer _bulletTimer = null!;
-    private bool _hasShowPlayer;
 
     public EnemyOgre()
     {
@@ -36,16 +35,6 @@ public partial class EnemyOgre : Enemy
     public override void _Process(double deltaTime)
     {
         base._Process(deltaTime);
-
-        if (ShowPlayer && _bulletTimer.IsStopped() && !_hasShowPlayer)
-        {
-            BulletTimerOnTimeout();
-            _hasShowPlayer = true;
-        }
-        else if (!ShowPlayer && _hasShowPlayer)
-        {
-            _hasShowPlayer = false;
-        }
 
         if (ShowPlayer && _bulletTimer.IsStopped())
             _bulletTimer.Start();
