@@ -1,7 +1,7 @@
 [gd_scene load_steps=17 format=3 uid="uid://c3rfquc5yah82"]
 
 [ext_resource type="AudioStream" uid="uid://cs524l8rtu4v0" path="res://Assets/Sounds/Splash.wav" id="1_k0na0"]
-[ext_resource type="Script" path="res://Sources/Audio/Audio.cs" id="1_ph5fx"]
+[ext_resource type="Script" uid="uid://882q0u3r33iw" path="res://Sources/Audio/Audio.cs" id="1_ph5fx"]
 [ext_resource type="AudioStream" uid="uid://dsdwa6wiw7dhx" path="res://Assets/Sounds/Death.wav" id="3_o1ngr"]
 [ext_resource type="AudioStream" uid="uid://e2adhm2164ct" path="res://Assets/Sounds/Ladder.wav" id="4_48ha5"]
 [ext_resource type="AudioStream" uid="uid://rnivv52f3ctj" path="res://Assets/Sounds/Click.wav" id="5_eefso"]

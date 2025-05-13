@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://m2qjjukdhb1f"]
 
-[ext_resource type="Script" path="res://Sources/Layer.cs" id="1_2mfrf"]
+[ext_resource type="Script" uid="uid://b7b3cstgq3q14" path="res://Sources/Layer.cs" id="1_2mfrf"]
 
 [node name="Layer" type="StaticBody3D"]
 collision_layer = 2

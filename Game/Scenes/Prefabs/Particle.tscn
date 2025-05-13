@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://bvv6137v1mygm"]
 
-[ext_resource type="Script" path="res://Sources/Prefabs/Particle.cs" id="1_wky2l"]
+[ext_resource type="Script" uid="uid://b4dv3eah2dwu2" path="res://Sources/Prefabs/Particle.cs" id="1_wky2l"]
 [ext_resource type="Texture2D" uid="uid://71plmjeh1vi5" path="res://Assets/Textures/Terrain/Particle.png" id="1_xqmng"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xuqd6"]

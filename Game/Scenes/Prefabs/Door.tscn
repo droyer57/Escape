@@ -1,6 +1,6 @@
 [gd_scene load_steps=10 format=3 uid="uid://dt2600dkbcl4"]
 
-[ext_resource type="Script" path="res://Sources/Prefabs/Door.cs" id="1_48rps"]
+[ext_resource type="Script" uid="uid://c3jgs7un3iky4" path="res://Sources/Prefabs/Door.cs" id="1_48rps"]
 [ext_resource type="Texture2D" uid="uid://34napi65opmy" path="res://Assets/Textures/Terrain/Door.png" id="2_ejskq"]
 [ext_resource type="Texture2D" uid="uid://dl8dk185scevx" path="res://Assets/Textures/Terrain/DoorPulse.png" id="2_najjt"]
 [ext_resource type="Material" uid="uid://dfh7kihr76xwp" path="res://Materials/DoorMaterial.tres" id="4_aexmi"]

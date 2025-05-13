@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://dfkyw8rtq5h6n"]
 
-[ext_resource type="Script" path="res://Sources/Enemies/EnemyEye.cs" id="1_soxd2"]
+[ext_resource type="Script" uid="uid://ct7pqadhpa8gg" path="res://Sources/Enemies/EnemyEye.cs" id="1_soxd2"]
 [ext_resource type="Texture2D" uid="uid://b6epeayxcc331" path="res://Assets/Textures/Enemy/Eye.png" id="2_6dhjo"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2p01y"]

@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://catehfgthwmrw"]
 
-[ext_resource type="Script" path="res://Sources/Enemies/EnemyOgre.cs" id="1_52peu"]
+[ext_resource type="Script" uid="uid://ctitcqbb3jnyg" path="res://Sources/Enemies/EnemyOgre.cs" id="1_52peu"]
 [ext_resource type="Texture2D" uid="uid://yq15mlaa3l5o" path="res://Assets/Textures/Enemy/Ogre.png" id="2_jobpu"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2p01y"]

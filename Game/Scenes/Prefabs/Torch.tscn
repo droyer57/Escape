@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://bn4sxavp7nd6u"]
 
 [ext_resource type="Texture2D" uid="uid://bqmaeui5gxl4u" path="res://Assets/Textures/Terrain/Torch.png" id="1_w6h1g"]
-[ext_resource type="Script" path="res://Sources/Prefabs/Torch.cs" id="2_e3oyd"]
+[ext_resource type="Script" uid="uid://7t2d75450e12" path="res://Sources/Prefabs/Torch.cs" id="2_e3oyd"]
 
 [node name="Torch" type="Node3D"]
 script = ExtResource("2_e3oyd")

@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://dvu1b5lkaejgt"]
 
-[ext_resource type="Script" path="res://Sources/Enemies/EnemyGhost.cs" id="1_x7l36"]
+[ext_resource type="Script" uid="uid://bsw0yu45jng0d" path="res://Sources/Enemies/EnemyGhost.cs" id="1_x7l36"]
 [ext_resource type="Texture2D" uid="uid://ch2pyt4otm3jl" path="res://Assets/Textures/Enemy/Ghost.png" id="2_klw0j"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2p01y"]
